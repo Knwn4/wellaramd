@@ -4,6 +4,7 @@ import { STATIC_CATALOG } from "@/lib/catalog/static";
 import type { Treatment } from "@/lib/catalog/types";
 import { COMPOUNDER_NOTE } from "@/lib/compliance";
 import { GoalTile, ProtocolCard } from "@/components/ProtocolGroup";
+import FaqAccordion from "@/components/FaqAccordion";
 
 /* ============================================================================
    /peptides — paid landing page (the ad destination for peptide traffic)
@@ -388,20 +389,26 @@ export default function PeptidesPage() {
       <section className="border-t border-[var(--line-soft)]">
         <div className="mx-auto max-w-[800px] px-5 lg:px-8 py-16 lg:py-24">
           <p className="eyebrow-s text-ink-2 mb-8 text-center">Questions</p>
-          <div className="divide-y divide-[var(--line-soft)]">
-            {FAQ.map((f) => (
-              <div key={f.q} className="py-6">
-                <h3 className="display text-[1.2rem]">{f.q}</h3>
-                <p className="mt-2.5 text-[0.98rem] leading-relaxed text-ink-2">{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={FAQ} />
         </div>
       </section>
 
       {/* ───────────────── Final CTA ───────────────── */}
-      <section className="bg-ink text-ivory">
-        <div className="mx-auto max-w-[1180px] px-5 lg:px-8 py-20 lg:py-28 text-center">
+      <section className="relative overflow-hidden bg-ink text-ivory">
+        {/* ambient sage glow + giant wordmark watermark (depth, not boring) */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden>
+          <div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[75%] h-[80%] rounded-full blur-3xl opacity-60"
+            style={{ background: "radial-gradient(circle, rgba(199,217,184,0.10), transparent 68%)" }}
+          />
+          <span
+            className="logo absolute inset-x-0 top-1/2 -translate-y-1/2 block text-center lowercase leading-none"
+            style={{ fontSize: "clamp(7rem, 23vw, 22rem)", color: "rgba(255,254,248,0.05)" }}
+          >
+            wellara
+          </span>
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1180px] px-5 lg:px-8 py-20 lg:py-28 text-center">
           <h2 className="display text-[2.2rem] lg:text-[3rem] max-w-[18ch] mx-auto">
             Peptide care, done the right way.
           </h2>

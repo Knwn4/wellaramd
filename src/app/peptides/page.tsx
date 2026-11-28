@@ -444,6 +444,25 @@ export default function PeptidesPage() {
             <a href="/terms" className="hover:text-ink">Terms</a>
             <a href="/telehealth-consent" className="hover:text-ink">Telehealth Consent</a>
           </div>
+          {/* LegitScript certification — required-trust seal for the paid ad LP */}
+          <div className="pt-3">
+            <a
+              href="https://www.legitscript.com/websites/?checker_keywords=wellaramd.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Verify LegitScript Approval for www.wellaramd.com"
+              className="inline-block"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://static.legitscript.com/seals/52535287.png"
+                alt="LegitScript Certified. Verify approval for www.wellaramd.com"
+                width={64}
+                height={69}
+                loading="lazy"
+              />
+            </a>
+          </div>
           <p className="pt-2">
             WellaraMD LLC · 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA
             92807 · (866) 667-5276

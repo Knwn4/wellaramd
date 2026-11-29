@@ -10,6 +10,16 @@
 
 type ProductName = "vial" | "pen" | "capsules" | "dropper" | "labkit";
 
+// Plain descriptions of the unlabeled renders. Search engines flag empty alt text;
+// these describe the object only (no product, brand or claim).
+const PRODUCT_ALT: Record<ProductName, string> = {
+  vial: "Unlabeled medication vial",
+  pen: "Unlabeled injection pen",
+  capsules: "Unlabeled capsules",
+  dropper: "Unlabeled dropper bottle",
+  labkit: "Unlabeled lab test kit",
+};
+
 export function Product({
   name,
   className = "",
@@ -23,13 +33,16 @@ export function Product({
   float?: boolean;
   style?: React.CSSProperties;
 }) {
-  // Realistic product photo per form, served from /public/products/form-*.png
+  // Realistic product photo per form: compressed WebP copies of
+  // /public/products/form-*.png (the PNG originals stay for other pages).
   // eslint-disable-next-line @next/next/no-img-element
   return (
     <img
-      src={`/products/form-${name}.png`}
-      alt=""
+      src={`/products/form-${name}.webp`}
+      alt={PRODUCT_ALT[name]}
       aria-hidden
+      loading="lazy"
+      decoding="async"
       draggable={false}
       className={`prod-shadow select-none pointer-events-none ${float ? "floaty" : ""} ${className}`}
       style={{ animationDelay: `${delay}ms`, ...style }}

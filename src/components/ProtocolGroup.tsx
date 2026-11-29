@@ -63,10 +63,14 @@ export function ProtocolCard({
   t,
   tint,
   className = "",
+  webp = false,
 }: {
   t: Treatment;
   tint: string;
   className?: string;
+  /** Serve the compressed WebP copy of the vial (~10KB vs ~550KB PNG). Opt-in so
+   *  /start and /peptides keep their current markup until TJ approves changing them. */
+  webp?: boolean;
 }) {
   const href = t.formUrl || "#treatments";
   const external = href.startsWith("http");
@@ -91,7 +95,7 @@ export function ProtocolCard({
       <div className="relative flex-1 flex items-center justify-center my-1">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={productImage(t)}
+          src={webp ? productImage(t).replace(/\.png$/, ".webp") : productImage(t)}
           alt={t.name}
           loading="lazy"
           className="h-[150px] lg:h-[170px] w-auto object-contain transition-transform duration-500 group-hover:scale-[1.06] drop-shadow-[0_22px_26px_-14px_rgba(34,34,34,0.5)]"

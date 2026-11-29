@@ -5,7 +5,8 @@ const GROUPS = [
   {
     index: "01",
     slug: "weight-loss",
-    bgImage: "/lifestyle/cat-weight.jpg",
+    bgImage: "/lifestyle/cat-weight.webp",
+    bgAlt: "A woman in a flowing dress, mid-leap",
     title: "Weight & Metabolic",
     blurb:
       "GLP-1 and metabolic therapies, prescribed and monitored by a physician who follows your progress.",
@@ -15,7 +16,8 @@ const GROUPS = [
   {
     index: "02",
     slug: "longevity",
-    bgImage: "/lifestyle/cat-longevity.jpg",
+    bgImage: "/lifestyle/cat-longevity.webp",
+    bgAlt: "A smiling woman with silver hair",
     title: "Longevity",
     blurb:
       "Cellular energy, recovery, and healthy-aging protocols built to keep you feeling like yourself.",
@@ -37,6 +39,7 @@ export default async function CategorySections() {
           blurb={g.blurb}
           ctaLabel={g.ctaLabel}
           bgImage={g.bgImage}
+          bgAlt={g.bgAlt}
           tint={g.tint}
           treatments={treatments.filter((t) => t.categories.includes(g.slug)).slice(0, 10)}
         />

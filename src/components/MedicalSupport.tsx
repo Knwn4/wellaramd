@@ -35,9 +35,12 @@ export default function MedicalSupport() {
           <Reveal delay={120}>
             <div className="relative flex flex-col items-center gap-4 lg:min-h-[660px] lg:flex-row lg:items-end lg:justify-center lg:gap-0">
               <img
-                src="/lifestyle/figure.png"
-                alt=""
-                aria-hidden
+                src="/lifestyle/figure.webp"
+                alt="A woman in a cream sweater holding a phone"
+                width={884}
+                height={1200}
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 h-[320px] sm:h-[420px] lg:h-[640px] w-auto object-contain"
               />
 
@@ -70,8 +73,12 @@ export default function MedicalSupport() {
               <div className="relative w-full max-w-[340px] lg:absolute lg:z-20 lg:left-0 lg:bottom-24 lg:w-[290px] rounded-2xl border border-[var(--line)] bg-white/75 backdrop-blur-md shadow-[0_24px_48px_-28px_rgba(34,34,34,0.35)] p-4">
                 <div className="flex items-center gap-2.5">
                   <img
-                    src="/lifestyle/physician.jpg"
-                    alt=""
+                    src="/lifestyle/physician-avatar.webp"
+                    alt="A clinician in a white coat"
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    decoding="async"
                     className="w-8 h-8 rounded-full object-cover"
                   />
                   <span className="font-mono text-[0.62rem] uppercase tracking-wider text-ink-2">

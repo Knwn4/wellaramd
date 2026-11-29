@@ -147,7 +147,7 @@ export default function ProductGrid({ treatments }: { treatments: Treatment[] })
         {/* Grid — shared tinted ProtocolCard, same as /peptides and the homepage rows */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
           {visible.map((t) => (
-            <ProtocolCard key={t.id} t={t} tint={gradientFor(t)} />
+            <ProtocolCard key={t.id} t={t} tint={gradientFor(t)} webp />
           ))}
         </div>
 

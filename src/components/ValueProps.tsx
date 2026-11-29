@@ -61,8 +61,12 @@ export default function ValueProps() {
                 style={{ background: TINTS[0] }}
               >
                 <img
-                  src="/lifestyle/pep-longevity.png"
+                  src="/lifestyle/pep-longevity.webp"
                   alt="A woman at ease"
+                  width={880}
+                  height={1168}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[50%_22%]"
                 />
               </div>

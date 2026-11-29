@@ -34,9 +34,12 @@ export default function BestCare() {
           <Reveal delay={120} className="order-2 lg:order-1">
             <div className="relative flex flex-col items-center gap-4 lg:min-h-[660px] lg:flex-row lg:items-end lg:justify-center lg:gap-0">
               <img
-                src="/lifestyle/physician-cut.png"
-                alt=""
-                aria-hidden
+                src="/lifestyle/physician-cut.webp"
+                alt="A clinician in a white coat, arms crossed"
+                width={855}
+                height={1100}
+                loading="lazy"
+                decoding="async"
                 className="relative z-10 h-[320px] sm:h-[420px] lg:h-[620px] w-auto object-contain"
               />
 

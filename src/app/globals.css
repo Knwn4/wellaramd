@@ -306,9 +306,18 @@ body {
   will-change: transform, opacity, filter;
 }
 
+/* Homepage H1: a short settle that never hides the text (opacity stays 1), so the
+   headline counts as painted for Largest Contentful Paint on the first frame. */
+@keyframes heroIn {
+  from { transform: translateY(0.14em); }
+  to   { transform: translateY(0); }
+}
+.hero-in { animation: heroIn 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+
 @media (prefers-reduced-motion: reduce) {
   .drift-a, .drift-b { animation: none !important; }
   .letter { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero-in { animation: none !important; }
 }
 
 ::selection { background: var(--gold-soft); color: var(--ink); }

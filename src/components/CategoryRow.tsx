@@ -18,6 +18,7 @@ export default function CategoryRow({
   treatments,
   ctaLabel,
   bgImage,
+  bgAlt,
   tint,
 }: {
   index: string;
@@ -26,6 +27,8 @@ export default function CategoryRow({
   treatments: Treatment[];
   ctaLabel: string;
   bgImage: string;
+  /** Plain description of the band photo (search engines flag empty alt text). */
+  bgAlt: string;
   tint: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -41,8 +44,9 @@ export default function CategoryRow({
         <div className="relative h-[440px] lg:h-[520px] overflow-hidden">
           <img
             src={bgImage}
-            alt=""
-            aria-hidden
+            alt={bgAlt}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ filter: "grayscale(0.9) sepia(0.12) brightness(0.95)" }}
           />
@@ -79,6 +83,7 @@ export default function CategoryRow({
                 key={t.id}
                 t={t}
                 tint={tint}
+                webp
                 className="shrink-0 snap-start w-[260px] sm:w-[290px] shadow-[0_24px_48px_-28px_rgba(20,20,20,0.35)]"
               />
             ))}

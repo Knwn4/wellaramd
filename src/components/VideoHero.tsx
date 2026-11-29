@@ -9,15 +9,11 @@ import { useEffect, useRef, useState } from "react";
    pause/play control. The clip is decorative only; no tracking, no sound.
    ========================================================================== */
 
-const LINE = "Medicine that finally listens to women";
+const ACCENT = "#C7D9B8";
 
 export default function VideoHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
-
-  const words = LINE.split(" ");
-  let charIndex = 0;
-  const delayFor = () => `${160 + charIndex++ * 22}ms`;
 
   useEffect(() => {
     const v = videoRef.current;
@@ -49,7 +45,7 @@ export default function VideoHero() {
       <video
         ref={videoRef}
         className="absolute inset-0 w-full h-full object-cover"
-        poster="/lifestyle/pep-hero.png"
+        poster="/hero/poster.webp"
         muted
         loop
         playsInline
@@ -75,28 +71,12 @@ export default function VideoHero() {
           </span>
         </div>
 
-        <h1 className="display text-white text-[3rem] sm:text-[4.4rem] lg:text-[5.6rem] leading-[1.0] max-w-[15ch]">
-          {words.map((w, wi) => {
-            const accent = w === "listens" || w === "women";
-            return (
-              <span key={wi} className="inline-block whitespace-nowrap">
-                {[...w].map((ch, ci) => (
-                  <span
-                    key={ci}
-                    className="letter"
-                    style={{ animationDelay: delayFor(), color: accent ? "#C7D9B8" : undefined }}
-                  >
-                    {ch}
-                  </span>
-                ))}
-                {wi < words.length - 1 && (
-                  <span className="letter" style={{ animationDelay: delayFor() }}>
-                    &nbsp;
-                  </span>
-                )}
-              </span>
-            );
-          })}
+        {/* Plain text, visible on first paint (it is the page's largest element, so
+            a per-letter fade from opacity 0 delayed LCP by ~1.7s). .hero-in only
+            moves it a few pixels; opacity never starts at 0. */}
+        <h1 className="hero-in display text-white text-[3rem] sm:text-[4.4rem] lg:text-[5.6rem] leading-[1.0] max-w-[15ch]">
+          Medicine that finally <span style={{ color: ACCENT }}>listens</span> to{" "}
+          <span style={{ color: ACCENT }}>women</span>
         </h1>
 
         {/* frosted offer card */}

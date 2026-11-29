@@ -1,9 +1,13 @@
 "use client";
 
+import { GOOGLE_ADS_BOOKING_LABEL, GOOGLE_ADS_ID } from "@/lib/google-ads";
+
+const GA = process.env.NEXT_PUBLIC_GA_ID;
+
 /**
  * The one conversion a storefront sends: someone clicked through to a MyDose
- * booking link. It goes to the Meta pixel, GA4 and the /api/capi relay under one
- * event id so Meta dedupes it.
+ * booking link. It goes to the Meta pixel, GA4, the Google Ads conversion
+ * WM_Booking_Click and the /api/capi relay. Meta gets one event id so it dedupes.
  *
  * No parameters, ever. A product name, category, price or content id here is
  * health information under Meta's Business Tools Terms, and it is the pattern
@@ -37,7 +41,16 @@ export function trackLead(): void {
   const eventID = uuid();
 
   window.fbq?.("track", "Lead", {}, { eventID });
-  window.gtag?.("event", "Lead");
+  // Each Google event names its destination, so GA4 never receives the Ads
+  // conversion and Google Ads never receives the GA4 event.
+  if (GA) window.gtag?.("event", "Lead", { send_to: GA });
+  if (GOOGLE_ADS_ID && GOOGLE_ADS_BOOKING_LABEL) {
+    window.gtag?.("event", "conversion", {
+      send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_BOOKING_LABEL}`,
+      // The click leaves the site; a beacon survives the navigation.
+      transport_type: "beacon",
+    });
+  }
 
   try {
     fetch("/api/capi", {

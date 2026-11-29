@@ -4,17 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { trackLead } from "@/lib/analytics";
+import { GOOGLE_ADS_ID } from "@/lib/google-ads";
 import { META_PIXEL_ID } from "@/lib/meta-pixel";
 import { isBookingLink, isTrackedPath } from "@/lib/tracked-paths";
 
 const PIXEL = META_PIXEL_ID;
 const GA = process.env.NEXT_PUBLIC_GA_ID;
+/** Every Google destination the one gtag.js loader configures. */
+const GOOGLE_IDS = [GA, GOOGLE_ADS_ID].filter((id): id is string => Boolean(id));
 
 /**
  * Site-wide tracking, rendered once in the root layout.
  *
- * Vercel Analytics is first party and runs on every page. The Meta pixel and GA4
- * are opt-in: they load only after the visitor clicks Allow on the banner below,
+ * Vercel Analytics is first party and runs on every page. The Meta pixel, GA4 and
+ * the Google Ads tag are opt-in: they load only after the visitor clicks Allow on the banner below,
  * only on a tracked path, and never for a browser sending Global Privacy Control.
  * That is what the privacy policy promises ("if you allow it"), and it is the
  * consent Washington and Nevada require before a health site shares a visit with
@@ -88,22 +91,27 @@ function loadMeta(id: string) {
   n("init", id);
 }
 
-function loadGa(id: string) {
+/** One gtag.js for GA4 and Google Ads. No automatic page views (a Google Ads page
+ *  view is a remarketing hit, and remarketing is off for this brand), no Google
+ *  signals, no ad personalization. Enhanced conversions are never enabled. */
+function loadGoogle(ids: string[]) {
   const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
-  if (w.gtag) return;
+  if (w.gtag || ids.length === 0) return;
   w.dataLayer = w.dataLayer || [];
   w.gtag = function () {
     // gtag.js expects the arguments object itself, not an array.
     // eslint-disable-next-line prefer-rest-params
     w.dataLayer!.push(arguments);
   };
-  addScript(`https://www.googletagmanager.com/gtag/js?id=${id}`);
+  addScript(`https://www.googletagmanager.com/gtag/js?id=${ids[0]}`);
   w.gtag("js", new Date());
-  w.gtag("config", id, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+  for (const id of ids) {
+    w.gtag("config", id, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  }
 }
 
 export default function Analytics() {
@@ -127,9 +135,10 @@ export default function Analytics() {
     granted.current = ready && choice === "granted" && !gpc();
     if (!granted.current || !tracked) return;
     if (PIXEL) loadMeta(PIXEL);
-    if (GA) loadGa(GA);
+    loadGoogle(GOOGLE_IDS);
     window.fbq?.("track", "PageView");
-    window.gtag?.("event", "page_view");
+    // GA4 only. Google Ads gets the booking conversion and nothing else.
+    if (GA) window.gtag?.("event", "page_view", { send_to: GA });
   }, [pathname, tracked, ready, choice]);
 
   useEffect(() => {
@@ -151,7 +160,7 @@ export default function Analytics() {
     window.fbq?.("consent", v === "granted" ? "grant" : "revoke");
   };
 
-  const configured = Boolean(PIXEL || GA);
+  const configured = Boolean(PIXEL || GOOGLE_IDS.length);
   const showBanner = ready && configured && !gpc() && ((tracked && choice === null) || reopened);
 
   return (

@@ -8,17 +8,19 @@ import { ARTICLES } from "@/lib/articles";
    Copy comes straight from lib/articles.ts, which is already compliance-reviewed.
    ========================================================================== */
 
-// The process guide leads: it is the page Google already ranks.
+// The process guide leads: it is the page Google already ranks. The rest of the
+// guides follow as a compact link list, so every guide gets a homepage link.
 const ORDER = [
   "how-online-weight-care-works",
+  "how-to-choose-an-online-weight-clinic",
   "weight-and-longevity-care-cost",
-  "glp1-for-weight-what-to-know",
 ];
 
 export default function GuidesBlock() {
   const guides = ORDER.map((slug) => ARTICLES.find((a) => a.slug === slug)).filter(
     (a): a is (typeof ARTICLES)[number] => Boolean(a),
   );
+  const more = ARTICLES.filter((a) => !ORDER.includes(a.slug));
 
   return (
     <section id="guides" className="bg-ivory pt-14 lg:pt-24 pb-14 lg:pb-20">
@@ -61,6 +63,21 @@ export default function GuidesBlock() {
             </li>
           ))}
         </ul>
+
+        {more.length > 0 && (
+          <div className="mt-8 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <span className="text-[0.85rem] text-muted">More guides:</span>
+            {more.map((a) => (
+              <Link
+                key={a.slug}
+                href={`/resources/${a.slug}`}
+                className="text-[0.92rem] text-ink underline underline-offset-4 hover:text-ink-2"
+              >
+                {a.title}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

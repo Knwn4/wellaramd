@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Footer from "@/components/Footer";
+import { ARTICLES } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -180,6 +182,28 @@ export default function FaqPage() {
               </section>
             ))}
           </div>
+
+          {/* Go deeper: links each topic to its full guide (internal links for search) */}
+          <section className="mt-14">
+            <h2 className="eyebrow text-ink-2 border-b border-[var(--line-soft)] pb-3">Go deeper</h2>
+            <ul className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-3">
+              {ARTICLES.map((a) => (
+                <li key={a.slug}>
+                  <Link
+                    href={`/resources/${a.slug}`}
+                    className="text-ink text-[0.98rem] underline underline-offset-2 hover:text-ink-2"
+                  >
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/about" className="text-ink text-[0.98rem] underline underline-offset-2 hover:text-ink-2">
+                  About WellaraMD
+                </Link>
+              </li>
+            </ul>
+          </section>
 
           <div className="mt-14 rounded-2xl border border-[var(--line)] bg-ivoryCard/60 p-6">
             <h2 className="text-ink text-[1.05rem] font-medium">Important information</h2>

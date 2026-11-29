@@ -62,8 +62,10 @@ export const ARTICLES: Article[] = [
     description:
       "A plain-English explainer on GLP-1 medications like semaglutide and tirzepatide: how they work for weight, who a licensed provider evaluates, FDA-approved vs. compounded, and realistic expectations.",
     pillar: "Weight",
-    updated: "2026-10-27",
-    readMins: 5,
+    updated: "2026-11-29",
+    readMins: 6,
+    answer:
+      "GLP-1 medications mimic a hormone your gut releases after you eat. They slow how quickly the stomach empties, reduce appetite for many people, and support steadier blood sugar. Semaglutide acts on GLP-1, and tirzepatide acts on GLP-1 and GIP. They are prescription-only, and a licensed provider decides whether one is appropriate for you.",
     blocks: [
       {
         type: "p",
@@ -72,7 +74,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "What GLP-1 medications are" },
       {
         type: "p",
-        text: "GLP-1 stands for glucagon-like peptide-1, a natural signal your gut releases after you eat. Medications in this class mimic that signal. Semaglutide acts on the GLP-1 pathway; tirzepatide acts on GLP-1 and a second pathway called GIP. Both are prescription medications, given as a weekly injection or, in some protocols, other forms.",
+        text: "GLP-1 stands for glucagon-like peptide-1, a natural signal your gut releases after you eat. Medications in this class mimic that signal. Semaglutide acts on the GLP-1 pathway; tirzepatide acts on GLP-1 and a second pathway called GIP. Both are prescription medications, given as a weekly injection or, in some protocols, other forms. Here's how [tirzepatide and semaglutide compare](/resources/tirzepatide-vs-semaglutide).",
       },
       { type: "h2", text: "How they work" },
       {
@@ -86,22 +88,38 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "FDA-approved vs. compounded" },
       {
         type: "p",
-        text: "Some GLP-1 products are FDA-approved brand medications. Others are compounded preparations made by a licensed US 503A compounding pharmacy. A compounded formulation has not undergone separate FDA approval. A provider will tell you which is which, and FDA-approved options may be available.",
+        text: "Some GLP-1 products are FDA-approved brand medications. Others are compounded preparations made by a licensed US 503A compounding pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. A provider will tell you which is which, and FDA-approved options may be available. More on [how compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy).",
       },
       { type: "h2", text: "What a provider weighs before prescribing" },
       {
         type: "p",
-        text: "A GLP-1 is not right for everyone. Before prescribing, a licensed provider reviews your health history, current medications, and any conditions that would make the medication unsafe. They set realistic expectations and go over side effects, which commonly include nausea, especially early on. Not everyone is approved, and that review is the point.",
+        text: "A GLP-1 is not right for everyone. Before prescribing, a licensed provider reviews your health history, current medications, and any conditions that would make the medication unsafe. They set realistic expectations and go over side effects, which commonly include [nausea](/resources/glp1-nausea), especially early on. Not everyone is approved, and that review is the point.",
       },
       {
         type: "p",
         text: "Results vary from person to person and depend on dose, adherence, diet, and activity. No specific outcome is guaranteed, and a GLP-1 works best alongside, not instead of, sustainable habits.",
       },
     ],
+    faqs: [
+      {
+        q: "Are GLP-1 medications FDA-approved?",
+        a: "Some brand-name GLP-1 medications are FDA-approved for specific uses. Compounded GLP-1 medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality.",
+      },
+      {
+        q: "Who shouldn't take a GLP-1 medication?",
+        a: "That's a decision for a licensed provider. For example, these medications carry a warning about thyroid tumors seen in rats, so a provider will ask whether you or anyone in your family has had thyroid cancer or MEN 2.",
+      },
+      {
+        q: "What are the most common side effects?",
+        a: "Nausea, vomiting, diarrhea, constipation, and stomach pain are among the most common. See our guide to [nausea on a GLP-1](/resources/glp1-nausea).",
+      },
+    ],
     sources: [
-      { label: "FDA — Medications Containing Semaglutide", url: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/medications-containing-semaglutide-marketed-type-2-diabetes-or-weight-loss" },
-      { label: "NIH / NIDDK — Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
-      { label: "FDA — Compounding and the FDA", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
+      { label: "FDA: Medications Containing Semaglutide", url: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/medications-containing-semaglutide-marketed-type-2-diabetes-or-weight-loss" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },
   {
@@ -193,8 +211,10 @@ export const ARTICLES: Article[] = [
     description:
       "A plain-English breakdown of what weight and longevity telehealth care costs without insurance: the consultation fee, what's included, and when you're charged.",
     pillar: "Guides",
-    updated: "2026-10-27",
-    readMins: 4,
+    updated: "2026-11-29",
+    readMins: 5,
+    answer:
+      "Cash-pay telehealth usually has two parts: a consultation fee for the provider's review, and a monthly treatment price you pay only if a provider approves treatment. With WellaraMD, the consultation fee is charged when you submit your intake, treatment is held on your card and charged only if you're approved, and there is no membership fee.",
     blocks: [
       {
         type: "p",
@@ -210,15 +230,18 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "At the time you submit, a hold is placed on your card for the treatment amount, but it is only a hold. If a provider decides a treatment isn't right for you, that hold is released and you are not charged for medication. You pay the full treatment price only once a provider approves it.",
       },
-      { type: "h2", text: "What's included in the price" },
+      { type: "h2", text: "What the monthly price includes" },
       {
         type: "ul",
         items: [
-          "The online visit with a provider licensed in your state",
           "Medication from a US-licensed pharmacy, if approved",
           "Shipping to your door",
           "Messaging with your care team and follow-ups as your provider directs",
         ],
+      },
+      {
+        type: "p",
+        text: "The provider's review itself is covered by the consultation fee above, not by the monthly price.",
       },
       { type: "h2", text: "What changes the cost" },
       {
@@ -230,9 +253,28 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "Cash-pay pricing trades insurance paperwork for transparency. You know the number up front instead of waiting on claims, prior authorizations, and surprise bills. For many people that predictability is the point.",
       },
+      { type: "h2", text: "Where to see WellaraMD's prices" },
+      {
+        type: "p",
+        text: "Monthly prices for each treatment are listed in our [formulary](/#treatments), and your final price is confirmed before you pay. For the full process, see [how online weight care works](/resources/how-online-weight-care-works).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you accept insurance?",
+        a: "No. WellaraMD is self-pay. You may be able to use an HSA or FSA card, depending on your plan.",
+      },
+      {
+        q: "Is the consultation fee refundable?",
+        a: "The consultation fee covers the provider's review and is non-refundable once the consultation is completed. If you're not approved, you are not charged for medication.",
+      },
+      {
+        q: "Can I cancel?",
+        a: "Yes. Monthly plans renew until you cancel. Cancel at least 48 hours before your next renewal, through your patient portal or by contacting support.",
+      },
     ],
     sources: [
-      { label: "FDA — Compounding and the FDA", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
+      { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },
   {
@@ -488,6 +530,182 @@ export const ARTICLES: Article[] = [
       { label: "FDA: FD&C Act Provisions that Apply to Human Drug Compounding", url: "https://www.fda.gov/drugs/human-drug-compounding/fdc-act-provisions-apply-human-drug-compounding" },
       { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
       { label: "FDA: Registered Outsourcing Facilities", url: "https://www.fda.gov/drugs/human-drug-compounding/registered-outsourcing-facilities" },
+    ],
+  },
+  {
+    slug: "glp1-nausea",
+    title: "Nausea on a GLP-1: why it happens and what helps",
+    dek: "Nausea is one of the most common side effects of GLP-1 medications. What causes it, everyday steps that may help, and when to contact your care team.",
+    description:
+      "Why GLP-1 medications like semaglutide and tirzepatide can cause nausea, everyday steps that may help, when nausea needs medical attention, and how a provider can help.",
+    pillar: "Weight",
+    updated: "2026-11-29",
+    readMins: 5,
+    answer:
+      "Nausea is one of the most common side effects of GLP-1 medications such as semaglutide and tirzepatide. Smaller meals, bland foods, and steady fluids may help, and NIH notes that most side effects of these medications are mild and often improve with continued use. Tell your care team if nausea is severe or doesn't go away.",
+    blocks: [
+      {
+        type: "p",
+        text: "If you feel queasy after starting a GLP-1 medication, you're not alone. Nausea, along with vomiting, diarrhea, constipation, and stomach pain, is among the most commonly reported side effects. Here's what is going on and what you can do about it.",
+      },
+      { type: "h2", text: "Why do GLP-1 medications cause nausea?" },
+      {
+        type: "p",
+        text: "GLP-1 medications slow how quickly your stomach empties, which is part of why you feel full longer after eating. That same effect can leave you feeling overly full or queasy, especially after larger or richer meals. Our guide to [how GLP-1 medications work](/resources/glp1-for-weight-what-to-know) explains the rest.",
+      },
+      { type: "h2", text: "What may help day to day?" },
+      {
+        type: "p",
+        text: "These are general steps the National Library of Medicine suggests for nausea. They don't replace advice from your provider.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Eat smaller meals more often.",
+          "Choose bland foods, and stay away from spicy, fatty, or salty foods.",
+          "Drink enough fluids. If it's hard to keep liquids down, drink small amounts of clear liquids often.",
+          "Avoid strong smells, which can trigger nausea for some people.",
+        ],
+      },
+      { type: "h2", text: "Can a provider prescribe something for nausea?" },
+      {
+        type: "p",
+        text: "Sometimes. If nausea gets in the way, a provider may adjust your plan or prescribe an anti-nausea medication such as ondansetron, if they decide it's appropriate for you. Like any medication it has its own side effects, so it's a decision for your provider, not something to start on your own.",
+      },
+      { type: "h2", text: "When should you contact your care team?" },
+      {
+        type: "p",
+        text: "Message your care team if nausea, vomiting, diarrhea, or constipation is severe or doesn't go away. Based on guidance from the National Library of Medicine, contact a provider right away if you:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Have vomited for longer than 24 hours",
+          "See blood in your vomit",
+          "Have signs of dehydration, such as a dry mouth, urinating less often, or dark urine",
+          "Have stomach pain that won't go away and may spread to your back, with or without vomiting",
+        ],
+      },
+      {
+        type: "p",
+        text: "Stomach pain that won't go away is listed as a serious side effect of these medications that needs prompt medical attention. For any severe symptoms, call 911 or go to the nearest emergency room.",
+      },
+      { type: "h2", text: "Should you stop the medication?" },
+      {
+        type: "p",
+        text: "Don't stop or change a prescription medication on your own. Talk with your provider first, so they can advise you on doing it safely.",
+      },
+      { type: "h2", text: "How WellaraMD handles side effects" },
+      {
+        type: "p",
+        text: "Through WellaraMD, you can message your care team in your patient portal to report side effects or ask questions whenever you need to. The treatments we currently offer are compounded, and compounded medications are not FDA-approved. See [how online weight care works](/resources/how-online-weight-care-works).",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long does nausea from a GLP-1 last?",
+        a: "It varies from person to person. NIH notes that most side effects of weight management medications are mild and often improve with continued use. If nausea is severe or doesn't improve, tell your care team.",
+      },
+      {
+        q: "Does fatty food make GLP-1 nausea worse?",
+        a: "Fatty, spicy, and salty foods can make nausea worse for some people, which is why bland foods and smaller meals are commonly suggested.",
+      },
+      {
+        q: "Can I take ondansetron with a GLP-1?",
+        a: "Only if your provider prescribes it for you. A provider considers your health history and other medications before deciding whether an anti-nausea medication is appropriate.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Nausea and Vomiting", url: "https://medlineplus.gov/nauseaandvomiting.html" },
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+    ],
+  },
+  {
+    slug: "tirzepatide-vs-semaglutide",
+    title: "Tirzepatide vs semaglutide: how they differ",
+    dek: "Both are GLP-1 medications usually taken once a week. How they work differently, what they have in common, and what a provider considers when choosing.",
+    description:
+      "Tirzepatide vs semaglutide explained: how each works (GLP-1 vs GIP and GLP-1), shared side effects and warnings, compounded vs FDA-approved versions, and how a provider decides.",
+    pillar: "Weight",
+    updated: "2026-11-29",
+    readMins: 6,
+    answer:
+      "Semaglutide acts on one hormone pathway, GLP-1. Tirzepatide acts on two, GIP and GLP-1. Both are prescription medications usually taken as a weekly injection, and they share similar common side effects and a warning about thyroid tumors. Which one, if either, is right for you is a decision for a licensed provider.",
+    blocks: [
+      {
+        type: "p",
+        text: "Semaglutide and tirzepatide are the two names that come up most in conversations about weight care. They're related but not identical. Here's a plain comparison, without the hype.",
+      },
+      { type: "h2", text: "How does semaglutide work?" },
+      {
+        type: "p",
+        text: "Semaglutide is a GLP-1 receptor agonist. It mimics glucagon-like peptide-1, a hormone your gut releases after you eat. It slows how quickly your stomach empties, reduces appetite for many people, and supports steadier blood sugar.",
+      },
+      { type: "h2", text: "How does tirzepatide work?" },
+      {
+        type: "p",
+        text: "Tirzepatide acts on two receptors: GLP-1 and GIP (glucose-dependent insulinotropic polypeptide), another gut hormone involved in blood sugar control.",
+      },
+      { type: "h2", text: "What do they have in common?" },
+      {
+        type: "ul",
+        items: [
+          "Both are prescription-only and usually taken as a once-weekly injection, though compounded versions may come in other forms.",
+          "Common side effects for both include nausea, vomiting, diarrhea, constipation, and stomach pain, according to the National Library of Medicine. Here's [what may help with nausea](/resources/glp1-nausea).",
+          "Both carry a warning about thyroid tumors that were seen in rats. It is not known whether the risk applies to people. Tell your provider if you or anyone in your family has had thyroid cancer or MEN 2.",
+          "Neither is right for everyone. A provider reviews your health history and other medications first.",
+        ],
+      },
+      { type: "h2", text: "How are they different?" },
+      {
+        type: "ul",
+        items: [
+          "Pathways: semaglutide acts on GLP-1, while tirzepatide acts on both GIP and GLP-1.",
+          "Dosing: each has its own dosing schedule, which your provider sets and adjusts.",
+          "Response: people respond differently to each, including in how strongly they feel side effects.",
+        ],
+      },
+      { type: "h2", text: "Is one better than the other?" },
+      {
+        type: "p",
+        text: "It depends on the person. Studies of the FDA-approved products can't tell you how you will respond, and they don't apply to compounded versions. A provider weighs your health history, other conditions and medications, side effects, form, and cost.",
+      },
+      { type: "h2", text: "What about compounded versions?" },
+      {
+        type: "p",
+        text: "Some telehealth services, including WellaraMD, offer compounded semaglutide and tirzepatide prepared by a licensed 503A pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. The FDA says compounded drugs should be used only when a patient's medical needs can't be met by an FDA-approved drug, and FDA-approved options may be available. Your provider can talk through which is appropriate for you. More on [503A and 503B pharmacies](/resources/503a-vs-503b-pharmacy).",
+      },
+      { type: "h2", text: "How does a provider choose?" },
+      {
+        type: "p",
+        text: "A licensed provider looks at your health history, current medications, any conditions that could make either medication unsafe, how you've responded to medications before, and practical factors like form and cost. Not everyone is approved for either. See [how online weight care works](/resources/how-online-weight-care-works).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is compounded tirzepatide the same as Zepbound or Mounjaro?",
+        a: "No. Zepbound and Mounjaro are FDA-approved, brand-name tirzepatide. Compounded tirzepatide is prepared by a US-licensed pharmacy for the individual patient, and it is not FDA approved or evaluated by the FDA. It is not a brand-name product. A licensed provider decides whether a treatment is appropriate for you.",
+      },
+      {
+        q: "Is compounded semaglutide the same as Ozempic or Wegovy?",
+        a: "No. Ozempic and Wegovy are FDA-approved, brand-name semaglutide. Compounded semaglutide is prepared by a US-licensed pharmacy for the individual patient, and it is not FDA approved or evaluated by the FDA. It is not a brand-name product. A licensed provider decides whether a treatment is appropriate for you.",
+      },
+      {
+        q: "Can I switch from semaglutide to tirzepatide?",
+        a: "Only with your provider's guidance. Switching involves dosing decisions that depend on your history and how you've responded, so don't change medications on your own.",
+      },
+      {
+        q: "Are the side effects different?",
+        a: "The most common side effects overlap: nausea, vomiting, diarrhea, constipation, and stomach pain. How strongly you feel them varies from person to person. Report side effects to your care team.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "FDA: FDA's Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
+      { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },
 ];

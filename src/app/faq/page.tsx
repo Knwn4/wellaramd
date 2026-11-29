@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
-import { ARTICLES } from "@/lib/articles";
+import { ARTICLES, guideImage, headingId } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,7 +20,9 @@ const BREADCRUMB_JSONLD = {
   ],
 };
 
-type QA = { q: string; a: React.ReactNode };
+/* `plain` is the text version of an answer written as JSX, used for the FAQPage
+   structured data so every question on the page is in the markup, word for word. */
+type QA = { q: string; a: React.ReactNode; plain?: string };
 type Group = { title: string; items: QA[] };
 
 const GROUPS: Group[] = [
@@ -33,6 +35,8 @@ const GROUPS: Group[] = [
       },
       {
         q: "How does it work?",
+        plain:
+          "Complete an online intake about your health history, symptoms, and current medications. A provider licensed in your state reviews it and, where required by state law, meets with you by video or phone. Your provider decides whether a treatment is medically appropriate, and not everyone is approved. If a prescription is issued, a licensed pharmacy fills it and ships it to you. You can message your care team, report side effects, and request follow-ups through your patient portal.",
         a: (
           <ol className="list-decimal pl-5 space-y-1.5 marker:text-ink-2/50">
             <li><strong>Complete an online intake.</strong> Create an account and answer questions about your health history, symptoms, and current medications.</li>
@@ -94,6 +98,8 @@ const GROUPS: Group[] = [
     items: [
       {
         q: "Is my information private?",
+        plain:
+          "Yes. Your health information is protected under HIPAA and applicable state law. We never sell your personal or health information. See our Privacy Policy for details.",
         a: (
           <>Yes. Your health information is protected under HIPAA and applicable state law. We never sell your personal or health information. See our{" "}
             <a href="/privacy" className="text-ink underline underline-offset-2">Privacy Policy</a> for details.</>
@@ -102,10 +108,12 @@ const GROUPS: Group[] = [
       { q: "What if I have a medical emergency?", a: "WellaraMD is not for emergencies. If you have a medical emergency, call 911 or go to the nearest emergency room. If you are in crisis, call or text 988." },
       {
         q: "How do I contact you?",
+        plain:
+          "Email support@wellaramd.com, call (866) 667-5276 (toll-free), Monday to Friday, 9am to 5pm Pacific Time, or write to WellaraMD LLC, 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA 92807.",
         a: (
           <ul className="list-disc pl-5 space-y-1 marker:text-ink-2/50">
             <li>Email: support@wellaramd.com</li>
-            <li>Phone: (866) 667-5276 (toll-free), Mon–Fri, 9am–5pm Pacific Time</li>
+            <li>Phone: (866) 667-5276 (toll-free), Monday to Friday, 9am to 5pm Pacific Time</li>
             <li>Mail: WellaraMD LLC, 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA 92807</li>
           </ul>
         ),
@@ -114,23 +122,14 @@ const GROUPS: Group[] = [
   },
 ];
 
+// Generated from GROUPS so the structured data always matches what the page shows.
 const FAQ_JSONLD = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    ["What is WellaraMD?", "WellaraMD LLC is a telehealth company focused on weight, metabolic, and longevity care. We connect patients with independent, licensed healthcare providers and US-licensed pharmacies through our platform partner, MyDose. WellaraMD is not a medical practice or a pharmacy."],
-    ["How does it work?", "Complete an online intake, a provider licensed in your state reviews it and (where required) meets with you, your provider decides whether a treatment is medically appropriate, and if a prescription is issued a licensed pharmacy fills and ships it. You can message your care team through the patient portal."],
-    ["Is a prescription guaranteed?", "No. A prescription is issued only if a licensed provider determines a treatment is medically appropriate for you after reviewing your health information. If you are not approved, you are not charged for medication."],
-    ["Are these medications FDA-approved?", "The treatments currently offered through WellaraMD are compounded medications, prepared by a licensed 503A compounding pharmacy, The Pharmacy Hub LLC. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. FDA-approved alternatives may be available."],
-    ["Do you accept insurance?", "No. Services are self-pay with transparent pricing and no membership or hidden fees. You may be able to use an HSA or FSA card, depending on your plan."],
-    ["Which states do you serve?", "Availability depends on your state and the treatment, because providers and the pharmacy must be licensed where you are. You must be physically located in a state we serve at the time of your evaluation."],
-    ["Which pharmacies fill my prescription?", "Prescriptions are filled and shipped by The Pharmacy Hub LLC (Miami, FL), a licensed 503A compounding pharmacy and a LegitScript-certified pharmacy. WellaraMD does not compound or dispense medications."],
-    ["What is your refund policy?", "If your provider does not approve a prescription, you are not charged for medication. Because prescription medications cannot be returned once dispensed, orders are generally non-refundable after the pharmacy has filled them. If your order arrives damaged or incorrect, contact us within 14 days of delivery."],
-    ["Is my information private?", "Yes. Your health information is protected under HIPAA and applicable state law. We never sell your personal or health information."],
-  ].map(([q, a]) => ({
+  mainEntity: GROUPS.flatMap((g) => g.items).map((it) => ({
     "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
+    name: it.q,
+    acceptedAnswer: { "@type": "Answer", text: typeof it.a === "string" ? it.a : (it.plain ?? "") },
   })),
 };
 
@@ -145,75 +144,151 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_JSONLD) }}
       />
-      <header className="bg-ivory border-b border-[var(--line-soft)] sticky top-0 z-40">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-8 h-16 flex items-center justify-between">
-          <a href="/" className="logo text-[1.6rem] leading-none text-ink lowercase tracking-tight">
-            wellara<span className="uppercase text-gold">MD</span>
-          </a>
-          <a href="/" className="eyebrow text-ink-2 hover:text-ink transition-colors">← Back to site</a>
-        </div>
-      </header>
 
-      <main className="bg-ivory">
-        <div className="mx-auto max-w-[820px] px-5 lg:px-8 py-12 lg:py-24">
-          <span className="eyebrow text-ink-2">Help</span>
-          <h1 className="display text-ink text-[2.6rem] lg:text-[3.6rem] leading-[1.04] mt-3">
+      <main className="bg-ivory text-ink min-h-screen">
+        <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
+          <Link href="/" className="logo text-[1.5rem] tracking-tight">
+            wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
+          </Link>
+          <nav className="flex items-center gap-6">
+            <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">Guides</Link>
+            <Link href="/about" className="eyebrow text-ink-2 hover:text-ink">About</Link>
+          </nav>
+        </header>
+
+        {/* Intro + topic chips */}
+        <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pt-6 lg:pt-12 pb-10">
+          <p className="eyebrow text-ink-2">Help</p>
+          <h1 className="display text-[2.6rem] lg:text-[3.6rem] leading-[1.04] mt-3">
             Frequently asked questions
           </h1>
-          <p className="muted text-[1.05rem] leading-relaxed mt-5">
+          <p className="text-ink-2 text-[1.05rem] leading-relaxed mt-5 max-w-[44rem]">
             How care works, providers and prescriptions, medications and safety, pharmacies, pricing,
             and privacy. For medical questions, message your care team through your patient portal.
           </p>
-
-          <div className="mt-12 space-y-12">
+          <nav aria-label="FAQ topics" className="mt-8 flex flex-wrap gap-2.5">
             {GROUPS.map((g) => (
-              <section key={g.title}>
-                <h2 className="eyebrow text-ink-2 border-b border-[var(--line-soft)] pb-3">{g.title}</h2>
-                <div className="mt-6 space-y-7">
+              <a
+                key={g.title}
+                href={`#${headingId(g.title)}`}
+                className="rounded-full border border-[var(--line)] bg-ivory2 px-4 py-2 text-[0.88rem] text-ink hover:bg-ink hover:text-ivory transition-colors"
+              >
+                {g.title}
+              </a>
+            ))}
+          </nav>
+        </section>
+
+        <div className="mx-auto max-w-[1100px] px-5 lg:px-8 pb-16 lg:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+          {/* Questions by topic. Answers sit in <details>, so they stay in the HTML
+              for search engines and AI answers even while collapsed. */}
+          <div className="space-y-14">
+            {GROUPS.map((g) => (
+              <section key={g.title} id={headingId(g.title)} className="scroll-mt-6">
+                <h2 className="display text-[1.6rem] lg:text-[1.9rem] leading-tight">{g.title}</h2>
+                <div className="mt-5 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
                   {g.items.map((it) => (
-                    <div key={it.q}>
-                      <h3 className="text-ink text-[1.08rem] font-medium">{it.q}</h3>
-                      <div className="muted text-[0.98rem] leading-relaxed mt-2 space-y-2">
+                    <details key={it.q} className="group">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                        <h3 className="text-ink text-[1.05rem] font-medium leading-snug">{it.q}</h3>
+                        <span
+                          aria-hidden
+                          className="mt-0.5 shrink-0 text-[1.35rem] leading-none text-ink-2 transition-transform duration-300 group-open:rotate-45"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <div className="pb-6 pr-10 text-[0.98rem] leading-relaxed text-ink-2 space-y-2">
                         {typeof it.a === "string" ? <p>{it.a}</p> : it.a}
                       </div>
-                    </div>
+                    </details>
                   ))}
                 </div>
               </section>
             ))}
           </div>
 
-          {/* Go deeper: links each topic to its full guide (internal links for search) */}
-          <section className="mt-14">
-            <h2 className="eyebrow text-ink-2 border-b border-[var(--line-soft)] pb-3">Go deeper</h2>
-            <ul className="mt-5 grid sm:grid-cols-2 gap-x-8 gap-y-3">
-              {ARTICLES.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    href={`/resources/${a.slug}`}
-                    className="text-ink text-[0.98rem] underline underline-offset-2 hover:text-ink-2"
-                  >
+          {/* Contact card, sticky on desktop */}
+          <aside className="mt-14 lg:mt-0">
+            <div className="lg:sticky lg:top-8 overflow-hidden rounded-[var(--r)] border border-[var(--line-soft)] bg-ivory2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/faq/help.webp"
+                alt="A smiling woman in a cream sweater sitting by a window"
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto aspect-[4/3] object-cover object-[50%_25%]"
+              />
+              <div className="p-6">
+                <h2 className="display text-[1.5rem] leading-tight">Still have questions?</h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
+                  Our support team is here Monday to Friday, 9am to 5pm Pacific. For medical
+                  questions, message your care team through your patient portal.
+                </p>
+                <ul className="mt-4 space-y-1.5 text-[0.95rem]">
+                  <li>
+                    <a href="mailto:support@wellaramd.com" className="text-ink underline underline-offset-2 hover:text-ink-2">
+                      support@wellaramd.com
+                    </a>
+                  </li>
+                  <li>
+                    <a href="tel:+18666675276" className="text-ink underline underline-offset-2 hover:text-ink-2">
+                      (866) 667-5276
+                    </a>{" "}
+                    <span className="text-muted">toll-free</span>
+                  </li>
+                </ul>
+                <Link href="/resources" className="btn btn-outline-dark mt-6 w-full justify-center">
+                  Browse our guides
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        {/* Go deeper: every guide, with its photo (internal links for search) */}
+        <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pb-16 lg:pb-20">
+          <div className="border-t border-[var(--line)] pt-8 mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display text-[1.8rem] lg:text-[2.2rem] leading-tight">Go deeper</h2>
+            <Link href="/about" className="text-[0.92rem] text-ink underline underline-offset-4 hover:text-ink-2">
+              About WellaraMD
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/resources/${a.slug}`} className="group block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={guideImage(a.slug).card}
+                    alt={a.imageAlt}
+                    width={800}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto aspect-[16/9] object-cover rounded-2xl"
+                  />
+                  <p className="mt-3 text-[0.95rem] leading-snug text-ink group-hover:underline underline-offset-4">
                     {a.title}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/about" className="text-ink text-[0.98rem] underline underline-offset-2 hover:text-ink-2">
-                  About WellaraMD
+                  </p>
                 </Link>
               </li>
-            </ul>
-          </section>
+            ))}
+          </ul>
+        </section>
 
-          <div className="mt-14 rounded-2xl border border-[var(--line)] bg-ivoryCard/60 p-6">
+        <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pb-20 lg:pb-28">
+          <div className="rounded-2xl border border-[var(--line)] bg-ivoryCard/60 p-6">
             <h2 className="text-ink text-[1.05rem] font-medium">Important information</h2>
-            <div className="muted text-[0.9rem] leading-relaxed mt-3 space-y-3">
+            <div className="text-ink-2 text-[0.9rem] leading-relaxed mt-3 space-y-3">
               <p>MyDose.ai is a software platform for licensed healthcare providers. It does not diagnose, prescribe, or dispense medication. All prescriptions are issued by independently licensed US physicians based on individual patient evaluation. All medications are dispensed by licensed US pharmacies.</p>
               <p>Compounded medications are prepared by a licensed US 503A compounding pharmacy. The specific compounded formulation has not undergone separate FDA approval. FDA-approved alternatives may be available; patients should discuss options with their prescribing physician.</p>
               <p>Individual results vary. Outcomes depend on adherence to your treatment plan, lifestyle factors, and individual biological response. No specific outcome is guaranteed. All medications carry potential risks and side effects; review your informed consent and discuss any concerns with your physician.</p>
             </div>
           </div>
-        </div>
+        </section>
       </main>
       <Footer />
     </>

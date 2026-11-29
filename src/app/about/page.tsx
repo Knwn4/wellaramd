@@ -6,18 +6,99 @@ import { SITE_URL } from "@/lib/site";
 /* ============================================================================
    /about — who WellaraMD is, in the facilitator framing LegitScript certified:
    a telehealth company, not a medical practice or a pharmacy. Answers the
-   "is WellaraMD legit?" question for people and for AI answers. Untracked
-   (not in tracked-paths.ts). Facts here must match /faq and the footer.
+   "is WellaraMD legit?" question for people and for AI answers (FAQPage).
+   Untracked (not in tracked-paths.ts). Every fact here must match /faq and the
+   footer. Photo is people only, no medication (public/about).
    ========================================================================== */
+
+const TITLE = "About WellaraMD";
+const DESCRIPTION =
+  "WellaraMD LLC is a LegitScript-certified telehealth company for women's weight, metabolic, and longevity care. How it works, who provides your care, who fills your prescription, and how to reach us.";
+const HERO = { src: "/about/hero.webp", width: 1200, height: 1500, alt: "Three women of different ages laughing together on a sunny walk" };
+const LEGITSCRIPT_VERIFY = "https://www.legitscript.com/websites/?checker_keywords=wellaramd.com";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description:
-    "WellaraMD LLC is a LegitScript-certified telehealth company for women's weight, metabolic, and longevity care. Who provides your care, who fills your prescription, and how to reach us.",
+  description: DESCRIPTION,
   alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    siteName: "WellaraMD",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: HERO.src, width: HERO.width, height: HERO.height, alt: HERO.alt }],
+  },
 };
 
-const LEGITSCRIPT_VERIFY = "https://www.legitscript.com/websites/?checker_keywords=wellaramd.com";
+/* The chain of care, in order. WellaraMD's own role is explained underneath. */
+const FLOW = [
+  {
+    who: "You",
+    what: "Complete a short online intake from home about your health history, medications, and goals.",
+  },
+  {
+    who: "A licensed provider",
+    what: "Physicians, nurse practitioners, and physician assistants with NVP Medical Group or MDSide, PLLC review it and decide whether treatment is appropriate.",
+  },
+  {
+    who: "A licensed pharmacy",
+    what: "The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy, fills approved prescriptions.",
+  },
+  {
+    who: "Your door",
+    what: "Treatment ships in discreet packaging, and your care team stays a message away in your patient portal.",
+  },
+];
+
+const COMMITMENTS = [
+  {
+    title: "A provider decides",
+    body: "A licensed provider reviews every intake. Not everyone is approved, and WellaraMD does not influence whether a prescription is issued.",
+  },
+  {
+    title: "Compounded, said plainly",
+    body: "The treatments we currently offer are compounded. Compounded medications are not FDA-approved, and we say so wherever we show one.",
+  },
+  {
+    title: "The price before you pay",
+    body: "Monthly prices are listed up front, the consultation fee is explained, and there is no membership fee.",
+  },
+  {
+    title: "No promises we can't keep",
+    body: "We never promise results or timelines. Results vary, and your provider talks through realistic goals, risks, and side effects with you.",
+  },
+  {
+    title: "Your information, protected",
+    body: "Your health information is protected under HIPAA and state law, and we never sell your personal or health information.",
+  },
+  {
+    title: "People you can reach",
+    body: "Message your care team through your patient portal, or reach our support team by phone or email.",
+  },
+];
+
+const FAQS: { q: string; a: string }[] = [
+  {
+    q: "Is WellaraMD legit?",
+    a: "WellaraMD LLC is a LegitScript-certified telehealth company. Care is provided by licensed providers with NVP Medical Group or MDSide, PLLC, and prescriptions are filled by The Pharmacy Hub LLC, a licensed 503A compounding pharmacy that is also LegitScript certified. You can verify our certification on LegitScript's website.",
+  },
+  {
+    q: "Is WellaraMD a medical practice or a pharmacy?",
+    a: "Neither. WellaraMD is a telehealth company. Independent, licensed providers make all medical decisions, and a licensed pharmacy fills prescriptions, through our platform partner, MyDose.",
+  },
+  {
+    q: "Where is WellaraMD located?",
+    a: "WellaraMD LLC's mailing address is 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA 92807. Care is delivered online, so there is no clinic to visit.",
+  },
+  {
+    q: "Does WellaraMD accept insurance?",
+    a: "No. WellaraMD is self-pay. You may be able to use an HSA or FSA card, depending on your plan.",
+  },
+  {
+    q: "How do I contact WellaraMD?",
+    a: "Email support@wellaramd.com or call (866) 667-5276, Monday to Friday, 9am to 5pm Pacific. WellaraMD is not for emergencies: call 911 or go to the nearest emergency room.",
+  },
+];
 
 const JSONLD = {
   "@context": "https://schema.org",
@@ -26,9 +107,19 @@ const JSONLD = {
       "@type": "AboutPage",
       "@id": `${SITE_URL}/about#page`,
       url: `${SITE_URL}/about`,
-      name: "About WellaraMD",
+      name: TITLE,
+      description: DESCRIPTION,
+      image: `${SITE_URL}${HERO.src}`,
       mainEntity: { "@id": `${SITE_URL}/#org` },
       isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -40,8 +131,6 @@ const JSONLD = {
   ],
 };
 
-const H2 = "display text-[1.5rem] leading-snug pt-6";
-const P = "text-[1.05rem] leading-[1.75] text-ink-2";
 const A = "text-ink underline underline-offset-2 hover:text-ink-2";
 
 export default function AboutPage() {
@@ -49,91 +138,155 @@ export default function AboutPage() {
     <main className="bg-ivory text-ink min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSONLD) }} />
 
-      <header className="mx-auto max-w-[760px] px-5 lg:px-8 h-20 flex items-center justify-between">
+      <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="logo text-[1.5rem] tracking-tight">
           wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
         </Link>
-        <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">Guides</Link>
+        <nav className="flex items-center gap-6">
+          <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">Guides</Link>
+          <Link href="/faq" className="eyebrow text-ink-2 hover:text-ink">FAQ</Link>
+        </nav>
       </header>
 
-      <article className="mx-auto max-w-[720px] px-5 lg:px-8 pt-6 lg:pt-10 pb-20 space-y-5">
-        <p className="eyebrow text-ink-2">About</p>
-        <h1 className="display text-[2.4rem] lg:text-[3.1rem] leading-[1.04]">About WellaraMD</h1>
-        <p className="text-[1.12rem] leading-relaxed text-ink-2">
-          WellaraMD LLC is a telehealth company focused on weight, metabolic, and longevity
-          care for women. We make it simple to start care online with licensed, US-based
-          providers, and we are careful about how we do it.
-        </p>
+      {/* Hero */}
+      <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pt-6 lg:pt-12 pb-16 lg:pb-24 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center">
+        <div>
+          <p className="eyebrow text-ink-2">About</p>
+          <h1 className="display text-[2.6rem] lg:text-[3.6rem] leading-[1.02] mt-3">{TITLE}</h1>
+          <p className="mt-5 text-[1.25rem] lg:text-[1.4rem] leading-snug text-ink">
+            Weight and metabolic care for women, built to be simple and clear about who does what.
+          </p>
+          <p className="mt-4 text-[1.02rem] leading-relaxed text-ink-2 max-w-[34rem]">
+            WellaraMD LLC is a telehealth company. We make it easy to start care online with
+            licensed, US-based providers, and we tell you plainly who reviews your health, who
+            fills your prescription, and what it costs.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/start" className="btn btn-ink">Start your visit</Link>
+            <Link href="/resources" className="btn btn-outline-dark">Read our guides</Link>
+          </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO.src}
+          alt={HERO.alt}
+          width={HERO.width}
+          height={HERO.height}
+          fetchPriority="high"
+          className="w-full h-auto aspect-[4/5] object-cover rounded-[var(--r)]"
+        />
+      </section>
 
-        <h2 className={H2}>What we are, and what we aren&rsquo;t</h2>
-        <p className={P}>
-          WellaraMD is not a medical practice or a pharmacy. We don&rsquo;t diagnose,
-          prescribe, compound, or dispense medication. We connect you with independent,
-          licensed providers and a licensed pharmacy through our platform partner, MyDose.
-        </p>
+      {/* Why */}
+      <section className="bg-ivory2 border-y border-[var(--line-soft)]">
+        <div className="mx-auto max-w-[820px] px-5 lg:px-8 py-16 lg:py-24 text-center">
+          <h2 className="display text-[2rem] lg:text-[2.8rem] leading-[1.05]">Why we built WellaraMD</h2>
+          <p className="mt-6 text-[1.1rem] lg:text-[1.2rem] leading-relaxed text-ink-2">
+            Starting weight and metabolic care shouldn&rsquo;t mean a long wait for an
+            appointment, prices you only learn at the end, or guessing who is behind a website.
+            We built WellaraMD so women can start online, see the price before they pay, and
+            know exactly who is responsible for each part of their care.
+          </p>
+        </div>
+      </section>
 
-        <h2 className={H2}>Who provides your care</h2>
-        <p className={P}>
-          Providers are licensed physicians, nurse practitioners, and physician assistants
-          with NVP Medical Group or MDSide, PLLC, the medical practices that deliver care
-          through MyDose. Each provider holds an active license in the state where you are
-          located and makes all medical decisions independently. Not everyone is approved,
-          and WellaraMD does not influence whether a prescription is issued.
-        </p>
+      {/* How the pieces fit */}
+      <section className="mx-auto max-w-[1100px] px-5 lg:px-8 py-16 lg:py-24">
+        <h2 className="display text-[2rem] lg:text-[2.8rem] leading-[1.05] max-w-[20ch]">How the pieces fit together</h2>
+        <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          {FLOW.map((s, i) => (
+            <li key={s.who} className="relative border-t-2 border-ink pt-5">
+              <span className="display text-[2.4rem] leading-none text-ink/25">{i + 1}</span>
+              <h3 className="display text-[1.35rem] leading-tight mt-2">{s.who}</h3>
+              <p className="mt-2 text-[0.96rem] leading-relaxed text-ink-2">{s.what}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-12 rounded-[var(--r)] bg-ink text-ivory p-7 lg:p-9 grid lg:grid-cols-[auto_1fr] gap-4 lg:gap-10 items-start">
+          <p className="display text-[1.5rem] lg:text-[1.7rem] leading-tight">Where WellaraMD fits</p>
+          <p className="text-[1rem] leading-relaxed text-ivory/80">
+            We bring these pieces together on our platform partner, MyDose, and support you
+            along the way. WellaraMD is not a medical practice or a pharmacy. We don&rsquo;t
+            diagnose, prescribe, compound, or dispense medication, and providers make every
+            medical decision independently.
+          </p>
+        </div>
+      </section>
 
-        <h2 className={H2}>Who fills your prescription</h2>
-        <p className={P}>
-          Prescriptions are filled and shipped by The Pharmacy Hub LLC (Miami, FL), a
-          licensed 503A compounding pharmacy and a LegitScript-certified pharmacy. The
-          treatments we currently offer are compounded. Compounded medications are not
-          FDA-approved, and the FDA does not review them for safety, effectiveness, or
-          quality. Here is{" "}
-          <Link href="/resources/503a-vs-503b-pharmacy" className={A}>what a 503A pharmacy is</Link>.
-        </p>
+      {/* Commitments */}
+      <section className="border-t border-[var(--line-soft)]">
+        <div className="mx-auto max-w-[1100px] px-5 lg:px-8 py-16 lg:py-24">
+          <h2 className="display text-[2rem] lg:text-[2.8rem] leading-[1.05]">What we stand by</h2>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+            {COMMITMENTS.map((c) => (
+              <div key={c.title} className="border-t border-[var(--line)] pt-5">
+                <h3 className="display text-[1.3rem] leading-tight">{c.title}</h3>
+                <p className="mt-2.5 text-[0.98rem] leading-relaxed text-ink-2">{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <h2 className={H2}>What we offer</h2>
-        <p className={P}>
-          Weight and metabolic care, including compounded GLP-1 protocols, and longevity
-          care. Every treatment is prescription-only and available only where a licensed
-          provider finds it appropriate. Availability depends on your state and the
-          treatment. See{" "}
-          <Link href="/resources/how-online-weight-care-works" className={A}>how online care works</Link>{" "}
-          and{" "}
-          <Link href="/resources/weight-and-longevity-care-cost" className={A}>what it costs</Link>.
-        </p>
+      {/* Certification */}
+      <section className="bg-ivory2 border-y border-[var(--line-soft)]">
+        <div className="mx-auto max-w-[1100px] px-5 lg:px-8 py-14 lg:py-20 grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
+          <a href={LEGITSCRIPT_VERIFY} target="_blank" rel="noopener noreferrer" title="Verify LegitScript Approval for www.wellaramd.com" className="inline-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://static.legitscript.com/seals/52535287.png"
+              alt="LegitScript Certified. Verify approval for www.wellaramd.com"
+              width={110}
+              height={119}
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <h2 className="display text-[1.8rem] lg:text-[2.2rem] leading-tight">LegitScript certified</h2>
+            <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-2 max-w-[44rem]">
+              LegitScript is an independent company that reviews online pharmacies and telehealth
+              providers against standards for licensing, legal compliance, and safe prescribing.
+              WellaraMD is certified, and so is the pharmacy that fills our prescriptions.{" "}
+              <a href={LEGITSCRIPT_VERIFY} target="_blank" rel="noopener noreferrer" className={A}>Verify our certification</a>{" "}
+              or read{" "}
+              <Link href="/resources/legitscript-certification" className={A}>what LegitScript certification means</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <h2 className={H2}>Certified, and easy to verify</h2>
-        <p className={P}>
-          WellaraMD is LegitScript certified.{" "}
-          <a href={LEGITSCRIPT_VERIFY} target="_blank" rel="noopener noreferrer" className={A}>
-            Verify our certification
-          </a>{" "}
-          on LegitScript&rsquo;s site, or read{" "}
-          <Link href="/resources/legitscript-certification" className={A}>what LegitScript certification means</Link>.
-        </p>
-
-        <h2 className={H2}>How we write about health</h2>
-        <p className={P}>
-          Our guides are educational, sourced, and never promise results. Read our{" "}
+      {/* Questions about WellaraMD */}
+      <section className="mx-auto max-w-[820px] px-5 lg:px-8 py-16 lg:py-24">
+        <h2 className="display text-[2rem] lg:text-[2.6rem] leading-[1.05]">Common questions about WellaraMD</h2>
+        <div className="mt-8 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+          {FAQS.map((f) => (
+            <div key={f.q} className="py-6">
+              <h3 className="text-ink text-[1.1rem] font-medium">{f.q}</h3>
+              <p className="mt-2 text-[1rem] leading-relaxed text-ink-2">{f.a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-[0.98rem] text-ink-2">
+          More answers about providers, pricing, and privacy are in our{" "}
+          <Link href="/faq" className={A}>FAQ</Link>, and how we write about health is in our{" "}
           <Link href="/editorial-standards" className={A}>editorial standards</Link>.
         </p>
+      </section>
 
-        <h2 className={H2}>Contact</h2>
-        <ul className="space-y-1.5 text-[1.02rem] leading-relaxed text-ink-2">
-          <li>WellaraMD LLC, 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA 92807</li>
-          <li>
-            Phone: <a href="tel:+18666675276" className={A}>(866) 667-5276</a> (toll-free),
-            Monday to Friday, 9am to 5pm Pacific
-          </li>
-          <li>
-            Email: <a href="mailto:support@wellaramd.com" className={A}>support@wellaramd.com</a>
-          </li>
-        </ul>
-        <p className="text-[0.9rem] leading-relaxed text-ink-2 pt-2">
-          WellaraMD is not for emergencies. If you have a medical emergency, call 911 or go
-          to the nearest emergency room.
-        </p>
-      </article>
+      {/* Closing call to action */}
+      <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pb-20 lg:pb-28">
+        <div className="rounded-[var(--r)] bg-ink text-ivory px-7 py-12 lg:px-14 lg:py-16 text-center">
+          <h2 className="display text-[2rem] lg:text-[2.8rem] leading-[1.05]">Start when you&rsquo;re ready.</h2>
+          <p className="mt-4 text-ivory/75 max-w-[36rem] mx-auto leading-relaxed">
+            A short online intake, reviewed by a licensed provider. You are only charged for
+            treatment if you are approved.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/start" className="btn !bg-ivory !text-ink hover:!bg-blush">Start your visit</Link>
+            <Link href="/resources/how-online-weight-care-works" className="btn border border-ivory/50 text-ivory hover:bg-ivory/10">How it works</Link>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </main>

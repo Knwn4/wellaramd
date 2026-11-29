@@ -91,7 +91,7 @@ const GROUPS: {
 ];
 
 const SAFETY = [
-  "Active ingredients from FDA-registered facilities",
+  "Reviewed by a licensed provider before anything ships",
   "Clinically guided protocols, never one size fits all",
   "Prescribed by providers licensed in your state",
   "Filled by US-licensed pharmacies",

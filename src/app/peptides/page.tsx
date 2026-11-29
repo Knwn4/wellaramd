@@ -104,7 +104,7 @@ const GROUPS: {
 ];
 
 const SAFETY = [
-  "Active ingredients from FDA-registered facilities",
+  "Reviewed by a licensed provider before anything ships",
   "Clinically guided protocols, never one size fits all",
   "Prescribed by providers licensed in your state",
   "Filled by US-licensed pharmacies",
@@ -132,7 +132,7 @@ const FAQ = [
   },
   {
     q: "How are WellaraMD peptides made and handled?",
-    a: "Prescriptions are filled by a US-licensed 503A pharmacy using active ingredients from FDA-registered facilities. Each vial is tested for purity and potency, then stored, handled, and packed for shipment.",
+    a: "Prescriptions are filled by a US-licensed 503A pharmacy. Each vial is tested for purity and potency, then stored, handled, and packed for shipment.",
   },
   {
     q: "How are these treatments taken?",

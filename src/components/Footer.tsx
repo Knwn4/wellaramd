@@ -16,6 +16,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
     title: "Learn",
     links: [
       { label: "How online care works", href: "/resources/how-online-weight-care-works" },
+      { label: "Choosing a provider", href: "/resources/how-to-choose-an-online-weight-clinic" },
       { label: "All guides", href: "/resources" },
       { label: "FAQs", href: "/faq" },
     ],
@@ -23,8 +24,10 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   {
     title: "Company",
     links: [
+      { label: "About us", href: "/about" },
       { label: "How it works", href: "/#how-it-works" },
       { label: "Our providers", href: "/#physicians" },
+      { label: "Editorial standards", href: "/editorial-standards" },
     ],
   },
   {

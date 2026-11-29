@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
-import { ARTICLES, getArticle } from "@/lib/articles";
+import { ARTICLES, getArticle, stripLinks } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
@@ -33,9 +33,60 @@ export async function generateMetadata({
   };
 }
 
+/* Inline links in guide copy: "[label](/path)" for internal pages (rendered with
+   next/link) or "[label](https://…)" for external sources. Plain text otherwise. */
+const LINK_RE = /\[([^\]]+)\]\(((?:\/|https?:\/\/)[^)\s]*)\)/g;
+
+function Inline({ text }: { text: string }) {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    const [whole, label, href] = m;
+    const at = m.index ?? 0;
+    if (at > last) parts.push(text.slice(last, at));
+    parts.push(
+      href.startsWith("/") ? (
+        <Link key={at} href={href} className="text-ink underline underline-offset-2 hover:text-ink-2">
+          {label}
+        </Link>
+      ) : (
+        <a
+          key={at}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          className="text-ink underline underline-offset-2 hover:text-ink-2"
+        >
+          {label}
+        </a>
+      ),
+    );
+    last = at + whole.length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+function faqJsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
+  if (!a.faqs?.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: a.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: stripLinks(f.a) },
+    })),
+  };
+}
+
 function articleJsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
-  const text = a.blocks
-    .map((b) => (b.type === "ul" ? b.items.join(" ") : b.text))
+  const text = [
+    a.answer ?? "",
+    ...a.blocks.map((b) => (b.type === "ul" ? b.items.join(" ") : b.text)),
+    ...(a.faqs ?? []).map((f) => `${f.q} ${f.a}`),
+  ]
+    .map(stripLinks)
     .join(" ");
   return {
     "@context": "https://schema.org",
@@ -90,6 +141,9 @@ export default async function ArticlePage({
     <main className="bg-ivory text-ink min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(article)) }} />
+      {article.faqs?.length ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(article)) }} />
+      ) : null}
 
       <header className="mx-auto max-w-[760px] px-5 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="logo text-[1.5rem] tracking-tight">
@@ -103,8 +157,21 @@ export default async function ArticlePage({
         <h1 className="display text-[2.2rem] lg:text-[2.9rem] leading-[1.05]">{article.title}</h1>
         <p className="mt-5 text-[1.1rem] leading-relaxed text-ink-2">{article.dek}</p>
         <p className="mt-5 text-[0.8rem] text-muted">
-          By the WellaraMD team · Updated {updated}
+          By the WellaraMD team · Updated {updated} ·{" "}
+          <Link href="/editorial-standards" className="underline underline-offset-2 hover:text-ink">
+            How we write guides
+          </Link>
         </p>
+
+        {/* Short answer first: the passage search engines and AI answers quote */}
+        {article.answer && (
+          <div className="mt-8 rounded-2xl border border-[var(--line)] bg-ivory2 p-6">
+            <p className="text-[0.8rem] font-medium text-ink">The short answer</p>
+            <p className="mt-2 text-[1.04rem] leading-relaxed text-ink-2">
+              <Inline text={article.answer} />
+            </p>
+          </div>
+        )}
 
         <div className="mt-10 space-y-5">
           {article.blocks.map((b, i) => {
@@ -119,17 +186,31 @@ export default async function ArticlePage({
                   {b.items.map((item, j) => (
                     <li key={j} className="flex gap-3 text-[1.02rem] leading-relaxed text-ink-2">
                       <span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
-                      <span>{item}</span>
+                      <span><Inline text={item} /></span>
                     </li>
                   ))}
                 </ul>
               );
             }
             return (
-              <p key={i} className="text-[1.05rem] leading-[1.75] text-ink-2">{b.text}</p>
+              <p key={i} className="text-[1.05rem] leading-[1.75] text-ink-2"><Inline text={b.text} /></p>
             );
           })}
         </div>
+
+        {article.faqs?.length ? (
+          <section className="mt-12">
+            <h2 className="display text-[1.5rem] leading-snug">Common questions</h2>
+            <div className="mt-6 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+              {article.faqs.map((f) => (
+                <div key={f.q} className="py-5">
+                  <h3 className="text-ink text-[1.05rem] font-medium">{f.q}</h3>
+                  <p className="mt-2 text-[1rem] leading-relaxed text-ink-2"><Inline text={f.a} /></p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* Compliance disclaimer */}
         <div className="mt-12 rounded-2xl bg-sand border border-[var(--line-soft)] p-6 text-[0.86rem] leading-relaxed text-ink-2">

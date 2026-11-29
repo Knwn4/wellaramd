@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ — WellaraMD",
+  title: "Questions About Online Weight Care, Pricing and Safety",
   description:
     "Answers about how WellaraMD works, providers and prescriptions, medications and safety, pharmacies, shipping, pricing, and privacy.",
+  alternates: { canonical: "/faq" },
+};
+
+const BREADCRUMB_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "FAQ", item: `${SITE_URL}/faq` },
+  ],
 };
 
 type QA = { q: string; a: React.ReactNode };
@@ -127,6 +138,10 @@ export default function FaqPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSONLD) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_JSONLD) }}
       />
       <header className="bg-ivory border-b border-[var(--line-soft)] sticky top-0 z-40">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-8 h-16 flex items-center justify-between">

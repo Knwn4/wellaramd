@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import { ARTICLES, getArticle } from "@/lib/articles";
+import { SITE_URL } from "@/lib/site";
 
-const BASE = "https://wellaramd.com";
+const BASE = SITE_URL;
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -62,8 +63,9 @@ function breadcrumbJsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Resources", item: `${BASE}/resources` },
-      { "@type": "ListItem", position: 2, name: a.title, item: `${BASE}/resources/${a.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${BASE}/resources` },
+      { "@type": "ListItem", position: 3, name: a.title, item: `${BASE}/resources/${a.slug}` },
     ],
   };
 }
@@ -170,6 +172,34 @@ export default async function ArticlePage({
           </Link>
         </div>
       </article>
+
+      {/* Related guides: internal links so each guide is reachable from the others */}
+      <section className="mx-auto max-w-[720px] px-5 lg:px-8 pb-20">
+        <p className="eyebrow text-ink-2 mb-4">More guides</p>
+        <ul className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+          {ARTICLES.filter((a) => a.slug !== article.slug).map((a) => (
+            <li key={a.slug}>
+              <Link
+                href={`/resources/${a.slug}`}
+                className="group flex items-baseline justify-between gap-6 py-5"
+              >
+                <span className="text-[1.02rem] text-ink group-hover:underline underline-offset-4">
+                  {a.title}
+                </span>
+                <span className="shrink-0 text-[0.8rem] text-muted">{a.readMins} min read</span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/faq" className="group flex items-baseline justify-between gap-6 py-5">
+              <span className="text-[1.02rem] text-ink group-hover:underline underline-offset-4">
+                Frequently asked questions
+              </span>
+              <span className="shrink-0 text-[0.8rem] text-muted">FAQ</span>
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <Footer />
     </main>

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Telehealth Informed Consent — WellaraMD",
+  title: "Telehealth Informed Consent",
+  description:
+    "What you agree to when you receive care by telehealth through WellaraMD and its provider network.",
   robots: { index: false },
 };
 

@@ -1,27 +1,37 @@
 const MYDOSE_LOGIN = "https://app.mydose.ai/";
 
+/* The footer is shared by the homepage, /faq, /resources, the guides and the legal
+   pages, so section links use "/#anchor": a bare "#anchor" only works on the
+   homepage and goes nowhere everywhere else. */
 const COLUMNS: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
     title: "Treatments",
     links: [
-      { label: "Browse all", href: "#treatments" },
-      { label: "Weight & metabolic", href: "#treatments" },
-      { label: "Longevity & peptides", href: "#treatments" },
+      { label: "Browse all", href: "/#treatments" },
+      { label: "Weight & metabolic", href: "/#treatments" },
+      { label: "Longevity & peptides", href: "/#treatments" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "How online care works", href: "/resources/how-online-weight-care-works" },
+      { label: "All guides", href: "/resources" },
+      { label: "FAQs", href: "/faq" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Our providers", href: "#physicians" },
-      { label: "FAQs", href: "/faq" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Our providers", href: "/#physicians" },
     ],
   },
   {
     title: "Support",
     links: [
       { label: "Log in", href: MYDOSE_LOGIN, external: true },
-      { label: "Start your evaluation", href: "#evaluation" },
+      { label: "Start your evaluation", href: "/#evaluation" },
       { label: "Contact", href: "mailto:support@wellaramd.com" },
     ],
   },
@@ -31,7 +41,7 @@ export default function Footer() {
   return (
     <footer className="relative bg-dark text-white overflow-hidden">
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 lg:px-8 pt-14 lg:pt-20 pb-8">
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
           {COLUMNS.map((c) => (
             <div key={c.title}>
               <div className="text-[0.72rem] uppercase tracking-[0.14em] text-white/45 mb-5">{c.title}</div>

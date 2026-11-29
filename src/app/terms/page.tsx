@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — WellaraMD",
+  title: "Terms and Conditions",
+  description:
+    "The terms that govern use of wellaramd.com and the WellaraMD telehealth service.",
   robots: { index: false },
 };
 

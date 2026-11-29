@@ -2,12 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { ARTICLES } from "@/lib/articles";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: "Weight and Metabolic Health Guides for Women",
   description:
     "Educational guides on women's weight, metabolic, and longevity health from WellaraMD. Clear, sourced, and reviewed for accuracy. Not medical advice.",
   alternates: { canonical: "/resources" },
+};
+
+const BREADCRUMB_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/resources` },
+  ],
 };
 
 export default function ResourcesPage() {
@@ -16,6 +26,10 @@ export default function ResourcesPage() {
 
   return (
     <main className="bg-ivory text-ink min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(BREADCRUMB_JSONLD) }}
+      />
       <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="logo text-[1.5rem] tracking-tight">
           wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>

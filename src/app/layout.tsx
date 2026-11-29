@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+import { SITE_URL } from "@/lib/site";
 
 /* Neo-grotesque for headlines + body (clean, editorial, high-clarity) */
 const grotesk = Geist({
@@ -27,55 +28,49 @@ const serif = Fraunces({
   display: "swap",
 });
 
+const HOME_TITLE = "Online Weight and Metabolic Care for Women | WellaraMD";
+const HOME_DESCRIPTION =
+  "Weight, metabolic, and longevity care built for women. Reviewed by licensed, US-based providers and delivered to your door.";
+
+/* No `alternates.canonical` and no `openGraph.url` here. Metadata merges down the
+   tree, so anything set in the root layout is inherited by every page that does not
+   override it (this is how /faq ended up canonicalized to the homepage). Each page
+   sets its own canonical; the homepage's lives in app/page.tsx. */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wellaramd.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "WellaraMD — Weight, Metabolic & Longevity Medicine for Women",
-    template: "%s — WellaraMD",
+    default: HOME_TITLE,
+    template: "%s | WellaraMD",
   },
-  description:
-    "Weight, metabolic, and longevity care built for women. Reviewed by licensed, US-based providers and delivered to your door.",
-  keywords: [
-    "weight loss telehealth",
-    "GLP-1",
-    "semaglutide",
-    "tirzepatide",
-    "metabolic health",
-    "longevity medicine",
-    "peptide therapy",
-    "women's health",
-    "telehealth",
-  ],
-  alternates: { canonical: "/" },
+  description: HOME_DESCRIPTION,
   openGraph: {
     type: "website",
-    url: "https://wellaramd.com",
     siteName: "WellaraMD",
-    title: "WellaraMD — Weight, Metabolic & Longevity Medicine for Women",
-    description:
-      "Weight, metabolic, and longevity care built for women. Reviewed by licensed, US-based providers and delivered to your door.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "WellaraMD — Weight, Metabolic & Longevity Medicine for Women",
+    title: HOME_TITLE,
     description:
       "Weight, metabolic, and longevity care built for women, reviewed by licensed providers.",
   },
-  // To verify in Google Search Console, add the code here:
-  // verification: { google: "<token>" },
+  // Search Console uses a Domain property (DNS-verified), so no verification tag is needed.
 };
 
 const ORG_JSONLD = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      // Organization, never MedicalBusiness/Pharmacy: WellaraMD is a facilitator,
+      // not a medical practice or a pharmacy (see .agents/product-marketing.md).
       "@type": "Organization",
-      "@id": "https://wellaramd.com/#org",
+      "@id": `${SITE_URL}/#org`,
       name: "WellaraMD",
       legalName: "WellaraMD LLC",
-      url: "https://wellaramd.com",
-      logo: "https://wellaramd.com/icon.png",
-      image: "https://wellaramd.com/opengraph-image.png",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      image: `${SITE_URL}/opengraph-image.png`,
       description:
         "WellaraMD connects patients with independent, licensed US providers and pharmacies for weight, metabolic, and longevity care via telehealth.",
       email: "support@wellaramd.com",
@@ -98,11 +93,11 @@ const ORG_JSONLD = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://wellaramd.com/#website",
-      url: "https://wellaramd.com",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "WellaraMD",
       inLanguage: "en-US",
-      publisher: { "@id": "https://wellaramd.com/#org" },
+      publisher: { "@id": `${SITE_URL}/#org` },
     },
   ],
 };

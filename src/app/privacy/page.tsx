@@ -3,9 +3,10 @@ import LegalPage from "@/components/LegalPage";
 import AdChoicesButton from "@/components/AdChoicesButton";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — WellaraMD",
+  title: "Privacy Policy",
   description:
     "How WellaraMD LLC collects, uses, stores, and shares information about visitors and patients.",
+  alternates: { canonical: "/privacy" },
 };
 
 const UL = "list-disc pl-5 space-y-1.5 marker:text-ink-2/50";

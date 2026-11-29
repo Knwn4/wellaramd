@@ -108,19 +108,19 @@ const F = {
 export const STATIC_CATALOG: Treatment[] = [
   // ── Peptides & longevity (MyDose packages) ────────────────────────────
   np("glutathione-inj", "Glutathione Injectable", ["immunity", "longevity"], 349, ["Injectable"], BOOK.glutathione),
-  t("nad", "NAD+ Injectable", ["longevity", "energy", "recovery", "focus"], [{ form: "Injectable", priceMonthly: 262.5 }], F.antiAging, BOOK.nadStk),
+  t("nad", "NAD+ Injectable", ["longevity", "energy", "recovery", "focus"], [{ form: "Injectable", priceMonthly: 299 }], F.antiAging, BOOK.nadStk),
   np("methylcobalamin-b12", "Methylcobalamin B12", ["energy", "longevity"], 165, ["Injectable"], BOOK.b12),
-  t("sermorelin", "Sermorelin", ["longevity", "recovery", "performance"], [{ form: "Injectable", priceMonthly: 300 }], F.sermorelin, BOOK.sermorelinStk),
-  np("pt-141", "PT-141", ["sexual-health"], 200, ["Injectable"], BOOK.pt141),
+  t("sermorelin", "Sermorelin", ["longevity", "recovery", "performance"], [{ form: "Injectable", priceMonthly: 299 }], F.sermorelin, BOOK.sermorelinStk),
+  np("pt-141", "PT-141", ["sexual-health"], 249, ["Injectable"], BOOK.pt141),
 
   // ── Weight & metabolic (MyDose packages) ──────────────────────────────
-  t("semaglutide-b12", "Semaglutide + B12", ["weight-loss"], [{ form: "Injectable", priceMonthly: 300 }], F.semaglutide, BOOK.semaB12),
+  t("semaglutide-b12", "Semaglutide + B12", ["weight-loss"], [{ form: "Injectable", priceMonthly: 299 }], F.semaglutide, BOOK.semaB12),
   t("tirzepatide-b12", "Tirzepatide + B12", ["weight-loss"], [{ form: "Injectable", priceMonthly: 249 }], F.tirzepatide, BOOK.tirzB12),
   np("tirzepatide-microdose", "Tirzepatide Microdosing", ["weight-loss"], 249, ["Sublingual"], BOOK.tirzMicro),
   np("semaglutide-b6", "Semaglutide + B6", ["weight-loss"], 350, ["Injectable"], BOOK.semaB6),
   np("tirzepatide-b6", "Tirzepatide + B6", ["weight-loss"], 249, ["Injectable"], BOOK.tirzB6),
-  np("tirzepatide-ondansetron", "Tirzepatide + Ondansetron ODT", ["weight-loss"], 189, ["ODT"], BOOK.tirzOnd),
-  np("semaglutide-ondansetron", "Semaglutide + Ondansetron ODT", ["weight-loss"], 149, ["ODT"], BOOK.semaOnd),
+  np("tirzepatide-ondansetron", "Tirzepatide + Ondansetron ODT", ["weight-loss"], 339, ["ODT"], BOOK.tirzOnd),
+  np("semaglutide-ondansetron", "Semaglutide + Ondansetron ODT", ["weight-loss"], 249, ["ODT"], BOOK.semaOnd),
   np("tirzepatide-b12-microdose", "Tirzepatide + B12 Microdose", ["weight-loss"], 199, ["Injectable"], BOOK.tirzB12Micro),
 
   // ── REMOVED for LegitScript application (Oct 2026) ─────────────────────

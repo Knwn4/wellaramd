@@ -8,11 +8,16 @@
  * Product pages stay untracked; paid traffic lands on /start.
  *
  * WellaraMD routes: "/" is the one-page storefront (all booking CTAs live here),
- * "/start" is the paid weight/metabolic LP, "/peptides" is the paid peptide LP,
- * "/faq" is neutral. The legal pages (/privacy, /terms, /telehealth) are noindex
- * and carry no booking CTAs, so they stay off this list and load no tags.
+ * "/start" is the paid weight/metabolic LP, "/faq" is neutral. The legal pages
+ * (/privacy, /terms, /telehealth) are noindex and carry no booking CTAs, so they
+ * stay off this list and load no tags.
+ *
+ * "/peptides" is NOT tracked (removed Nov 28 2026). The path itself names a
+ * treatment category, so a pixel there tells Meta which therapy a visitor is
+ * looking at, and no peptide ads run on Meta or Google yet. If peptide ads ever
+ * launch, send them to a neutrally named path and add that path here instead.
  */
-const TRACKED = [/^\/$/, /^\/start\/?$/, /^\/peptides\/?$/, /^\/faq\/?$/];
+const TRACKED = [/^\/$/, /^\/start\/?$/, /^\/faq\/?$/];
 
 export function isTrackedPath(path: string): boolean {
   return TRACKED.some((r) => r.test(path));

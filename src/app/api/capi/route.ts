@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isTrackedPath } from "@/lib/tracked-paths";
+import { META_PIXEL_ID } from "@/lib/meta-pixel";
 
 /**
  * Meta Conversions API relay for the storefront Lead. Copy to
@@ -8,12 +9,14 @@ import { isTrackedPath } from "@/lib/tracked-paths";
  * The event name is fixed here, so the browser cannot choose another, and there
  * is no custom_data at all: no value, currency, content_name, content_category
  * or content_ids. The page URL is rebuilt from an allowlisted path with no query
- * string. Inert until both env vars are set:
- *   NEXT_PUBLIC_META_PIXEL_ID   (also used by the browser pixel)
- *   META_CAPI_TOKEN             (server only)
+ * string. Inert until META_CAPI_TOKEN (server only) is set. The pixel id comes
+ * from lib/meta-pixel so the relay and the browser pixel always agree.
+ *
+ * The browser only calls this after the visitor has clicked Allow on the
+ * advertising banner (see components/Analytics.tsx).
  */
 
-const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const PIXEL = META_PIXEL_ID;
 const TOKEN = process.env.META_CAPI_TOKEN;
 const GRAPH = "https://graph.facebook.com/v21.0";
 

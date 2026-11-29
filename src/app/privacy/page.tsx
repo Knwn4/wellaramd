@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import AdChoicesButton from "@/components/AdChoicesButton";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — WellaraMD",
@@ -115,6 +116,7 @@ export default function PrivacyPage() {
                 <li><strong>Advertising technologies</strong> (including Meta and Google pixels and tags) are used on our general marketing pages to measure ad performance and show WellaraMD ads to visitors on other sites. You can opt out of targeted advertising at any time through our cookie settings or by enabling Global Privacy Control in your browser.</li>
               </ul>
               <p>We do not place advertising pixels on intake, checkout, or patient portal pages, and we do not share health information with advertising platforms. You can manage cookies in your browser settings, and we honor Global Privacy Control signals where required by law.</p>
+              <p><AdChoicesButton /></p>
             </>
           ),
         },

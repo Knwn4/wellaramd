@@ -46,7 +46,7 @@ const BOOK = {
   semaB12: "https://app.mydose.ai/patient/book-consultation/22008918-ddf7-426b-a328-96d807dadd09?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=84404c59-bf37-472e-92b6-c54b533c8f97",
   tirzB12: "https://app.mydose.ai/patient/book-consultation/aabe46cd-994e-4da3-8723-e2ab5dc89bbf?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=81a0da8b-7df9-4650-a0d9-c590b7feaf00",
   // products not on the original sheet — priced at consultation for now
-  glutathione: "https://app.mydose.ai/patient/book-consultation/9d1aff6b-0a9f-4547-b25b-d9fd67152bd2?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=dc13b414-cf58-41a9-9081-d1e86daec397",
+  glutathione: "https://app.mydose.ai/patient/book-consultation/8ffe295f-8cb7-43b1-ae1c-a6724b128165?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=36aea5fd-ce76-464b-aa35-4df78d549938",
   finasteride: "https://app.mydose.ai/patient/book-consultation/86d82d19-7943-4c59-8eb5-03586011b45c?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=298ba3a3-65f3-451b-89a6-c5eeeb3183b5",
   b12: "https://app.mydose.ai/patient/book-consultation/3f5d2189-5ac4-4e37-a0d4-9a0e90f28b7a?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=4808de1b-cffe-4ed2-8096-d0178e9e3020",
   motsc: "https://app.mydose.ai/patient/book-consultation/07abd252-f0a3-4b3c-9ca1-be3bdee58b7d?location_id=loc_70c3de9e-f419-4021-bf4f-5cc664fc0ad3&overrideId=352032c1-688c-49d0-a681-03cc69ffbc1b",

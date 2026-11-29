@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
-import { ARTICLES, getArticle, stripLinks } from "@/lib/articles";
+import { ARTICLES, getArticle, guideImage, headingId, stripLinks } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
@@ -19,6 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return { title: "Not found" };
+  const img = guideImage(article.slug);
   return {
     title: article.title,
     description: article.description,
@@ -29,7 +30,9 @@ export async function generateMetadata({
       title: article.title,
       description: article.description,
       publishedTime: article.updated,
+      images: [{ url: img.hero, width: img.width, height: img.height, alt: article.imageAlt }],
     },
+    twitter: { card: "summary_large_image", images: [img.hero] },
   };
 }
 
@@ -106,6 +109,8 @@ function articleJsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
       logo: { "@type": "ImageObject", url: `${BASE}/icon.png` },
     },
     citation: a.sources.map((s) => s.url),
+    image: `${BASE}${guideImage(a.slug).hero}`,
+    about: { "@type": "Thing", name: a.topic },
   };
 }
 
@@ -136,6 +141,30 @@ export default async function ArticlePage({
     month: "long",
     day: "numeric",
   });
+  const img = guideImage(article.slug);
+
+  // "On this page": every h2 in the guide, plus the questions block.
+  const toc = [
+    ...article.blocks.flatMap((b) => (b.type === "h2" ? [{ id: headingId(b.text), label: b.text }] : [])),
+    ...(article.faqs?.length ? [{ id: "common-questions", label: "Common questions" }] : []),
+  ];
+  const sameTopic = ARTICLES.filter((a) => a.slug !== article.slug && a.topic === article.topic);
+  const otherTopics = ARTICLES.filter((a) => a.slug !== article.slug && a.topic !== article.topic);
+
+  const tocLinks = (
+    <ul className="mt-3 space-y-2.5 border-l border-[var(--line)]">
+      {toc.map((t) => (
+        <li key={t.id}>
+          <a
+            href={`#${t.id}`}
+            className="block -ml-px border-l border-transparent pl-4 text-[0.86rem] leading-snug text-ink-2 hover:border-ink hover:text-ink"
+          >
+            {t.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <main className="bg-ivory text-ink min-h-screen">
@@ -145,129 +174,185 @@ export default async function ArticlePage({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(article)) }} />
       ) : null}
 
-      <header className="mx-auto max-w-[760px] px-5 lg:px-8 h-20 flex items-center justify-between">
+      <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="logo text-[1.5rem] tracking-tight">
           wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
         </Link>
-        <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">All resources</Link>
+        <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">All guides</Link>
       </header>
 
-      <article className="mx-auto max-w-[720px] px-5 lg:px-8 pt-6 lg:pt-10 pb-16">
-        <p className="eyebrow text-ink-2 mb-4">{article.pillar} · {article.readMins} min read</p>
-        <h1 className="display text-[2.2rem] lg:text-[2.9rem] leading-[1.05]">{article.title}</h1>
-        <p className="mt-5 text-[1.1rem] leading-relaxed text-ink-2">{article.dek}</p>
-        <p className="mt-5 text-[0.8rem] text-muted">
-          By the WellaraMD team · Updated {updated} ·{" "}
-          <Link href="/editorial-standards" className="underline underline-offset-2 hover:text-ink">
-            How we write guides
-          </Link>
-        </p>
-
-        {/* Short answer first: the passage search engines and AI answers quote */}
-        {article.answer && (
-          <div className="mt-8 rounded-2xl border border-[var(--line)] bg-ivory2 p-6">
-            <p className="text-[0.8rem] font-medium text-ink">The short answer</p>
-            <p className="mt-2 text-[1.04rem] leading-relaxed text-ink-2">
-              <Inline text={article.answer} />
-            </p>
-          </div>
-        )}
-
-        <div className="mt-10 space-y-5">
-          {article.blocks.map((b, i) => {
-            if (b.type === "h2") {
-              return (
-                <h2 key={i} className="display text-[1.5rem] leading-snug pt-4">{b.text}</h2>
-              );
-            }
-            if (b.type === "ul") {
-              return (
-                <ul key={i} className="space-y-2.5 pl-1">
-                  {b.items.map((item, j) => (
-                    <li key={j} className="flex gap-3 text-[1.02rem] leading-relaxed text-ink-2">
-                      <span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
-                      <span><Inline text={item} /></span>
-                    </li>
-                  ))}
-                </ul>
-              );
-            }
-            return (
-              <p key={i} className="text-[1.05rem] leading-[1.75] text-ink-2"><Inline text={b.text} /></p>
-            );
-          })}
+      {/* Title block + hero photo (people only, no medication) */}
+      <div className="mx-auto max-w-[1100px] px-5 lg:px-8 pt-4 lg:pt-8">
+        <nav aria-label="Breadcrumb" className="text-[0.8rem] text-muted">
+          <Link href="/resources" className="hover:text-ink">Guides</Link>
+          <span className="mx-2">/</span>
+          <Link href={`/resources#${headingId(article.topic)}`} className="hover:text-ink">{article.topic}</Link>
+        </nav>
+        <div className="max-w-[780px]">
+          <h1 className="display text-[2.2rem] lg:text-[3.1rem] leading-[1.05] mt-4">{article.title}</h1>
+          <p className="mt-5 text-[1.1rem] leading-relaxed text-ink-2">{article.dek}</p>
+          <p className="mt-5 text-[0.8rem] text-muted">
+            By the WellaraMD team · Updated {updated} · {article.readMins} min read ·{" "}
+            <Link href="/editorial-standards" className="underline underline-offset-2 hover:text-ink">
+              How we write guides
+            </Link>
+          </p>
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={img.hero}
+          alt={article.imageAlt}
+          width={img.width}
+          height={img.height}
+          fetchPriority="high"
+          className="mt-8 w-full h-auto aspect-[16/9] object-cover rounded-[var(--r)]"
+        />
+      </div>
 
-        {article.faqs?.length ? (
-          <section className="mt-12">
-            <h2 className="display text-[1.5rem] leading-snug">Common questions</h2>
-            <div className="mt-6 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
-              {article.faqs.map((f) => (
-                <div key={f.q} className="py-5">
-                  <h3 className="text-ink text-[1.05rem] font-medium">{f.q}</h3>
-                  <p className="mt-2 text-[1rem] leading-relaxed text-ink-2"><Inline text={f.a} /></p>
-                </div>
-              ))}
+      <div className="mx-auto max-w-[1100px] px-5 lg:px-8 pt-10 pb-16 lg:grid lg:grid-cols-[220px_minmax(0,720px)] lg:gap-16">
+        {/* Contents: sticky sidebar on desktop */}
+        <aside className="hidden lg:block">
+          <nav aria-label="On this page" className="sticky top-8">
+            <p className="text-[0.8rem] font-medium text-ink">On this page</p>
+            {tocLinks}
+          </nav>
+        </aside>
+
+        <article className="min-w-0">
+          {/* Contents: collapsible on phones */}
+          <details className="lg:hidden mb-8 rounded-2xl border border-[var(--line)] p-4">
+            <summary className="cursor-pointer text-[0.92rem] font-medium text-ink">On this page</summary>
+            {tocLinks}
+          </details>
+
+          {/* Short answer first: the passage search engines and AI answers quote */}
+          {article.answer && (
+            <div className="rounded-2xl border border-[var(--line)] bg-ivory2 p-6">
+              <p className="text-[0.8rem] font-medium text-ink">The short answer</p>
+              <p className="mt-2 text-[1.04rem] leading-relaxed text-ink-2">
+                <Inline text={article.answer} />
+              </p>
             </div>
-          </section>
-        ) : null}
+          )}
 
-        {/* Compliance disclaimer */}
-        <div className="mt-12 rounded-2xl bg-sand border border-[var(--line-soft)] p-6 text-[0.86rem] leading-relaxed text-ink-2">
-          This article is for general education and is not medical advice. A licensed
-          provider decides whether any treatment is appropriate for you, and not everyone
-          is approved. Some treatments may be compounded; compounded medications are not
-          FDA-approved.
-        </div>
+          <div className="mt-10 space-y-5">
+            {article.blocks.map((b, i) => {
+              if (b.type === "h2") {
+                return (
+                  <h2 key={i} id={headingId(b.text)} className="display text-[1.5rem] leading-snug pt-4 scroll-mt-8">
+                    {b.text}
+                  </h2>
+                );
+              }
+              if (b.type === "ul") {
+                return (
+                  <ul key={i} className="space-y-2.5 pl-1">
+                    {b.items.map((item, j) => (
+                      <li key={j} className="flex gap-3 text-[1.02rem] leading-relaxed text-ink-2">
+                        <span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-ink shrink-0" />
+                        <span><Inline text={item} /></span>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+              return (
+                <p key={i} className="text-[1.05rem] leading-[1.75] text-ink-2"><Inline text={b.text} /></p>
+              );
+            })}
+          </div>
 
-        {/* Sources */}
-        {article.sources.length > 0 && (
-          <div className="mt-10">
-            <p className="eyebrow text-ink-2 mb-3">Sources</p>
-            <ul className="space-y-1.5">
-              {article.sources.map((s) => (
-                <li key={s.url}>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    className="text-[0.9rem] text-ink-2 underline underline-offset-2 hover:text-ink break-words"
-                  >
-                    {s.label}
-                  </a>
+          {article.faqs?.length ? (
+            <section id="common-questions" className="mt-12 scroll-mt-8">
+              <h2 className="display text-[1.5rem] leading-snug">Common questions</h2>
+              <div className="mt-6 divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
+                {article.faqs.map((f) => (
+                  <div key={f.q} className="py-5">
+                    <h3 className="text-ink text-[1.05rem] font-medium">{f.q}</h3>
+                    <p className="mt-2 text-[1rem] leading-relaxed text-ink-2"><Inline text={f.a} /></p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {/* Compliance disclaimer */}
+          <div className="mt-12 rounded-2xl bg-sand border border-[var(--line-soft)] p-6 text-[0.86rem] leading-relaxed text-ink-2">
+            This article is for general education and is not medical advice. A licensed
+            provider decides whether any treatment is appropriate for you, and not everyone
+            is approved. Some treatments may be compounded; compounded medications are not
+            FDA-approved.
+          </div>
+
+          {/* Sources */}
+          {article.sources.length > 0 && (
+            <div className="mt-10">
+              <p className="eyebrow text-ink-2 mb-3">Sources</p>
+              <ul className="space-y-1.5">
+                {article.sources.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="text-[0.9rem] text-ink-2 underline underline-offset-2 hover:text-ink break-words"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Soft CTA to the neutral landing page */}
+          <div className="mt-12 rounded-[var(--r)] bg-ink text-ivory p-8 text-center">
+            <h2 className="display text-[1.6rem] lg:text-[2rem]">Talk to a licensed provider</h2>
+            <p className="mt-3 text-ivory/70 max-w-[34rem] mx-auto leading-relaxed text-[0.98rem]">
+              Weight, metabolic, and longevity care for women, reviewed online by licensed,
+              US-based providers.
+            </p>
+            <Link href="/start" className="btn !bg-ivory !text-ink hover:!bg-blush mt-7">
+              Check eligibility
+            </Link>
+          </div>
+        </article>
+      </div>
+
+      {/* Related guides: same topic first, then everything else */}
+      <section className="mx-auto max-w-[1100px] px-5 lg:px-8 pb-20">
+        {sameTopic.length > 0 && (
+          <>
+            <p className="eyebrow text-ink-2 mb-5">More on {article.topic.toLowerCase()}</p>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+              {sameTopic.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/resources/${a.slug}`} className="group block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={guideImage(a.slug).card}
+                      alt={a.imageAlt}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto aspect-[16/9] object-cover rounded-2xl"
+                    />
+                    <p className="mt-3 text-[1.02rem] text-ink group-hover:underline underline-offset-4">{a.title}</p>
+                    <p className="mt-1 text-[0.8rem] text-muted">{a.readMins} min read</p>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </>
         )}
-
-        {/* Soft CTA to the neutral landing page */}
-        <div className="mt-12 rounded-[var(--r)] bg-ink text-ivory p-8 text-center">
-          <h2 className="display text-[1.6rem] lg:text-[2rem]">Talk to a licensed provider</h2>
-          <p className="mt-3 text-ivory/70 max-w-[34rem] mx-auto leading-relaxed text-[0.98rem]">
-            Weight, metabolic, and longevity care for women, reviewed online by licensed,
-            US-based providers.
-          </p>
-          <Link href="/start" className="btn !bg-ivory !text-ink hover:!bg-blush mt-7">
-            Check eligibility
-          </Link>
-        </div>
-      </article>
-
-      {/* Related guides: internal links so each guide is reachable from the others */}
-      <section className="mx-auto max-w-[720px] px-5 lg:px-8 pb-20">
-        <p className="eyebrow text-ink-2 mb-4">More guides</p>
+        <p className="eyebrow text-ink-2 mb-4">Other guides</p>
         <ul className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]">
-          {ARTICLES.filter((a) => a.slug !== article.slug).map((a) => (
+          {otherTopics.map((a) => (
             <li key={a.slug}>
-              <Link
-                href={`/resources/${a.slug}`}
-                className="group flex items-baseline justify-between gap-6 py-5"
-              >
-                <span className="text-[1.02rem] text-ink group-hover:underline underline-offset-4">
-                  {a.title}
-                </span>
-                <span className="shrink-0 text-[0.8rem] text-muted">{a.readMins} min read</span>
+              <Link href={`/resources/${a.slug}`} className="group flex items-baseline justify-between gap-6 py-5">
+                <span className="text-[1.02rem] text-ink group-hover:underline underline-offset-4">{a.title}</span>
+                <span className="shrink-0 text-[0.8rem] text-muted">{a.topic}</span>
               </Link>
             </li>
           ))}

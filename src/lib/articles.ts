@@ -33,6 +33,9 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] };
 
+export const TOPICS = ["Getting started", "GLP-1 medications", "Trust and safety"] as const;
+export type Topic = (typeof TOPICS)[number];
+
 export type Article = {
   slug: string;
   title: string;
@@ -41,6 +44,10 @@ export type Article = {
   pillar: "Weight" | "Metabolic" | "Longevity" | "Guides";
   updated: string; // ISO date of the last meaningful content change
   readMins: number;
+  /** Hub section on /resources. */
+  topic: Topic;
+  /** Alt text for the guide's hero photo at /guides/<slug>.webp (people only, no medication). */
+  imageAlt: string;
   answer?: string;
   blocks: Block[];
   faqs?: { q: string; a: string }[];
@@ -50,6 +57,16 @@ export type Article = {
 /** "[label](href)" -> "label", for structured data and word counts. */
 export function stripLinks(text: string): string {
   return text.replace(/\[([^\]]+)\]\([^)\s]*\)/g, "$1");
+}
+
+/** Hero and card images for a guide (WebP, generated from public/guides). */
+export function guideImage(slug: string) {
+  return { hero: `/guides/${slug}.webp`, card: `/guides/${slug}-card.webp`, width: 1600, height: 900 };
+}
+
+/** Stable anchor id for an h2, used by the contents sidebar. */
+export function headingId(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 const LEGITSCRIPT_VERIFY = "https://www.legitscript.com/websites/?checker_keywords=wellaramd.com";
@@ -64,6 +81,8 @@ export const ARTICLES: Article[] = [
     pillar: "Weight",
     updated: "2026-11-29",
     readMins: 6,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman in a camel coat walking in an autumn park",
     answer:
       "GLP-1 medications mimic a hormone your gut releases after you eat. They slow how quickly the stomach empties, reduce appetite for many people, and support steadier blood sugar. Semaglutide acts on GLP-1, and tirzepatide acts on GLP-1 and GIP. They are prescription-only, and a licensed provider decides whether one is appropriate for you.",
     blocks: [
@@ -130,7 +149,9 @@ export const ARTICLES: Article[] = [
       "A step-by-step look at how online weight and metabolic care works through a telehealth platform, what a licensed provider reviews, and when an in-person visit is needed instead.",
     pillar: "Weight",
     updated: "2026-11-29",
-    readMins: 6,
+    readMins: 7,
+    topic: "Getting started",
+    imageAlt: "A woman at her kitchen table with a laptop and a cup of coffee",
     answer:
       "Online weight care starts with a health intake you complete from home. A provider licensed in your state reviews it, by video or phone where state law requires, and decides whether a treatment is appropriate. If it is, a licensed pharmacy ships it to you, and you stay in touch with your care team through a patient portal.",
     blocks: [
@@ -163,6 +184,22 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "With WellaraMD, a consultation fee is charged when you submit your intake for review. The cost of treatment is placed as a hold on your card and charged only if a provider approves it. The full breakdown is in our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost).",
+      },
+      { type: "h2", text: "What should you have ready before you start?" },
+      {
+        type: "ul",
+        items: [
+          "A list of your current medications and supplements, with doses if you know them.",
+          "Your health history, including past and current conditions and any surgeries.",
+          "Recent lab results, if you have them. A provider may ask for lab work before deciding.",
+          "A photo ID. Your identity and location are verified before your evaluation.",
+          "A shipping address in a state where care is available.",
+        ],
+      },
+      { type: "h2", text: "What happens after you're approved?" },
+      {
+        type: "p",
+        text: "A licensed pharmacy fills your prescription and ships it in discreet packaging, usually within a few business days. Some medications ship cold and need to be refrigerated when they arrive. Monthly plans renew until you cancel, each refill needs an active prescription, and your provider may check in before refills.",
       },
       { type: "h2", text: "When is an in-person visit the better choice?" },
       {
@@ -197,6 +234,10 @@ export const ARTICLES: Article[] = [
         q: "Is online weight care right for everyone?",
         a: "No. Some conditions need an in-person exam, and some medications aren't appropriate for some people. A licensed provider makes that call after reviewing your health information.",
       },
+      {
+        q: "Do I need lab work?",
+        a: "Not always. Depending on your health history, a provider may ask for lab work before deciding whether a treatment is appropriate.",
+      },
     ],
     sources: [
       { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
@@ -213,6 +254,8 @@ export const ARTICLES: Article[] = [
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 5,
+    topic: "Getting started",
+    imageAlt: "A woman writing in a notebook next to her laptop",
     answer:
       "Cash-pay telehealth usually has two parts: a consultation fee for the provider's review, and a monthly treatment price you pay only if a provider approves treatment. With WellaraMD, the consultation fee is charged when you submit your intake, treatment is held on your card and charged only if you're approved, and there is no membership fee.",
     blocks: [
@@ -285,7 +328,9 @@ export const ARTICLES: Article[] = [
       "A practical checklist for choosing an online weight care provider: licensed providers, a real prescription, a named licensed pharmacy, LegitScript certification, clear pricing, and the red flags to avoid.",
     pillar: "Guides",
     updated: "2026-11-29",
-    readMins: 6,
+    readMins: 7,
+    topic: "Getting started",
+    imageAlt: "A woman on a sofa reading on her phone",
     answer:
       "Choose a service that requires a real health intake and a prescription from a provider licensed in your state, names the licensed pharmacy that fills it, says plainly whether a medication is compounded, shows the price before you pay, and can be verified with LegitScript. Skip anyone offering medication without a prescription or promising results.",
     blocks: [
@@ -332,6 +377,23 @@ export const ARTICLES: Article[] = [
       {
         type: "p",
         text: "No one can promise a specific result or timeline from a prescription medication. Guarantees, before and after photos, and claims that a product works the same as a brand-name drug are all reasons to keep looking.",
+      },
+      { type: "h2", text: "Questions to ask before you sign up" },
+      {
+        type: "p",
+        text: "A trustworthy service will answer these plainly, usually on its FAQ page, before you pay anything:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Who are the providers, and are they licensed in my state?",
+          "Which pharmacy fills my prescription, and is it licensed?",
+          "Is the medication compounded or FDA-approved?",
+          "What will I pay, when am I charged, and is there a consultation fee?",
+          "Is this a subscription, and how do I cancel?",
+          "How do I reach my care team about side effects or questions?",
+          "Can I verify the service with LegitScript?",
+        ],
       },
       { type: "h2", text: "Red flags at a glance" },
       {
@@ -383,6 +445,8 @@ export const ARTICLES: Article[] = [
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 5,
+    topic: "Trust and safety",
+    imageAlt: "A woman with silver hair reading a letter at her desk",
     answer:
       "LegitScript certification means an independent company has reviewed an online pharmacy or telehealth provider against standards for licensing, legal compliance, and prescribing only after care from a licensed professional, and keeps monitoring it. It does not mean any medication is FDA-approved, and it doesn't guarantee results. You can look up any site by name on LegitScript's website.",
     blocks: [
@@ -469,6 +533,8 @@ export const ARTICLES: Article[] = [
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 5,
+    topic: "Trust and safety",
+    imageAlt: "A woman walking down a sunny city street with a tote bag",
     answer:
       "A 503A pharmacy is a state-licensed pharmacy that compounds medication for an individual patient based on a prescription, overseen mainly by its state board of pharmacy. A 503B outsourcing facility registers with the FDA, can compound larger batches, must follow federal manufacturing quality rules, and is inspected by the FDA. Medications from either are not FDA-approved.",
     blocks: [
@@ -541,6 +607,8 @@ export const ARTICLES: Article[] = [
     pillar: "Weight",
     updated: "2026-11-29",
     readMins: 5,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman resting by a window with a glass of water",
     answer:
       "Nausea is one of the most common side effects of GLP-1 medications such as semaglutide and tirzepatide. Smaller meals, bland foods, and steady fluids may help, and NIH notes that most side effects of these medications are mild and often improve with continued use. Tell your care team if nausea is severe or doesn't go away.",
     blocks: [
@@ -631,6 +699,8 @@ export const ARTICLES: Article[] = [
     pillar: "Weight",
     updated: "2026-11-29",
     readMins: 6,
+    topic: "GLP-1 medications",
+    imageAlt: "Two friends talking over tea at a cafe",
     answer:
       "Semaglutide acts on one hormone pathway, GLP-1. Tirzepatide acts on two, GIP and GLP-1. Both are prescription medications usually taken as a weekly injection, and they share similar common side effects and a warning about thyroid tumors. Which one, if either, is right for you is a decision for a licensed provider.",
     blocks: [

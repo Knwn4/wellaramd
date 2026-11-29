@@ -2,13 +2,13 @@ import Reveal from "./Reveal";
 
 const PROPS = [
   {
-    title: "Physician reviewed",
+    title: "Provider reviewed",
     body: "A licensed provider reads your intake and confirms a treatment is right for you before anything is prescribed.",
     icon: <IconCheckShield />,
   },
   {
-    title: "Specialists in women's health",
-    body: "Weight, metabolic, and longevity care are the whole practice, not a side category.",
+    title: "Focused on women's health",
+    body: "Weight, metabolic, and longevity care for women is all we focus on, not a side category.",
     icon: <IconBloom />,
   },
   {
@@ -18,7 +18,7 @@ const PROPS = [
   },
   {
     title: "Discreet delivery",
-    body: "Your treatment ships to your door in plain packaging, with ongoing monitoring built in.",
+    body: "Your treatment ships to your door in plain packaging, with your care team a message away.",
     icon: <IconParcel />,
   },
 ];
@@ -44,9 +44,10 @@ export default function ValueProps() {
               <span style={{ color: "#5E7350" }}>100% online.</span>
             </h2>
             <p className="muted text-[1.05rem] mt-6 max-w-md leading-relaxed">
-              Most women are told their labs are &ldquo;normal&rdquo; and sent
-              home. We measure what actually matters, treat what we find, and stay
-              with you as your body changes.
+              Start from home with a short online intake. A licensed provider
+              reviews your history and prescribes only what is appropriate for
+              you, and your care team stays a message away while you are on
+              treatment.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#treatments" className="btn btn-ink">Find your treatment</a>

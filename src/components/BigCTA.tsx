@@ -32,11 +32,12 @@ export default function BigCTA() {
           <div className="relative z-10">
             <span className="eyebrow-s text-ink-2">Ready to begin?</span>
             <h2 className="display text-ink text-[2.6rem] sm:text-[3.6rem] lg:text-[4.6rem] leading-[1.02] mt-4 max-w-[18ch] mx-auto">
-              Feel like yourself again.
+              Start when you&rsquo;re ready.
             </h2>
             <p className="muted text-[1.05rem] mt-6 max-w-lg mx-auto">
-              Start with a free medical intake. A licensed provider reviews it and
-              tells you honestly whether treatment is right for you.
+              Begin with a short online intake. A licensed provider reviews it and
+              tells you honestly whether treatment is right for you. You are only
+              charged for treatment if you are approved.
             </p>
             <a href="#treatments" className="btn btn-ink mt-10">
               Find your treatment

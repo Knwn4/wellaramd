@@ -4,17 +4,17 @@ const STEPS = [
   {
     n: "[01]",
     title: "Share your history",
-    body: "Complete a free medical intake and symptom history. It takes a few minutes and costs nothing.",
+    body: "Complete a short online intake about your health history. It takes a few minutes, and a consultation fee applies when you submit it for review.",
   },
   {
     n: "[02]",
-    title: "Physician review",
-    body: "A licensed provider reviews your history and labs, then decides whether treatment is appropriate for you.",
+    title: "Provider review",
+    body: "A licensed provider reviews your history, then decides whether treatment is appropriate for you. Not everyone is approved.",
   },
   {
     n: "[03]",
-    title: "Delivered & monitored",
-    body: "Approved treatment ships discreetly to your door, and your physician keeps following your progress.",
+    title: "Delivered & supported",
+    body: "Approved treatment ships discreetly to your door, and your care team stays a message away.",
   },
 ];
 

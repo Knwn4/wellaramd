@@ -21,7 +21,7 @@ const ITEMS = [
   },
   {
     q: "Which states do you serve?",
-    a: "All 50 states, though availability of specific treatments may vary by state. You must be physically located in a state we serve at the time of your evaluation.",
+    a: "Availability depends on your state and the treatment, because providers and the pharmacy must be licensed where you are. You must be physically located in a state we serve at the time of your evaluation.",
   },
 ];
 

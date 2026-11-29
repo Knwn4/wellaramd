@@ -12,13 +12,13 @@ export default function BestCare() {
           {/* Copy — mirrors the "Care that stays with you" block below (order flipped: figure left) */}
           <Reveal className="order-1 lg:order-2">
             <h2 className="display text-ink text-[2.6rem] sm:text-[3.4rem] lg:text-[4.2rem] leading-[1.02]">
-              The best care,
+              Real care,
               <br />
-              by the best in medicine.
+              from licensed providers.
             </h2>
 
             <div className="mt-8 pt-6 border-t border-[var(--line)] max-w-md">
-              <p className="eyebrow-s text-ink-2">Physician led, never a call center</p>
+              <p className="eyebrow-s text-ink-2">A provider reviews every visit</p>
               <p className="muted text-[1rem] mt-4 leading-relaxed">
                 Behind every detail is a network of licensed, US-based providers who
                 review your intake, prescribe only what is appropriate for you, and

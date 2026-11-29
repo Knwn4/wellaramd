@@ -86,7 +86,7 @@ export default function VideoHero() {
               Weight, metabolic and longevity care, built for women.
             </span>{" "}
             <span className="text-white/75">
-              Reviewed by licensed physicians and delivered to your door.
+              Reviewed by licensed providers and delivered to your door.
             </span>
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
@@ -101,7 +101,7 @@ export default function VideoHero() {
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {["Physician reviewed", "US licensed pharmacies", "No membership required"].map((t) => (
+          {["Provider reviewed", "US licensed pharmacies", "No membership required"].map((t) => (
             <span key={t} className="flex items-center gap-2 eyebrow-s text-white/70">
               <span className="w-1 h-1 rounded-full bg-white/50" />
               {t}

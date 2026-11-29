@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import { Product } from "./Visuals";
+import { COMPOUNDED_LABEL } from "@/lib/compliance";
 
 export default function MedicalSupport() {
   return (
@@ -19,11 +20,11 @@ export default function MedicalSupport() {
             </h2>
 
             <div className="mt-8 pt-6 border-t border-[var(--line)] max-w-md">
-              <p className="eyebrow-s text-ink-2">Physician review, 100% online</p>
+              <p className="eyebrow-s text-ink-2">Provider review, 100% online</p>
               <p className="muted text-[1rem] mt-4 leading-relaxed">
-                A licensed provider reviews your intake and labs, decides what is
-                actually appropriate for you, and keeps following your progress —
-                adjusting as your body changes.
+                A licensed provider reviews your intake and decides what is actually
+                appropriate for you. After that, your care team stays reachable
+                through your patient portal for questions, side effects and refills.
               </p>
               <a href="#treatments" className="btn btn-ink mt-8">
                 Find your treatment
@@ -54,18 +55,16 @@ export default function MedicalSupport() {
                 <p className="display text-ink text-[1.5rem] mt-3 leading-tight">
                   Metabolic Health
                 </p>
-                <svg viewBox="0 0 160 40" className="w-full h-9 mt-2" fill="none" aria-hidden>
-                  <polyline
-                    points="0,30 26,26 52,28 78,20 104,16 130,12 160,8"
-                    stroke="#222222"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <div className="flex items-center justify-between mt-1">
-                  <span className="muted text-[0.72rem]">Week 6 of 12</span>
-                  <span className="font-mono text-[0.66rem] text-ink-2">On track</span>
+                {/* Process status only: no progress chart or timeline (outcome claims) */}
+                <div className="mt-3 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="muted text-[0.72rem]">Provider review</span>
+                    <span className="font-mono text-[0.66rem] text-ink-2">Complete</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="muted text-[0.72rem]">Care team</span>
+                    <span className="font-mono text-[0.66rem] text-ink-2">Messaging open</span>
+                  </div>
                 </div>
               </div>
 
@@ -86,8 +85,8 @@ export default function MedicalSupport() {
                   </span>
                 </div>
                 <p className="text-ink-2 text-[0.86rem] mt-3 leading-relaxed">
-                  Your latest panel came back. I&rsquo;ve adjusted your dose
-                  slightly — tell me how you feel by next week.
+                  Thanks for the update. Message me anytime before your next
+                  check-in if anything changes.
                 </p>
               </div>
 
@@ -109,7 +108,7 @@ export default function MedicalSupport() {
                   <span className="text-ivory text-[0.74rem]">In transit</span>
                 </div>
                 <p className="font-mono text-[0.58rem] uppercase tracking-wider text-ivory/40 mt-2">
-                  Prescribed by a licensed physician
+                  {COMPOUNDED_LABEL} · Prescribed by a licensed provider
                 </p>
               </div>
             </div>

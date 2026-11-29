@@ -96,7 +96,7 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
               ] },
               { h: "How it works", items: [
                 { l: "The process", href: "#how-it-works" },
-                { l: "Labs", href: "#labs" },
+                { l: "Ongoing care", href: "#labs" },
                 { l: "FAQs", href: "/faq" },
               ] },
               { h: "Company", items: [

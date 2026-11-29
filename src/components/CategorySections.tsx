@@ -9,7 +9,7 @@ const GROUPS = [
     bgAlt: "A woman in a flowing dress, mid-leap",
     title: "Weight & Metabolic",
     blurb:
-      "GLP-1 and metabolic therapies, prescribed and monitored by a physician who follows your progress.",
+      "GLP-1 and metabolic therapies, prescribed by a licensed provider when appropriate, with a care team you can message.",
     ctaLabel: "Explore weight care",
     tint: "linear-gradient(180deg,#EFE7EE,#DECEDB)",
   },
@@ -20,7 +20,7 @@ const GROUPS = [
     bgAlt: "A smiling woman with silver hair",
     title: "Longevity",
     blurb:
-      "Cellular energy, recovery, and healthy-aging protocols built to keep you feeling like yourself.",
+      "Cellular energy, recovery, and healthy-aging protocols, prescribed only when a provider finds them appropriate.",
     ctaLabel: "Explore longevity",
     tint: "linear-gradient(180deg,#EDF2EA,#DBE7D2)",
   },

@@ -113,13 +113,14 @@ export default function ProductGrid({ treatments }: { treatments: Treatment[] })
               Explore every treatment.
             </h2>
             <p className="muted text-[1.02rem] mt-4 max-w-xl">
-              {treatments.length} physician-prescribed protocols. Filter by what
-              you want to work on — every price includes your consultation.
+              {treatments.length} protocols, each prescribed only by a licensed
+              provider. Filter by what you want to work on.
             </p>
             <p className="muted text-[0.78rem] mt-3 max-w-xl">
               Prescription-only. A prescription is issued only after evaluation by
               a licensed provider, where clinically appropriate. Availability
-              varies by state. Prices shown are illustrative until confirmed at
+              varies by state. Monthly prices are for treatment; a consultation fee
+              applies when you submit your intake. Prices are confirmed at
               evaluation.
             </p>
           </div>

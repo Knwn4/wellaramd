@@ -63,9 +63,6 @@ export default function VideoHero() {
       <div className="relative z-10 mx-auto max-w-[1180px] w-full px-5 lg:px-8 py-24">
         {/* eyebrow pill tags */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="rounded-full bg-[#C7D9B8] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-[#3c4a33]">
-            New
-          </span>
           <span className="rounded-full bg-white/12 backdrop-blur ring-1 ring-white/30 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-white">
             Built for women
           </span>

@@ -11,6 +11,13 @@ const GROUPS = [
     blurb:
       "GLP-1 and metabolic therapies, prescribed by a licensed provider when appropriate, with a care team you can message.",
     ctaLabel: "Explore weight care",
+    // Internal links to the organic treatment pages (homepage passes the most authority).
+    ctaHref: "/treatments",
+    links: [
+      { label: "Semaglutide", href: "/treatments/semaglutide" },
+      { label: "Tirzepatide", href: "/treatments/tirzepatide" },
+      { label: "Pricing", href: "/pricing" },
+    ],
     tint: "linear-gradient(180deg,#EFE7EE,#DECEDB)",
   },
   {
@@ -38,6 +45,8 @@ export default async function CategorySections() {
           title={g.title}
           blurb={g.blurb}
           ctaLabel={g.ctaLabel}
+          ctaHref={"ctaHref" in g ? g.ctaHref : undefined}
+          links={"links" in g ? g.links : undefined}
           bgImage={g.bgImage}
           bgAlt={g.bgAlt}
           tint={g.tint}

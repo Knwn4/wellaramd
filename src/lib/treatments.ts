@@ -109,7 +109,7 @@ export const TREATMENT_PAGES: TreatmentPage[] = [
       },
       {
         q: "What does it cost?",
-        a: "Each semaglutide option's monthly price is shown on this page before you start. A $20 consultation fee applies when you submit your intake, and it is not refundable. You are charged for treatment only if a licensed provider approves it.",
+        a: "Each semaglutide option's monthly price is shown on this page before you start. A $20 consultation fee applies when you submit your intake, and it is not refundable. You are charged for treatment only if a licensed provider approves it, and the price can change if your dose changes. See [all plans and prices](/pricing).",
       },
       {
         q: "Do I need lab work?",
@@ -202,7 +202,7 @@ TREATMENT_PAGES.push({
     },
     {
       q: "What does it cost?",
-      a: "Each tirzepatide option's monthly price is shown on this page before you start. A $20 consultation fee applies when you submit your intake, and it is not refundable. You are charged for treatment only if a licensed provider approves it.",
+      a: "Each tirzepatide option's monthly price is shown on this page before you start. A $20 consultation fee applies when you submit your intake, and it is not refundable. You are charged for treatment only if a licensed provider approves it, and the price can change if your dose changes. See [all plans and prices](/pricing).",
     },
     {
       q: "Should I choose tirzepatide or semaglutide?",

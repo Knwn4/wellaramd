@@ -91,8 +91,11 @@ export default function Nav({ overlay = false }: { overlay?: boolean }) {
             {[
               { h: "Treatments", items: [
                 { l: "Browse all", href: "#treatments" },
-                { l: "Weight & metabolic", href: "#treatments" },
+                { l: "Weight & metabolic", href: "/treatments" },
+                { l: "Semaglutide", href: "/treatments/semaglutide" },
+                { l: "Tirzepatide", href: "/treatments/tirzepatide" },
                 { l: "Longevity & peptides", href: "#treatments" },
+                { l: "Pricing", href: "/pricing" },
               ] },
               { h: "How it works", items: [
                 { l: "The process", href: "#how-it-works" },

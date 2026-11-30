@@ -271,7 +271,7 @@ export default function StartPage() {
                 ))}
               </div>
               <p className="mt-5 text-[0.92rem] text-ink font-medium">
-                One price at every dose. Visit and shipping included.
+                Prices shown up front. Shipping included.
               </p>
               <a href="#protocols" className="mt-3 inline-block text-[0.9rem] text-ink-2 underline underline-offset-4 hover:text-ink transition-colors">
                 Not sure yet? See all options
@@ -293,7 +293,7 @@ export default function StartPage() {
             <div>
               <p className="eyebrow-s text-ink-2 mb-4">The options</p>
               <h2 className="display text-[2rem] lg:text-[2.8rem] max-w-[15ch]">
-                One price. Every dose. Visit included.
+                Every option, priced up front.
               </h2>
               <p className="mt-4 muted text-[1.02rem] max-w-xl">
                 Grouped by how you prefer to take it. A licensed provider decides
@@ -361,8 +361,8 @@ export default function StartPage() {
                 Covered at every step.
               </h2>
               <p className="mt-5 text-ink-2 leading-relaxed max-w-[26rem]">
-                One price per plan. Your visit and your care team are included, and
-                your plan adjusts as your body changes.
+                No membership fee. Your care team is included, and your plan
+                adjusts as your body changes.
               </p>
               <Cta href={TIRZ_B12.formUrl || "#protocols"} className="mt-8" label="See your options" />
             </div>

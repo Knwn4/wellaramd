@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import type { Treatment } from "@/lib/catalog/types";
 import { COMPOUNDER_NOTE } from "@/lib/compliance";
@@ -17,6 +18,8 @@ export default function CategoryRow({
   blurb,
   treatments,
   ctaLabel,
+  ctaHref = "#treatments",
+  links = [],
   bgImage,
   bgAlt,
   tint,
@@ -26,6 +29,10 @@ export default function CategoryRow({
   blurb: string;
   treatments: Treatment[];
   ctaLabel: string;
+  /** Where the outline button goes. Defaults to the catalog anchor. */
+  ctaHref?: string;
+  /** Small text links next to the button (e.g. the treatment and pricing pages). */
+  links?: { label: string; href: string }[];
   bgImage: string;
   /** Plain description of the band photo (search engines flag empty alt text). */
   bgAlt: string;
@@ -90,7 +97,18 @@ export default function CategoryRow({
           </div>
 
           <div className="mx-auto max-w-[1440px] px-5 lg:px-8 mt-8 flex items-center justify-between">
-            <a href="#treatments" className="btn btn-outline-dark">{ctaLabel}</a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {ctaHref.startsWith("/") ? (
+                <Link href={ctaHref} className="btn btn-outline-dark">{ctaLabel}</Link>
+              ) : (
+                <a href={ctaHref} className="btn btn-outline-dark">{ctaLabel}</a>
+              )}
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className="text-[0.92rem] text-ink-2 underline underline-offset-4 hover:text-ink">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
             <div className="hidden sm:flex items-center gap-2">
               <button
                 onClick={() => scrollBy(-1)}

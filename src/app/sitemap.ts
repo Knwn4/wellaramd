@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/treatments/${t.slug}`,
       lastModified: new Date(t.updated),
     })),
+    { url: `${SITE_URL}/pricing`, lastModified: new Date("2026-11-30") },
     { url: `${SITE_URL}/faq`, lastModified: new Date(UPDATED.faq) },
     { url: `${SITE_URL}/resources`, lastModified: new Date(latestGuide) },
     ...ARTICLES.map((a) => ({

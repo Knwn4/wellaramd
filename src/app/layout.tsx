@@ -65,6 +65,12 @@ const ORG_JSONLD = {
       "@id": `${SITE_URL}/#org`,
       name: "WellaraMD",
       legalName: "WellaraMD LLC",
+      // Search engines and AI answers have mixed WellaraMD up with similarly named
+      // brands and with "well armed" (Nov 29 2026 AI baseline). These two fields
+      // tell them which entity this is.
+      alternateName: "Wellara MD",
+      disambiguatingDescription:
+        "WellaraMD (wellaramd.com) is a LegitScript-certified women's telehealth company, WellaraMD LLC, with a mailing address in Anaheim, California. It is not affiliated with similarly named companies.",
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image.png`,

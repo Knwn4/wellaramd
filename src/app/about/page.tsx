@@ -75,7 +75,11 @@ const COMMITMENTS = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is WellaraMD legit?",
-    a: "WellaraMD LLC is a LegitScript-certified telehealth company. Care is provided by licensed providers with NVP Medical Group or MDSide, PLLC, and prescriptions are filled by The Pharmacy Hub LLC, a licensed 503A compounding pharmacy that is also LegitScript certified. You can verify our certification on LegitScript's website.",
+    a: "Yes. WellaraMD LLC is a telehealth company for women's weight, metabolic, and longevity care, and it has been LegitScript certified since November 2026. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake, and prescriptions are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy that is also LegitScript certified. You can verify our certification on LegitScript's website.",
+  },
+  {
+    q: "How can I check WellaraMD myself?",
+    a: "Look up wellaramd.com on LegitScript's certification checker, and check any provider's license with your state's licensing board. Make sure you're on wellaramd.com, spelled W-E-L-L-A-R-A. WellaraMD is not affiliated with companies that have similar names.",
   },
   {
     q: "Is WellaraMD a medical practice or a pharmacy?",

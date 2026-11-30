@@ -183,7 +183,7 @@ export default async function ArticlePage({
 
       <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="logo text-[1.5rem] tracking-tight">
-          wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
+          wellara<span className="uppercase">MD</span>
         </Link>
         <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">All guides</Link>
       </header>

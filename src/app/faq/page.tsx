@@ -149,7 +149,7 @@ export default function FaqPage() {
       <main className="bg-ivory text-ink min-h-screen">
         <header className="mx-auto max-w-[1100px] px-5 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="logo text-[1.5rem] tracking-tight">
-            wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
+            wellara<span className="uppercase">MD</span>
           </Link>
           <nav className="flex items-center gap-6">
             <Link href="/resources" className="eyebrow text-ink-2 hover:text-ink">Guides</Link>

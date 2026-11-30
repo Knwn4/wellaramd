@@ -192,7 +192,7 @@ export default function StartPage() {
       {/* slim top bar */}
       <header className="w-full px-5 lg:px-10 h-20 flex items-center justify-between">
         <a href="/" aria-label="WellaraMD home" className="logo text-[1.5rem] tracking-tight hover:opacity-80 transition-opacity">
-          wellara<span className="align-super text-[0.62em] ml-[1px]">MD</span>
+          wellara<span className="uppercase">MD</span>
         </a>
         <a href="#protocols" className="eyebrow-s hidden sm:block text-ink-2 hover:text-ink transition-colors">
           Browse treatments

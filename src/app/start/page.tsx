@@ -205,12 +205,12 @@ export default function StartPage() {
           {/* left — full-bleed lifestyle image, overlaid headline + compounded badge */}
           <div className="relative min-h-[58vh] lg:min-h-full">
             <Image
-              src="/lifestyle/hero-women.jpg"
-              alt="A woman at ease"
+              src="/lifestyle/start-hero.jpg"
+              alt="A woman at home, relaxed and content"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 56vw"
-              className="object-cover object-[50%_26%]"
+              className="object-cover object-[50%_6%]"
             />
             {/* readability scrim */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/45" />

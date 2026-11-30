@@ -371,8 +371,8 @@ export default function PeptidesPage() {
                 Covered at every step.
               </h2>
               <p className="mt-5 text-ink-2 leading-relaxed max-w-[26rem]">
-                One price per protocol. Your visit and your care team are included,
-                and your plan adjusts as your body changes.
+                No membership fee. Your care team is included, and your plan
+                adjusts as your body changes.
               </p>
               <Cta href={NAD.formUrl || "#protocols"} className="mt-8" label="See your options" />
             </div>

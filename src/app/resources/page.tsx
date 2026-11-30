@@ -3,6 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import { ARTICLES, TOPICS, guideImage, headingId, type Topic } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 
 /* ============================================================================
    /resources — the guides hub (Hers-style: topic chips, a featured guide, then
@@ -10,12 +11,12 @@ import { SITE_URL } from "@/lib/site";
    Guide images are people only, no medication (see public/guides).
    ========================================================================== */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Weight and Metabolic Health Guides for Women",
   description:
-    "Plain-English guides on women's weight and metabolic care: how online care works, choosing a provider, GLP-1 medications, costs, and safety. Sourced from the FDA and NIH. Not medical advice.",
-  alternates: { canonical: "/resources" },
-};
+    "Plain-English guides on women's weight and metabolic care: how online care works, choosing a provider, GLP-1 medications, costs, and safety.",
+  path: "/resources",
+});
 
 const FEATURED = "how-online-weight-care-works";
 

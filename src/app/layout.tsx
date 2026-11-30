@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
-import { SITE_URL } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, SAME_AS, SITE_URL } from "@/lib/site";
 
 /* Neo-grotesque for headlines + body (clean, editorial, high-clarity) */
 const grotesk = Geist({
@@ -28,14 +28,11 @@ const serif = Fraunces({
   display: "swap",
 });
 
-const HOME_TITLE = "Online Weight and Metabolic Care for Women | WellaraMD";
-const HOME_DESCRIPTION =
-  "Weight, metabolic, and longevity care built for women. Reviewed by licensed, US-based providers and delivered to your door.";
-
 /* No `alternates.canonical` and no `openGraph.url` here. Metadata merges down the
    tree, so anything set in the root layout is inherited by every page that does not
    override it (this is how /faq ended up canonicalized to the homepage). Each page
-   sets its own canonical; the homepage's lives in app/page.tsx. */
+   sets its own canonical, og:url and social title through pageMetadata()
+   (src/lib/page-meta.ts); the homepage's lives in app/page.tsx. */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -71,8 +68,11 @@ const ORG_JSONLD = {
       url: SITE_URL,
       logo: `${SITE_URL}/icon.png`,
       image: `${SITE_URL}/opengraph-image.png`,
+      // Same wording as the brand facts block in the off-site trust kit, so every
+      // profile and this markup describe WellaraMD identically.
       description:
-        "WellaraMD connects patients with independent, licensed US providers and pharmacies for weight, metabolic, and longevity care via telehealth.",
+        "WellaraMD is a LegitScript-certified telehealth company for women's weight, metabolic, and longevity care. Licensed providers review every intake, a licensed pharmacy fills approved prescriptions, and the price is shown before you pay.",
+      ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
       email: "support@wellaramd.com",
       telephone: "+1-866-667-5276",
       address: {

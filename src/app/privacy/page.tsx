@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import AdChoicesButton from "@/components/AdChoicesButton";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How WellaraMD LLC collects, uses, stores, and shares information about visitors and patients.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const UL = "list-disc pl-5 space-y-1.5 marker:text-ink-2/50";
 
@@ -102,7 +103,7 @@ export default function PrivacyPage() {
               <p>The medical practice that treats you (NVP Medical Group or MDSide, PLLC) is your healthcare provider and the Covered Entity under HIPAA. Your pharmacies are also covered entities. They protect your health information and describe your HIPAA rights, including access to and amendment of your medical records, in their Notice of Privacy Practices.</p>
               <p>When WellaraMD or MyDose handles health information on behalf of a provider or pharmacy, we do so as a business associate under a Business Associate Agreement and only as HIPAA permits. Health information you provide that is not covered by HIPAA is protected as described in this Privacy Policy and under applicable state law.</p>
               <p>The Notice of Privacy Practices for care delivered through our platform partner is available at{" "}
-                <a href="https://health.mydose.ai/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">health.mydose.ai/privacy-policy</a>.</p>
+                <a href="https://health.mydose.ai/notice-of-privacy-practices" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">health.mydose.ai/notice-of-privacy-practices</a>.</p>
             </>
           ),
         },

@@ -38,10 +38,17 @@ export type Topic = (typeof TOPICS)[number];
 
 export type Article = {
   slug: string;
+  /** H1, breadcrumb and structured-data headline. */
   title: string;
+  /** Shorter <title> for search results when `title` runs past ~48 characters
+      (the template adds " | WellaraMD", and Google cuts titles near 60). */
+  seoTitle?: string;
   dek: string;
+  /** Meta description: aim for 140 to 155 characters, main question first. */
   description: string;
   pillar: "Weight" | "Metabolic" | "Longevity" | "Guides";
+  /** ISO date the guide first went live. Defaults to `updated`. */
+  published?: string;
   updated: string; // ISO date of the last meaningful content change
   readMins: number;
   /** Hub section on /resources. */
@@ -75,12 +82,14 @@ export const ARTICLES: Article[] = [
   {
     slug: "glp1-for-weight-what-to-know",
     title: "GLP-1 medications for weight: what they are and how they work",
+    seoTitle: "GLP-1 medications for weight: how they work",
     dek: "Semaglutide and tirzepatide come up in every conversation about weight now. Here is what the medications actually are, how they work, and what a provider weighs before prescribing one.",
     description:
-      "A plain-English explainer on GLP-1 medications like semaglutide and tirzepatide: how they work for weight, who a licensed provider evaluates, FDA-approved vs. compounded, and realistic expectations.",
+      "How GLP-1 medications like semaglutide and tirzepatide work, who they're prescribed for, side effects to know, and how FDA-approved and compounded differ.",
     pillar: "Weight",
+    published: "2026-10-27",
     updated: "2026-11-29",
-    readMins: 6,
+    readMins: 9,
     topic: "GLP-1 medications",
     imageAlt: "A woman in a camel coat walking in an autumn park",
     answer:
@@ -104,22 +113,69 @@ export const ARTICLES: Article[] = [
           "They support steadier blood-sugar and insulin response, which is why some were first developed for type 2 diabetes.",
         ],
       },
+      { type: "h2", text: "Who are GLP-1 medications prescribed for?" },
+      {
+        type: "p",
+        text: "NIH describes prescription weight management medications as meant for people with health problems related to their weight. A provider may consider one for an adult with a BMI of 30 or more, or 27 or more with a weight-related condition such as high blood pressure or type 2 diabetes. A number alone doesn't settle it. These medications aren't for everyone, and a provider looks at your full health history first.",
+      },
       { type: "h2", text: "FDA-approved vs. compounded" },
       {
         type: "p",
         text: "Some GLP-1 products are FDA-approved brand medications. Others are compounded preparations made by a licensed US 503A compounding pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. A provider will tell you which is which, and FDA-approved options may be available. More on [how compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy).",
+      },
+      { type: "h2", text: "How are GLP-1 medications taken?" },
+      {
+        type: "p",
+        text: "Most GLP-1 medications used for weight are injected under the skin once a week, on the same day each week. Providers usually start with a low dose and increase it gradually, based on how your body responds. Your provider sets the dose and decides whether and when it changes, so never adjust it on your own.",
+      },
+      { type: "h2", text: "What side effects should you know about?" },
+      {
+        type: "p",
+        text: "The most common side effects are digestive: nausea, vomiting, diarrhea, constipation, and stomach pain. They tend to show up early on. Our guide to [nausea on a GLP-1](/resources/glp1-nausea) covers everyday steps that may help.",
+      },
+      {
+        type: "p",
+        text: "Some symptoms need medical attention right away. MedlinePlus lists these among them:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Ongoing pain in the upper left or middle of the stomach that may spread to the back, with or without vomiting.",
+          "Pain in the upper stomach with yellowing of the skin or eyes, fever, or clay-colored stools.",
+          "Signs of an allergic reaction, such as swelling of the face, mouth, or throat, or trouble breathing or swallowing.",
+          "Passing much less urine than usual, or swelling in the legs, ankles, or feet.",
+          "A lump or swelling in the neck, hoarseness, or trouble swallowing.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you notice any of these, contact your care team right away or get emergency care. Before you start, tell your provider about any history of pancreatitis, gallbladder disease, kidney disease, or severe stomach problems.",
       },
       { type: "h2", text: "What a provider weighs before prescribing" },
       {
         type: "p",
         text: "A GLP-1 is not right for everyone. Before prescribing, a licensed provider reviews your health history, current medications, and any conditions that would make the medication unsafe. They set realistic expectations and go over side effects, which commonly include [nausea](/resources/glp1-nausea), especially early on. Not everyone is approved, and that review is the point.",
       },
+      { type: "h2", text: "Does the medication replace diet and exercise?" },
       {
         type: "p",
-        text: "Results vary from person to person and depend on dose, adherence, diet, and activity. No specific outcome is guaranteed, and a GLP-1 works best alongside, not instead of, sustainable habits.",
+        text: "No. NIH is clear that weight management medications don't replace healthy eating and physical activity, and that they work best combined with a lifestyle program. Your provider may suggest changes to eating, activity, or sleep alongside treatment.",
+      },
+      { type: "h2", text: "What happens if you stop?" },
+      {
+        type: "p",
+        text: "NIH notes that you'll probably regain some weight after you stop a weight management medication, and that steady eating and activity habits may help. How long to stay on a medication is a decision you make with your provider, based on how it's working for you and any side effects.",
+      },
+      {
+        type: "p",
+        text: "Results vary from person to person and depend on dose, adherence, diet, and activity. No specific outcome is guaranteed.",
       },
     ],
     faqs: [
+      {
+        q: "How often are GLP-1 medications taken?",
+        a: "Most are injected under the skin once a week, on the same day each week. Your provider sets the dose and adjusts it based on how your body responds.",
+      },
       {
         q: "Are GLP-1 medications FDA-approved?",
         a: "Some brand-name GLP-1 medications are FDA-approved for specific uses. Compounded GLP-1 medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality.",
@@ -134,7 +190,7 @@ export const ARTICLES: Article[] = [
       },
     ],
     sources: [
-      { label: "FDA: Medications Containing Semaglutide", url: "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/medications-containing-semaglutide-marketed-type-2-diabetes-or-weight-loss" },
+      { label: "FDA: Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
       { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
       { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
       { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
@@ -144,10 +200,12 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-online-weight-care-works",
     title: "How online weight care works, and when to see someone in person",
+    seoTitle: "How online weight care works, step by step",
     dek: "What a telehealth visit for weight and metabolic care actually involves, start to finish, and the situations where an in-person visit is the right call.",
     description:
-      "A step-by-step look at how online weight and metabolic care works through a telehealth platform, what a licensed provider reviews, and when an in-person visit is needed instead.",
+      "How online weight care works, step by step: the health intake, what a licensed provider reviews, costs, and when an in-person visit is the better choice.",
     pillar: "Weight",
+    published: "2026-10-27",
     updated: "2026-11-29",
     readMins: 7,
     topic: "Getting started",
@@ -248,12 +306,14 @@ export const ARTICLES: Article[] = [
   {
     slug: "weight-and-longevity-care-cost",
     title: "What weight and longevity care costs without insurance",
+    seoTitle: "What weight care costs without insurance",
     dek: "How cash-pay telehealth pricing is structured, what's included, and what you actually pay and when.",
     description:
-      "A plain-English breakdown of what weight and longevity telehealth care costs without insurance: the consultation fee, what's included, and when you're charged.",
+      "What online weight care costs without insurance: the consultation fee, what's included, costs that are easy to miss, and whether HSA or FSA funds can help.",
     pillar: "Guides",
+    published: "2026-10-27",
     updated: "2026-11-29",
-    readMins: 5,
+    readMins: 8,
     topic: "Getting started",
     imageAlt: "A woman writing in a notebook next to her laptop",
     answer:
@@ -291,6 +351,36 @@ export const ARTICLES: Article[] = [
         type: "p",
         text: "The treatment price depends on what's prescribed and the dosing a provider recommends, so it varies by person. The important part is that you see the price before you commit to anything, there are no membership fees layered on top, and you can cancel at any time.",
       },
+      { type: "h2", text: "What should you ask before you pay?" },
+      {
+        type: "ul",
+        items: [
+          "What is the total monthly price, and does it change if your dose changes?",
+          "Is there a separate consultation fee, and is it refundable?",
+          "What's included: medication, shipping, supplies, and messages with your care team?",
+          "Are there membership, lab, or other fees on top of the medication?",
+          "How do renewals work, and how far ahead do you need to cancel?",
+        ],
+      },
+      {
+        type: "p",
+        text: "A trustworthy service answers each of these before you pay. If the price only appears after you enter your card, treat that as a warning sign.",
+      },
+      { type: "h2", text: "Which costs are easy to miss?" },
+      {
+        type: "p",
+        text: "A low headline price sometimes leaves things out. Watch for a membership fee charged on top of medication, lab work billed separately, a price that rises as your dose goes up, and plans that renew automatically for several months at a time. None of these is wrong on its own, but you should know about each one before you start.",
+      },
+      { type: "h2", text: "Can you use an HSA, FSA, or a tax deduction?" },
+      {
+        type: "p",
+        text: "Possibly. IRS Publication 502 counts prescribed medicines as medical expenses. It also counts amounts paid to lose weight when that is treatment for a specific disease diagnosed by a physician, such as obesity, hypertension, or heart disease. Whether your HSA or FSA covers a purchase depends on your plan, so check with your plan administrator, and ask a tax professional about your own situation.",
+      },
+      { type: "h2", text: "Is the cheapest option the safest?" },
+      {
+        type: "p",
+        text: "Not necessarily. The FDA has issued warning letters to stop illegally marketed semaglutide and tirzepatide sold online, and it advises patients to get a prescription and fill it at a state-licensed pharmacy. A low price means little without a prescription, a named licensed pharmacy, and a way to verify the seller. Our [checklist for choosing an online provider](/resources/how-to-choose-an-online-weight-clinic) shows what to check.",
+      },
       { type: "h2", text: "Why cash-pay, not insurance" },
       {
         type: "p",
@@ -315,17 +405,24 @@ export const ARTICLES: Article[] = [
         q: "Can I cancel?",
         a: "Yes. Monthly plans renew until you cancel. Cancel at least 48 hours before your next renewal, through your patient portal or by contacting support.",
       },
+      {
+        q: "Does the price change with my dose?",
+        a: "It can. The treatment price depends on what's prescribed and the dosing your provider recommends. Your price is confirmed before you pay.",
+      },
     ],
     sources: [
+      { label: "IRS Publication 502: Medical and Dental Expenses", url: "https://www.irs.gov/publications/p502" },
+      { label: "FDA: Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
       { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },
   {
     slug: "how-to-choose-an-online-weight-clinic",
     title: "How to choose an online weight care provider: a checklist",
+    seoTitle: "How to choose an online weight care provider",
     dek: "Eight things to check before you give an online clinic your health history and your card, and how to verify each one in a few minutes.",
     description:
-      "A practical checklist for choosing an online weight care provider: licensed providers, a real prescription, a named licensed pharmacy, LegitScript certification, clear pricing, and the red flags to avoid.",
+      "A checklist for choosing an online weight care provider: licensed providers, a real prescription, a named pharmacy, LegitScript, clear prices, red flags.",
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 7,
@@ -429,7 +526,7 @@ export const ARTICLES: Article[] = [
       },
     ],
     sources: [
-      { label: "FDA BeSafeRx: Know Your Online Pharmacy", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/know-your-online-pharmacy" },
+      { label: "FDA BeSafeRx: Your Source for Online Pharmacy Information", url: "https://www.fda.gov/drugs/buying-using-medicine-safely/besaferx-your-source-online-pharmacy-information" },
       { label: "FDA: How to Buy Medicines Safely From an Online Pharmacy", url: "https://www.fda.gov/consumers/consumer-updates/how-buy-medicines-safely-online-pharmacy" },
       { label: "FDA BeSafeRx: Locate a State-Licensed Online Pharmacy", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/locate-state-licensed-online-pharmacy" },
       { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
@@ -439,9 +536,10 @@ export const ARTICLES: Article[] = [
   {
     slug: "legitscript-certification",
     title: "What LegitScript certification means for an online clinic",
+    seoTitle: "What LegitScript certification means",
     dek: "What LegitScript checks, why payment networks and ad platforms rely on it, what it doesn't tell you, and how to verify any site in under a minute.",
     description:
-      "LegitScript certification explained: what it checks for telehealth providers and online pharmacies, why Visa, Mastercard, Google and Meta rely on it, what it does not mean, and how to verify a certified site.",
+      "What LegitScript certification checks for telehealth sites and online pharmacies, what it doesn't mean, and how to verify any certified site in a minute.",
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 5,
@@ -529,7 +627,7 @@ export const ARTICLES: Article[] = [
     title: "503A vs 503B pharmacies: what's the difference?",
     dek: "Two kinds of compounding pharmacy, two sets of federal rules. What each one is, who oversees it, and why neither makes a medication FDA-approved.",
     description:
-      "503A compounding pharmacies vs 503B outsourcing facilities in plain English: how they differ on prescriptions, oversight and quality rules, and what it means for compounded GLP-1 medications.",
+      "503A compounding pharmacies vs 503B outsourcing facilities: how prescriptions, oversight and quality rules differ, and why neither means FDA-approved.",
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 5,
@@ -601,9 +699,10 @@ export const ARTICLES: Article[] = [
   {
     slug: "glp1-nausea",
     title: "Nausea on a GLP-1: why it happens and what helps",
+    seoTitle: "GLP-1 nausea: why it happens and what helps",
     dek: "Nausea is one of the most common side effects of GLP-1 medications. What causes it, everyday steps that may help, and when to contact your care team.",
     description:
-      "Why GLP-1 medications like semaglutide and tirzepatide can cause nausea, everyday steps that may help, when nausea needs medical attention, and how a provider can help.",
+      "Why GLP-1 medications like semaglutide and tirzepatide can cause nausea, everyday steps that may help, and when to contact your care team.",
     pillar: "Weight",
     updated: "2026-11-29",
     readMins: 5,
@@ -695,7 +794,7 @@ export const ARTICLES: Article[] = [
     title: "Tirzepatide vs semaglutide: how they differ",
     dek: "Both are GLP-1 medications usually taken once a week. How they work differently, what they have in common, and what a provider considers when choosing.",
     description:
-      "Tirzepatide vs semaglutide explained: how each works (GLP-1 vs GIP and GLP-1), shared side effects and warnings, compounded vs FDA-approved versions, and how a provider decides.",
+      "Tirzepatide vs semaglutide: how each works, shared side effects and warnings, compounded vs FDA-approved versions, and what a provider weighs.",
     pillar: "Weight",
     updated: "2026-11-29",
     readMins: 6,

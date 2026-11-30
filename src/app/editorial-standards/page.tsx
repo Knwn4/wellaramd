@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 
 /* ============================================================================
    /editorial-standards — how WellaraMD guides are written, sourced, kept
@@ -11,12 +12,12 @@ import { SITE_URL } from "@/lib/site";
    Untracked (not in tracked-paths.ts).
    ========================================================================== */
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Editorial Standards",
   description:
-    "How WellaraMD writes its health guides: who writes them, how they are sourced, the claims we never make, how compounded medications are disclosed, and how to report a correction.",
-  alternates: { canonical: "/editorial-standards" },
-};
+    "How WellaraMD writes its health guides: how they're sourced, the claims we never make, how compounded medications are disclosed, and how to report an error.",
+  path: "/editorial-standards",
+});
 
 const JSONLD = {
   "@context": "https://schema.org",

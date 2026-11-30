@@ -21,18 +21,26 @@ export async function generateMetadata({
   if (!article) return { title: "Not found" };
   const img = guideImage(article.slug);
   return {
-    title: article.title,
+    // Short title for search results; the full title stays the H1 and social title.
+    title: article.seoTitle ?? article.title,
     description: article.description,
     alternates: { canonical: `/resources/${article.slug}` },
     openGraph: {
       type: "article",
+      siteName: "WellaraMD",
       url: `${BASE}/resources/${article.slug}`,
       title: article.title,
       description: article.description,
-      publishedTime: article.updated,
+      publishedTime: article.published ?? article.updated,
+      modifiedTime: article.updated,
       images: [{ url: img.hero, width: img.width, height: img.height, alt: article.imageAlt }],
     },
-    twitter: { card: "summary_large_image", images: [img.hero] },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+      images: [img.hero],
+    },
   };
 }
 
@@ -94,20 +102,19 @@ function articleJsonLd(a: NonNullable<ReturnType<typeof getArticle>>) {
   return {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
+    name: a.title,
     headline: a.title,
+    url: `${BASE}/resources/${a.slug}`,
     description: a.description,
-    datePublished: a.updated,
+    datePublished: a.published ?? a.updated,
     dateModified: a.updated,
     inLanguage: "en-US",
     wordCount: text.split(/\s+/).length,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${BASE}/resources/${a.slug}` },
-    author: { "@type": "Organization", name: "WellaraMD", url: BASE },
-    publisher: {
-      "@type": "Organization",
-      name: "WellaraMD LLC",
-      url: BASE,
-      logo: { "@type": "ImageObject", url: `${BASE}/icon.png` },
-    },
+    isPartOf: { "@id": `${BASE}/#website` },
+    // One entity everywhere: the Organization defined in the root layout.
+    author: { "@type": "Organization", "@id": `${BASE}/#org`, name: "WellaraMD", url: BASE },
+    publisher: { "@type": "Organization", "@id": `${BASE}/#org`, name: "WellaraMD", url: BASE },
     citation: a.sources.map((s) => s.url),
     image: `${BASE}${guideImage(a.slug).hero}`,
     about: { "@type": "Thing", name: a.topic },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 
 /* ============================================================================
    /about — who WellaraMD is, in the facilitator framing LegitScript certified:
@@ -13,22 +14,16 @@ import { SITE_URL } from "@/lib/site";
 
 const TITLE = "About WellaraMD";
 const DESCRIPTION =
-  "WellaraMD LLC is a LegitScript-certified telehealth company for women's weight, metabolic, and longevity care. How it works, who provides your care, who fills your prescription, and how to reach us.";
+  "WellaraMD is a LegitScript-certified telehealth company for women's weight, metabolic, and longevity care. Who provides your care, and how it works.";
 const HERO = { src: "/about/hero.webp", width: 1200, height: 1500, alt: "Three women of different ages laughing together on a sunny walk" };
 const LEGITSCRIPT_VERIFY = "https://www.legitscript.com/websites/?checker_keywords=wellaramd.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description: DESCRIPTION,
-  alternates: { canonical: "/about" },
-  openGraph: {
-    type: "website",
-    siteName: "WellaraMD",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [{ url: HERO.src, width: HERO.width, height: HERO.height, alt: HERO.alt }],
-  },
-};
+  path: "/about",
+  image: { url: HERO.src, width: HERO.width, height: HERO.height, alt: HERO.alt },
+});
 
 /* The chain of care, in order. WellaraMD's own role is explained underneath. */
 const FLOW = [

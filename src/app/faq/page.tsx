@@ -3,13 +3,14 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import { ARTICLES, guideImage, headingId } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Questions About Online Weight Care, Pricing and Safety",
+export const metadata: Metadata = pageMetadata({
+  title: "Weight Care FAQ: Pricing, Safety and Privacy",
   description:
     "Answers about how WellaraMD works, providers and prescriptions, medications and safety, pharmacies, shipping, pricing, and privacy.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 const BREADCRUMB_JSONLD = {
   "@context": "https://schema.org",

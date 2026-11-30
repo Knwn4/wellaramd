@@ -14,7 +14,7 @@ const UPDATED = {
   faq: "2026-11-29",
   about: "2026-11-29",
   editorial: "2026-11-29",
-  privacy: "2026-11-28",
+  privacy: "2026-11-29",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

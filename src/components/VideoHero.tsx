@@ -61,20 +61,22 @@ export default function VideoHero() {
 
       {/* content */}
       <div className="relative z-10 mx-auto max-w-[1180px] w-full px-5 lg:px-8 py-24">
-        {/* eyebrow pill tags */}
+        {/* The pill is the page's H1, so search engines read the keyword phrase
+            (TJ chose this Nov 30 2026: keep the brand line big, put the keyword in
+            the H1). The big brand line below is a styled paragraph. */}
         <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="rounded-full bg-white/12 backdrop-blur ring-1 ring-white/30 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-white">
-            Built for women
-          </span>
+          <h1 className="rounded-full bg-white/12 backdrop-blur ring-1 ring-white/30 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.08em] text-white">
+            Online weight and metabolic care for women
+          </h1>
         </div>
 
         {/* Plain text, visible on first paint (it is the page's largest element, so
             a per-letter fade from opacity 0 delayed LCP by ~1.7s). .hero-in only
             moves it a few pixels; opacity never starts at 0. */}
-        <h1 className="hero-in display text-white text-[3rem] sm:text-[4.4rem] lg:text-[5.6rem] leading-[1.0] max-w-[15ch]">
+        <p className="hero-in display text-white text-[3rem] sm:text-[4.4rem] lg:text-[5.6rem] leading-[1.0] max-w-[15ch]">
           Medicine that finally <span style={{ color: ACCENT }}>listens</span> to{" "}
           <span style={{ color: ACCENT }}>women</span>
-        </h1>
+        </p>
 
         {/* frosted offer card */}
         <div className="mt-8 max-w-lg rounded-[22px] bg-white/12 backdrop-blur-md ring-1 ring-white/20 p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">

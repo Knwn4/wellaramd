@@ -139,8 +139,8 @@ export default function Footer() {
       </div>
 
       {/* wordmark watermark — absolute so it sits behind the content and adds no height */}
-      <div className="absolute inset-x-0 -bottom-[2.5vw] z-0 select-none pointer-events-none leading-[0.8]">
-        <span className="logo block text-center lowercase text-white/[0.07] text-[19vw]">wellara</span>
+      <div className="absolute inset-x-0 -bottom-[3.5vw] z-0 select-none pointer-events-none leading-[0.8]">
+        <span className="logo block text-center lowercase text-white/[0.07] text-[26vw]">wellara</span>
       </div>
     </footer>
   );

@@ -29,8 +29,6 @@ export default function GuidesBlock() {
   const guides = ORDER.map((slug) => ARTICLES.find((a) => a.slug === slug)).filter(
     (a): a is (typeof ARTICLES)[number] => Boolean(a),
   );
-  const more = ARTICLES.filter((a) => !ORDER.includes(a.slug));
-
   return (
     <section id="guides" className="bg-ivory pt-14 lg:pt-24 pb-14 lg:pb-20">
       <div className="mx-auto max-w-[1440px] px-5 lg:px-8">
@@ -78,30 +76,6 @@ export default function GuidesBlock() {
             </Reveal>
           ))}
         </div>
-
-        {more.length > 0 && (
-          <Reveal delay={120} className="mt-10 lg:mt-14">
-            <p className="eyebrow-s text-ink-2/70 mb-1">More guides</p>
-            <ul className="grid sm:grid-cols-2 gap-x-12 lg:gap-x-16">
-              {more.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    href={`/resources/${a.slug}`}
-                    className="group flex items-center justify-between gap-6 border-b border-[var(--line-soft)] py-4 text-ink hover:text-ink-2 transition-colors"
-                  >
-                    <span className="text-[0.98rem] leading-snug">{a.title}</span>
-                    <span
-                      aria-hidden
-                      className="text-ink-2/60 transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        )}
       </div>
     </section>
   );

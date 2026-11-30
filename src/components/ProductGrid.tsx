@@ -112,11 +112,7 @@ export default function ProductGrid({ treatments }: { treatments: Treatment[] })
             <h2 className="display text-ink text-[2.6rem] lg:text-[3.8rem] leading-[1.03] mt-3">
               Explore every treatment.
             </h2>
-            <p className="muted text-[1.02rem] mt-4 max-w-xl">
-              {treatments.length} protocols, each prescribed only by a licensed
-              provider. Filter by what you want to work on.
-            </p>
-            <p className="muted text-[0.78rem] mt-3 max-w-xl">
+            <p className="muted text-[0.78rem] mt-5 max-w-xl">
               Prescription-only. A prescription is issued only after evaluation by
               a licensed provider, where clinically appropriate. Availability
               varies by state. Monthly prices are for treatment; a consultation fee

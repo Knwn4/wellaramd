@@ -262,7 +262,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "When is an in-person visit the better choice?" },
       {
         type: "p",
-        text: "Online care has real limits. You should see someone in person for anything that needs a physical exam or urgent attention, for example new or severe symptoms. Telehealth is a complement to in-person care, not a replacement for it, and a responsible provider will tell you when an office visit is the right step.",
+        text: "Online care has real limits. You should see someone in person for anything that needs a physical exam or urgent attention, for example new or severe symptoms. Telehealth is a complement to in-person care, not a replacement for it, and a responsible provider will tell you when an office visit is the right step. Here's how [online and in-person care compare](/resources/online-vs-in-person-weight-care), side by side.",
       },
       { type: "h2", text: "How can you tell if an online clinic is legitimate?" },
       {
@@ -443,7 +443,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "2. Are the providers licensed in your state?" },
       {
         type: "p",
-        text: "Providers must be licensed in the state where you are at the time of your visit. A trustworthy service tells you who provides care, at least by practice name, and only treats you if it can serve your state. You can look up a clinician's license on your state's medical or nursing board website.",
+        text: "Providers must be licensed in the state where you are at the time of your visit. A trustworthy service tells you who provides care, at least by practice name, and only treats you if it can serve your state. You can [look up a clinician's license](/resources/check-provider-license) on your state's medical or nursing board website in a few minutes.",
       },
       { type: "h2", text: "3. Does it name the pharmacy that fills your prescription?" },
       {
@@ -491,6 +491,10 @@ export const ARTICLES: Article[] = [
           "How do I reach my care team about side effects or questions?",
           "Can I verify the service with LegitScript?",
         ],
+      },
+      {
+        type: "p",
+        text: "These questions vet the service. Once you're talking with a provider, here are the [questions to ask about GLP-1 treatment](/resources/questions-to-ask-your-provider-glp1) itself, and how [your health information is handled](/resources/telehealth-privacy-health-information).",
       },
       { type: "h2", text: "Red flags at a glance" },
       {
@@ -874,6 +878,588 @@ export const ARTICLES: Article[] = [
       { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
       { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
       { label: "FDA: FDA's Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
+      { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
+    ],
+  },
+  {
+    slug: "online-vs-in-person-weight-care",
+    title: "Online vs in-person weight care: how they compare",
+    seoTitle: "Online vs in-person weight care, compared",
+    dek: "A side-by-side look at telehealth and office-based weight care: the health review, follow-up, medications, cost, and privacy, plus when an office visit is the better fit.",
+    description:
+      "Online vs in-person weight care compared: how the health review, follow-up, cost and privacy differ, and when an office visit is the better choice.",
+    pillar: "Guides",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 6,
+    topic: "Getting started",
+    imageAlt: "A woman in a sage green sweater sitting on a bench outside a brick building",
+    answer:
+      "Online and in-person weight care follow the same basic rules: a licensed provider reviews your health and decides whether a prescription is appropriate. Online care is easier to fit around your day and usually shows the price up front. In-person care allows a physical exam and in-office tests. Many people use both.",
+    blocks: [
+      {
+        type: "p",
+        text: "Weight care used to mean an office visit. Now many people start online. Neither option is better for everyone. They differ in how the provider learns about your health, how follow-up works, and how you pay. Here's how they compare, point by point, so you can choose what fits.",
+      },
+      { type: "h2", text: "What's the same either way?" },
+      {
+        type: "p",
+        text: "The core rules don't change with the setting. A prescription medication needs a prescription from a licensed provider after a real review of your health. The provider must be licensed in the state where you are at the time of the visit. And not everyone is approved, online or in person. If a service skips any of these, the setting isn't the problem. The service is.",
+      },
+      { type: "h2", text: "How does the health review differ?" },
+      {
+        type: "p",
+        text: "In an office, a provider can examine you, take your blood pressure, measure your height and weight, and often draw blood for lab work during the same visit. Online, the review starts with a detailed intake you complete yourself: your health history, current medications, and goals. Depending on your state and the treatment, the provider may also meet with you by video or phone, and may ask for lab work before deciding.",
+      },
+      {
+        type: "p",
+        text: "That means online care depends on how complete and accurate your answers are. MedlinePlus notes that a provider who isn't your regular clinician may not have your full medical history, and that some problems can't be diagnosed without an in-person exam. Being thorough on the intake is one of the most useful things you can do.",
+      },
+      { type: "h2", text: "Who will you see?" },
+      {
+        type: "p",
+        text: "In person, you may see a primary care clinician who already knows your history, or a specialist your clinician refers you to. Online, you're matched with a provider licensed in your state, who may be a physician, a nurse practitioner, or a physician assistant. You may not see the same person each time, so your care team and your patient portal hold the thread. You can [check any provider's license](/resources/check-provider-license) in a few minutes.",
+      },
+      { type: "h2", text: "How does follow-up work?" },
+      {
+        type: "p",
+        text: "Office-based care usually means scheduled return visits, with phone calls or a patient portal in between. Online care usually runs through a patient portal, where you message your care team, report side effects, and ask about refills, with check-ins as your provider directs. Some people prefer the structure of office visits. Others prefer being able to send a question without booking an appointment.",
+      },
+      { type: "h2", text: "How do the medications differ?" },
+      {
+        type: "p",
+        text: "Either way, a provider decides whether a medication is appropriate, and which one. In person, you usually fill a prescription at a local pharmacy. Online, a licensed pharmacy usually ships it to your door, and some medications ship cold.",
+      },
+      {
+        type: "p",
+        text: "In both settings, ask whether what you're prescribed is an FDA-approved medication or a compounded one. Compounded medications are prepared by a licensed pharmacy for an individual patient and should be labeled plainly: Compounded. Not FDA-approved. The FDA does not review compounded drugs for safety, effectiveness, or quality. Here's how [compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy).",
+      },
+      { type: "h2", text: "How do cost and insurance compare?" },
+      {
+        type: "p",
+        text: "Cost depends more on how you pay than on where you're seen. Many online weight care services are self-pay: you see the price before you commit, and they don't bill insurance. An office visit may be billed to your insurance, which may lower what you pay, though copays, deductibles, and coverage rules for weight medications vary widely by plan. Some people use an HSA or FSA card in either setting. Our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost) explains how self-pay pricing usually works.",
+      },
+      { type: "h2", text: "What about privacy?" },
+      {
+        type: "p",
+        text: "The same federal privacy law applies in both settings. A medical practice that treats you, online or in an office, is generally a HIPAA covered entity, and so is the pharmacy that fills your prescription. Online care adds more companies to the picture, like the platform that runs the patient portal. Here's [who holds your health information with online care](/resources/telehealth-privacy-health-information).",
+      },
+      { type: "h2", text: "When is an in-person visit the better choice?" },
+      {
+        type: "ul",
+        items: [
+          "You have new, severe, or worsening symptoms. For an emergency, call 911.",
+          "Your provider needs to examine you, or you need tests that can't be done remotely.",
+          "You have several health conditions that need closely coordinated care.",
+          "You'd simply rather talk face to face. That's a good reason on its own.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A responsible online provider will tell you when an office visit is the right step, and will decline to prescribe when a remote review isn't enough.",
+      },
+      { type: "h2", text: "When might online care fit?" },
+      {
+        type: "ul",
+        items: [
+          "You're comfortable describing your health history and current medications in detail.",
+          "Getting to an office is hard because of distance, work, or caregiving.",
+          "You want to see the price before you start.",
+          "You'd like to message your care team between check-ins instead of booking visits.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Online care still isn't right for everyone, and fitting this list doesn't mean you'll be approved. That decision belongs to the provider.",
+      },
+      { type: "h2", text: "Can you use both?" },
+      {
+        type: "p",
+        text: "Yes, and many people do. If you start care online, tell your regular clinician what you're taking, and keep your medication list current with both. MedlinePlus points out that after a virtual visit, it may be up to you to coordinate care with your regular provider, so share the details. Our step-by-step guide covers [how online weight care works](/resources/how-online-weight-care-works), from intake to delivery.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose, and prescriptions are filled by The Pharmacy Hub LLC, a licensed 503A compounding pharmacy. The treatments we currently offer are compounded medications, labeled Compounded. Not FDA-approved. We don't bill insurance, and you see the price before you pay. More on [who we are](/about).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is online weight care as safe as in-person care?",
+        a: "Safety depends on the service, not just the setting. A legitimate online service requires a real health review and a prescription from a provider licensed in your state, uses a licensed pharmacy, and tells you when you need to be seen in person. Our [checklist](/resources/how-to-choose-an-online-weight-clinic) shows how to check.",
+      },
+      {
+        q: "Can an online provider ask for lab work?",
+        a: "Yes. Depending on your health history, a provider may ask for lab work before deciding whether a treatment is appropriate.",
+      },
+      {
+        q: "Do I need a video visit for online weight care?",
+        a: "It depends on your state and the treatment. Some states require a live video or phone visit before certain medications can be prescribed, and others allow a provider to review your intake without one.",
+      },
+      {
+        q: "Should I tell my regular clinician I'm getting care online?",
+        a: "It's a good idea. Sharing your current medications with every clinician who treats you helps them avoid interactions and coordinate your care.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Telehealth", url: "https://medlineplus.gov/telehealth.html" },
+      { label: "NIH / NIDDK: Choosing a Safe & Successful Weight-loss Program", url: "https://www.niddk.nih.gov/health-information/weight-management/choosing-a-safe-successful-weight-loss-program" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+      { label: "MedlinePlus (NIH): Talking With Your Doctor", url: "https://medlineplus.gov/talkingwithyourdoctor.html" },
+      { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
+      { label: "FDA: How to Buy Medicines Safely From an Online Pharmacy", url: "https://www.fda.gov/consumers/consumer-updates/how-buy-medicines-safely-online-pharmacy" },
+    ],
+  },
+  {
+    slug: "telehealth-privacy-health-information",
+    title: "Telehealth privacy: who holds your health information",
+    seoTitle: "Telehealth privacy and your health information",
+    dek: "Online care involves more than one company. Here's who holds what, what HIPAA does and doesn't cover, your rights, and the questions worth asking any telehealth service.",
+    description:
+      "Telehealth privacy explained: what HIPAA covers, who holds your health information in online care, your right to your records, and what to ask.",
+    pillar: "Guides",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 7,
+    topic: "Trust and safety",
+    imageAlt: "A woman in an armchair by a bookshelf with a laptop on her lap",
+    answer:
+      "In online care, the medical practice that treats you is the HIPAA covered entity for your care, and the pharmacy that fills your prescription is covered too. Companies that handle your information for them, like a patient portal, must protect it under a business associate agreement. HIPAA gives you the right to see and get a copy of your records.",
+    blocks: [
+      {
+        type: "p",
+        text: "When you see a clinician in an office, it's fairly clear who has your records. Online care usually involves several companies: a medical practice, a pharmacy, a technology platform, a payment processor, and the website you started on. Each plays a different role, and the rules that protect your information depend on that role. Here's how it fits together.",
+      },
+      { type: "h2", text: "What does HIPAA protect?" },
+      {
+        type: "p",
+        text: "HIPAA is the federal law that protects the privacy of your health information and your right to see and get a copy of your health record. It applies to covered entities: health plans, health care clearinghouses, and health care providers that handle certain transactions electronically, which includes most medical practices and pharmacies. It also applies to business associates, the companies that handle health information on a covered entity's behalf under a written agreement.",
+      },
+      { type: "h2", text: "What isn't covered by HIPAA?" },
+      {
+        type: "p",
+        text: "HIPAA follows the organization, not the information. Health details you type into an app, a fitness tracker, a social media post, or a website that isn't acting for a covered entity may not be protected by HIPAA at all. Some states, including Washington, Nevada, and Connecticut, have their own consumer health data laws, and companies make promises in their privacy policies. It's worth knowing which kind of protection applies before you share something sensitive.",
+      },
+      { type: "h2", text: "Who holds your information in online care?" },
+      { type: "p", text: "A typical telehealth service involves these roles:" },
+      {
+        type: "ul",
+        items: [
+          "The medical practice keeps your medical record and is the covered entity for your care.",
+          "The pharmacy keeps your prescription record. Pharmacies are covered entities too.",
+          "The platform runs the patient portal, intake, messaging, scheduling, and billing. When it does this for a practice, it works as a business associate under a written agreement.",
+          "The payment processor handles your card details under its own privacy policy.",
+          "The website may use cookies to understand visits and, where you allow it, to measure advertising.",
+        ],
+      },
+      { type: "h2", text: "Who holds what with WellaraMD?" },
+      {
+        type: "p",
+        text: "WellaraMD is not a medical practice or a pharmacy. Here is how the roles work for care through WellaraMD, as described in our [privacy policy](/privacy):",
+      },
+      {
+        type: "ul",
+        items: [
+          "The practice that treats you, NVP Medical Group or MDSide, PLLC depending on your state, is your healthcare provider and the HIPAA covered entity for your care.",
+          "The pharmacy that fills your prescription is a covered entity as well.",
+          "MyDose Health, LLC provides the patient portal, scheduling, billing, and administrative services as the practice's business associate. MyDose.ai, LLC provides the underlying software platform.",
+          "When WellaraMD or MyDose handles health information for a provider or pharmacy, it does so as a business associate under a business associate agreement, and only as HIPAA permits.",
+          "The Notice of Privacy Practices for care through our platform partner is at [health.mydose.ai/notice-of-privacy-practices](https://health.mydose.ai/notice-of-privacy-practices).",
+          "Card payments are processed by Stripe. WellaraMD does not store full card numbers.",
+        ],
+      },
+      { type: "h2", text: "What does WellaraMD do, and not do, with your information?" },
+      {
+        type: "ul",
+        items: [
+          "We do not sell your personal or health information.",
+          "We do not place advertising pixels on intake, checkout, or patient portal pages, and we do not share health information with advertising platforms.",
+          "We never use your health information for marketing without your written authorization.",
+          "Our marketing pages use cookies, including advertising cookies if you allow them. You can opt out at any time through cookie settings or by turning on Global Privacy Control in your browser.",
+          "We and our partners use safeguards that include encryption in transit and at rest and role-based access controls. No system is completely secure, and no one can honestly promise otherwise.",
+          "Our platform partner uses de-identified data, with all 18 HIPAA identifiers removed, to improve its clinical software and AI tools. De-identified data can't identify you and is not used for marketing.",
+        ],
+      },
+      { type: "h2", text: "What are your rights under HIPAA?" },
+      {
+        type: "ul",
+        items: [
+          "See and get a copy of your records. The practice generally must act on your request within 30 days, with one possible 30-day extension.",
+          "Ask for a correction if something in your record is wrong.",
+          "Get the practice's Notice of Privacy Practices, which explains how it uses your information and how to exercise your rights.",
+          "File a complaint with the practice, or with the US Department of Health and Human Services, if you believe your rights were violated.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Medical and pharmacy records are kept by the practice and the pharmacy for the periods that state and federal law require, so requests for your medical record go to them. The practice's Notice of Privacy Practices explains how to make one.",
+      },
+      { type: "h2", text: "What other privacy rights might you have?" },
+      {
+        type: "p",
+        text: "Depending on where you live, state privacy laws may give you more rights, such as knowing what a company collects, correcting it, deleting it (subject to record-keeping rules), and opting out of targeted advertising. You can send these requests to WellaraMD at privacy@wellaramd.com.",
+      },
+      { type: "h2", text: "How can you protect your own information?" },
+      {
+        type: "ul",
+        items: [
+          "Send health questions through your patient portal, not regular email, text, or social media messages.",
+          "Use your own device and a private network when you complete an intake or message your care team.",
+          "Read a cookie banner before you click, and choose what you're comfortable with.",
+          "Keep personal health details out of public reviews and comments.",
+          "Ask for the Notice of Privacy Practices if you haven't seen it.",
+        ],
+      },
+      { type: "h2", text: "What should you ask any telehealth service?" },
+      {
+        type: "ul",
+        items: [
+          "Which medical practice treats me, and is it the HIPAA covered entity?",
+          "Who runs the patient portal, and is there a business associate agreement?",
+          "Which pharmacy fills my prescription?",
+          "Do you sell personal or health information?",
+          "Do advertising pixels run on intake, checkout, or portal pages?",
+          "How do I get a copy of my records?",
+        ],
+      },
+      {
+        type: "p",
+        text: "A trustworthy service answers these in its privacy policy. For the rest of the checklist, see [how to choose an online weight care provider](/resources/how-to-choose-an-online-weight-clinic).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is telehealth covered by HIPAA?",
+        a: "When a telehealth visit is with a health care provider that is a HIPAA covered entity, yes. The practice must protect your health information, and companies that handle it for the practice must sign business associate agreements. Information you share with apps or websites outside that relationship may not be covered.",
+      },
+      {
+        q: "Does WellaraMD sell my data?",
+        a: "No. WellaraMD does not sell personal or health information, and does not share health information with advertising platforms.",
+      },
+      {
+        q: "Who can see my intake answers?",
+        a: "Your intake goes to the licensed provider who reviews it, through the patient portal run by our platform partner, MyDose, as the practice's business associate. It is shared with the pharmacy as needed to fill a prescription, and otherwise only as our [privacy policy](/privacy) describes.",
+      },
+      {
+        q: "How do I get a copy of my medical records?",
+        a: "HIPAA gives you the right to see and get a copy of your records from the practice that treats you, and the practice generally must act on your request within 30 days. Its Notice of Privacy Practices explains how to ask.",
+      },
+      {
+        q: "Can I delete my information?",
+        a: "You can ask WellaraMD to delete your personal information at privacy@wellaramd.com. Medical and pharmacy records are kept by providers and pharmacies for the periods the law requires, so some records can't be deleted on request.",
+      },
+    ],
+    sources: [
+      { label: "HealthIT.gov (ONC, HHS): Get It, Check It, Use It", url: "https://healthit.gov/get-it-check-it-use-it/" },
+      { label: "eCFR: 45 CFR 160.103, Definitions", url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103" },
+      { label: "eCFR: 45 CFR 164.524, Access of individuals to protected health information", url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.524" },
+      { label: "eCFR: 45 CFR 164.520, Notice of privacy practices", url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.520" },
+      { label: "eCFR: 45 CFR 160.306, Complaints to the Secretary", url: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-C/section-160.306" },
+      { label: "MedlinePlus (NIH): Patient Rights", url: "https://medlineplus.gov/patientrights.html" },
+    ],
+  },
+  {
+    slug: "check-provider-license",
+    title: "How to check a provider's license in your state",
+    dek: "Every online prescription should come from a provider licensed where you are. Here's how to look up a physician, nurse practitioner, or physician assistant in a few minutes, for free.",
+    description:
+      "How to verify a telehealth provider's license: state board lookups for physicians, nurse practitioners and PAs, plus DocInfo, NCCPA and the NPI Registry.",
+    pillar: "Guides",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 6,
+    topic: "Trust and safety",
+    imageAlt: "A woman in reading glasses looking at a tablet at her dining table",
+    answer:
+      "Find your provider's full name and credential, and note the state you'll be in during your visit. Then search that state's licensing board: the medical board for physicians, the board of nursing for nurse practitioners, and usually the medical board for physician assistants. Confirm the license is active. DocInfo, a free national search, can speed this up for physicians and physician assistants.",
+    blocks: [
+      {
+        type: "p",
+        text: "A license lookup takes a few minutes, costs nothing, and tells you more than any badge on a website. Every state publishes its licensing records, and a few national tools make them easier to search. Here's how to do it for each type of provider you might see online.",
+      },
+      { type: "h2", text: "Why does the state matter?" },
+      {
+        type: "p",
+        text: "A provider must be licensed in the state where you are at the time of your visit, not just the state where they live or practice. If you're in Ohio during a telehealth visit, the provider needs an active license that covers Ohio. That's why a legitimate online service asks where you are and treats you only in states where its providers are licensed.",
+      },
+      { type: "h2", text: "What do you need before you search?" },
+      {
+        type: "ul",
+        items: [
+          "The provider's full name, as it appears on their license.",
+          "Their credential: MD or DO for physicians; NP, APRN, or a similar title for nurse practitioners; and PA or PA-C for physician assistants.",
+          "The state you'll be in during your visit.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If a service won't tell you which medical practice provides your care, treat that as a warning sign. Ask for your provider's name and credential, and you'll also find the prescriber's name on a prescription label.",
+      },
+      { type: "h2", text: "How do you check a physician's license?" },
+      {
+        type: "p",
+        text: "Physicians, with MD or DO after their names, are licensed by state medical boards. Some states have a separate board for osteopathic physicians (DO). Every board offers a free online lookup, usually labeled license verification or license search.",
+      },
+      {
+        type: "p",
+        text: "For a faster start, [DocInfo.org](https://www.docinfo.org/), run by the Federation of State Medical Boards, searches across state boards for physicians and physician assistants. It shows where someone is licensed and whether any board has taken public action. Use it to find the states, then confirm the details on the board's own site.",
+      },
+      { type: "h2", text: "How do you check a nurse practitioner's license?" },
+      {
+        type: "p",
+        text: "Nurse practitioners are advanced practice registered nurses (APRNs), licensed by each state's board of nursing. NCSBN, the national organization of state nursing boards, keeps a [list of every state board of nursing](https://www.ncsbn.org/membership/us-members/contact-bon.page) with links to each one.",
+      },
+      {
+        type: "p",
+        text: "Open your state's board of nursing site and use its license lookup. Search by name, and look for an APRN or nurse practitioner license, which some boards list separately from the RN license. In some states, nurse practitioners prescribe under a collaborative agreement with a physician. That's a state rule, and the board's site explains it.",
+      },
+      { type: "h2", text: "How do you check a physician assistant's license?" },
+      {
+        type: "p",
+        text: "Physician assistants are licensed by the state, most often by the state medical board and in some states by a separate PA board. Search the board's lookup the same way you would for a physician, or start with DocInfo, which includes PAs.",
+      },
+      {
+        type: "p",
+        text: "You can also confirm national certification with NCCPA's [verification tool](https://portal.nccpa.net/verifypac). The PA-C credential means a PA has passed NCCPA's certification exam and keeps that certification current. Certification is not a license, so check the state board too.",
+      },
+      { type: "h2", text: "What can the NPI Registry tell you?" },
+      {
+        type: "p",
+        text: "Most US clinicians who bill or prescribe have a National Provider Identifier, a 10-digit number. The federal [NPI Registry](https://npiregistry.cms.hhs.gov/) lets you search by name and see the provider type and practice location on file. An NPI is not a license, but a match helps confirm you've found the right person.",
+      },
+      { type: "h2", text: "What should you look for in the results?" },
+      {
+        type: "ul",
+        items: [
+          "The name and credential match what the service told you.",
+          "The license type fits the role, for example an APRN license for a nurse practitioner.",
+          "The status is active, not expired, inactive, suspended, or revoked.",
+          "The license covers the state you'll be in during your visit.",
+          "Any public actions. Many boards post orders or notes. Read what happened before deciding what it means to you.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If anything doesn't match, ask the service. A legitimate one will explain, and a mismatch it can't explain is a reason to look elsewhere.",
+      },
+      { type: "h2", text: "What if you can't find the provider?" },
+      {
+        type: "p",
+        text: "Names don't always match exactly. Try a maiden or married name, a middle initial, or a shorter first name, and make sure you're searching the right board for the credential. Some boards list a nurse practitioner's APRN license separately from their RN license. If you still can't find a record, ask the service for the provider's license number and state, then search by number. A legitimate service can give you both.",
+      },
+      { type: "h2", text: "Should you check the pharmacy too?" },
+      {
+        type: "p",
+        text: "Yes. Pharmacies are licensed by state boards of pharmacy, and the FDA's [BeSafeRx program](https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/locate-state-licensed-online-pharmacy) links to each state's lookup. The FDA advises against using an online pharmacy you can't confirm is licensed in the US. Our [checklist for choosing an online provider](/resources/how-to-choose-an-online-weight-clinic) covers the pharmacy and the rest, and here's [what LegitScript certification checks](/resources/legitscript-certification).",
+      },
+      { type: "h2", text: "Red flags" },
+      {
+        type: "ul",
+        items: [
+          "The service won't name the practice or the provider.",
+          "The provider is licensed only in a different state from the one you'll be in during your visit.",
+          "The license is expired, inactive, or restricted, with no explanation.",
+          "The name or credential doesn't match any record.",
+        ],
+      },
+      { type: "h2", text: "How does WellaraMD handle licensing?" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. Care is provided by licensed providers, including physicians, nurse practitioners, and physician assistants, with NVP Medical Group or MDSide, PLLC, and you're treated only in a state where your provider is licensed. Prescriptions are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy. The treatments we currently offer are compounded medications, labeled Compounded. Not FDA-approved. WellaraMD is LegitScript certified, and you can [verify it on LegitScript's site](https://www.legitscript.com/websites/?checker_keywords=wellaramd.com).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can a provider licensed in another state treat me online?",
+        a: "Only if they also hold a license that covers the state you're in during the visit. A license in their home state alone isn't enough.",
+      },
+      {
+        q: "Is board certification different from a license?",
+        a: "Yes. A license is issued by a state and is required to practice there. Board certification, such as NCCPA certification for physician assistants, is a separate credential from a national organization.",
+      },
+      {
+        q: "What does it mean if a license shows a public action?",
+        a: "It means a board took a formal step. That can range from a minor administrative matter to a serious restriction. Read the board's documents or ask the practice, then decide.",
+      },
+      {
+        q: "Is checking a license free?",
+        a: "Yes. State board lookups are free to search, and so are DocInfo, NCCPA's verification tool, and the NPI Registry.",
+      },
+    ],
+    sources: [
+      { label: "FSMB: DocInfo.org", url: "https://www.docinfo.org/" },
+      { label: "NCSBN: Contact a U.S. Member (state boards of nursing)", url: "https://www.ncsbn.org/membership/us-members/contact-bon.page" },
+      { label: "NCCPA: Verify PA Certification", url: "https://portal.nccpa.net/verifypac" },
+      { label: "CMS: NPPES NPI Registry", url: "https://npiregistry.cms.hhs.gov/" },
+      { label: "FDA BeSafeRx: Locate a State-Licensed Online Pharmacy", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/locate-state-licensed-online-pharmacy" },
+    ],
+  },
+  {
+    slug: "questions-to-ask-your-provider-glp1",
+    title: "Questions to ask your provider about GLP-1 treatment",
+    seoTitle: "Questions to ask about GLP-1 treatment",
+    dek: "Your online visit is your chance to understand the plan. Here are the questions worth asking about the medication, side effects, follow-up, cost, and the pharmacy, and how to keep track of the answers.",
+    description:
+      "Questions to ask your provider about GLP-1 treatment: the medication, side effects, follow-up, cost, the pharmacy, and storage. A list to bring.",
+    pillar: "Weight",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 7,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman with wavy red hair on a phone call at a sunny window seat",
+    answer:
+      "Ask why a medication fits you, whether it's FDA-approved or compounded, how it's taken, and how your dose will be decided. Ask which side effects are common, which need a call right away, and what helps. Then ask about follow-up, monthly cost, refills, the pharmacy, and storage. Write the answers down.",
+    blocks: [
+      {
+        type: "p",
+        text: "Whether your visit is a video call, a phone call, or a review of your intake followed by messages, it's your chance to understand the plan before you start. These questions cover what matters most. You don't need to ask all of them. Pick the ones you can't already answer.",
+      },
+      { type: "h2", text: "How should you prepare?" },
+      {
+        type: "p",
+        text: "Have your list of current medications, supplements, and allergies in front of you, along with your health history and any recent lab results. Write your questions down before the visit and keep notes during it. MedlinePlus also suggests being honest about your habits and symptoms, because a provider can only plan around what they know. Our guide to [how online weight care works](/resources/how-online-weight-care-works) covers what to have ready.",
+      },
+      { type: "h2", text: "Questions about the medication" },
+      {
+        type: "ul",
+        items: [
+          "Why is this medication a good fit for me, and were other options considered?",
+          "Is it an FDA-approved medication or a compounded one? If it's compounded, what does that mean for me?",
+          "How do I take it, and how often?",
+          "How will my dose be decided, and how might it change over time?",
+          "What should I do if I miss a dose?",
+          "Could it interact with any of my other medications or supplements, including birth control?",
+          "Is there anything I should know if I'm pregnant, breastfeeding, or planning a pregnancy?",
+        ],
+      },
+      {
+        type: "p",
+        text: "If it's compounded, it should be labeled clearly: Compounded. Not FDA-approved. Compounded medications are prepared by a licensed pharmacy for an individual patient, and the FDA does not review them for safety, effectiveness, or quality. Here's how [tirzepatide and semaglutide differ](/resources/tirzepatide-vs-semaglutide), and how [compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy).",
+      },
+      {
+        type: "p",
+        text: "On birth control, MedlinePlus notes that tirzepatide may make hormonal birth control such as pills, patches, rings, and injections less effective, so tell your provider what you use.",
+      },
+      { type: "h2", text: "Questions about side effects" },
+      {
+        type: "ul",
+        items: [
+          "Which side effects are common, and when are they most likely?",
+          "Which symptoms mean I should contact you right away?",
+          "What can I do at home if I feel nauseated?",
+          "Can you prescribe something for nausea if I need it?",
+          "When should I stop taking it and contact you, or seek emergency care?",
+          "How do I report a side effect?",
+        ],
+      },
+      {
+        type: "p",
+        text: "Nausea, vomiting, diarrhea, constipation, and stomach pain are among the most common side effects of GLP-1 medications. Our guide to [nausea on a GLP-1](/resources/glp1-nausea) covers what may help and when to reach out. Anyone can also report a side effect to the FDA through its [MedWatch program](https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program).",
+      },
+      { type: "h2", text: "Questions about follow-up" },
+      {
+        type: "ul",
+        items: [
+          "How often will we check in, and how?",
+          "What should I keep track of and tell you between check-ins?",
+          "Will I need lab work, now or later?",
+          "How soon can I expect a reply to a message, and who do I contact after hours?",
+          "What should I share with my regular clinician?",
+        ],
+      },
+      {
+        type: "p",
+        text: "For a medical emergency, call 911. A patient portal is for questions and updates, not emergencies.",
+      },
+      { type: "h2", text: "Questions about cost and refills" },
+      {
+        type: "ul",
+        items: [
+          "What will I pay each month, and does the price change if my dose changes?",
+          "When am I charged for each refill?",
+          "Is this a subscription, and how do I pause or cancel?",
+          "Can I use an HSA or FSA card?",
+        ],
+      },
+      {
+        type: "p",
+        text: "Clear answers up front prevent surprises later. Our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost) explains how self-pay pricing usually works.",
+      },
+      { type: "h2", text: "Questions about the pharmacy and delivery" },
+      {
+        type: "ul",
+        items: [
+          "Which pharmacy fills my prescription, and is it licensed?",
+          "How is it shipped, and does it need to stay cold?",
+          "What should I do if a package arrives damaged, late, or warm?",
+          "How should I store it at home?",
+          "How do I safely throw away used needles and supplies?",
+        ],
+      },
+      {
+        type: "p",
+        text: "Storage instructions can differ from one product to another, so follow the instructions from your pharmacy. For used needles, the FDA says to place them in a sharps disposal container right away, never loose in the trash. Here's the FDA's guide to [using and disposing of sharps safely](https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel).",
+      },
+      { type: "h2", text: "Questions about the long term" },
+      {
+        type: "ul",
+        items: [
+          "How will we decide whether to continue, change, or stop this medication?",
+          "What happens if I want to stop?",
+          "What habits around food, activity, and sleep should go alongside it?",
+        ],
+      },
+      { type: "h2", text: "How do you keep track of the answers?" },
+      {
+        type: "p",
+        text: "Write the answers down during the visit, or save the messages in your portal. If something isn't clear, ask the provider to explain it another way, or repeat it back in your own words to check that you understood. AHRQ's free [Question Builder](https://www.ahrq.gov/questions/question-builder/index.html) can help you put a list together beforehand. If you think of a question later, you can still ask it.",
+      },
+      { type: "h2", text: "The short version to bring" },
+      {
+        type: "ul",
+        items: [
+          "Why this medication, for me?",
+          "Is it FDA-approved or compounded?",
+          "How do I take it, and what if I miss a dose?",
+          "Could it interact with anything I take?",
+          "Which side effects need a call right away?",
+          "When do we check in, and do I need labs?",
+          "What does each month cost, and how do I cancel?",
+          "Which pharmacy ships it, and how do I store it?",
+        ],
+      },
+      { type: "h2", text: "How WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. A licensed provider with NVP Medical Group or MDSide, PLLC reviews your intake, and after your visit you can message your care team in your patient portal with questions, side effects, or refill requests. The treatments we currently offer are compounded medications, labeled Compounded. Not FDA-approved. A licensed provider decides what, if anything, is appropriate for you.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I ask questions after my visit?",
+        a: "Yes. With WellaraMD, you can message your care team through your patient portal to ask questions, report side effects, or ask about refills.",
+      },
+      {
+        q: "What if a provider doesn't prescribe a medication?",
+        a: "Not everyone is approved, and that's part of responsible care. Ask what led to the decision, and whether an in-person visit or another option makes sense.",
+      },
+      {
+        q: "Is it OK to ask whether a medication is compounded?",
+        a: "Yes. You should always know whether a medication is FDA-approved or compounded. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality.",
+      },
+      {
+        q: "Should I tell my regular clinician about a GLP-1 prescription?",
+        a: "It's a good idea. Every clinician who treats you should have your current medication list, so they can watch for interactions and coordinate your care.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Talking With Your Doctor", url: "https://medlineplus.gov/talkingwithyourdoctor.html" },
+      { label: "AHRQ: Questions Are the Answer", url: "https://www.ahrq.gov/questions/index.html" },
+      { label: "AHRQ: Question Builder", url: "https://www.ahrq.gov/questions/question-builder/index.html" },
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "FDA: MedWatch, Safety Information and Adverse Event Reporting", url: "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program" },
+      { label: "FDA: Safely Using Sharps (Needles and Syringes) at Home, at Work and on Travel", url: "https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel" },
       { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },

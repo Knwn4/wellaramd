@@ -7,8 +7,9 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
   {
     title: "Treatments",
     links: [
-      { label: "Browse all", href: "/#treatments" },
-      { label: "Weight & metabolic", href: "/#treatments" },
+      { label: "All treatments", href: "/treatments" },
+      { label: "Semaglutide", href: "/treatments/semaglutide" },
+      { label: "Tirzepatide", href: "/treatments/tirzepatide" },
       { label: "Longevity & peptides", href: "/#treatments" },
     ],
   },

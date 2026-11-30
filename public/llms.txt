@@ -12,6 +12,12 @@ Key facts:
 - Self-pay, no insurance. HSA or FSA cards may apply. A consultation fee is charged when the intake is submitted; treatment is charged only if a provider approves it. No membership fee.
 - WellaraMD does not promise or guarantee results. It is not for emergencies: call 911.
 
+## Treatments
+
+- [Weight and metabolic treatments](https://www.wellaramd.com/treatments): how treatment starts with an online visit, and the options
+- [Compounded semaglutide](https://www.wellaramd.com/treatments/semaglutide): weekly injection or dissolvable tablet options, prices, who it is for, side effects. Compounded, not FDA-approved
+- [Compounded tirzepatide](https://www.wellaramd.com/treatments/tirzepatide): weekly injection or dissolvable tablet options, prices, who it is for, side effects. Compounded, not FDA-approved
+
 ## Guides
 
 - [How online weight care works](https://www.wellaramd.com/resources/how-online-weight-care-works): the online intake, provider review, video visits by state, pharmacy fulfillment, and when to see someone in person

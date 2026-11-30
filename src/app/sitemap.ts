@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
+import { TREATMENT_PAGES } from "@/lib/treatments";
 
 // Indexable pages only, on the canonical www host.
 // Excluded on purpose: /terms and /telehealth-consent (noindex), /peptides
@@ -19,8 +20,14 @@ const UPDATED = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestGuide = ARTICLES.map((a) => a.updated).sort().at(-1) ?? UPDATED.home;
+  const latestTreatment = TREATMENT_PAGES.map((t) => t.updated).sort().at(-1) ?? UPDATED.home;
   return [
     { url: SITE_URL, lastModified: new Date(UPDATED.home) },
+    { url: `${SITE_URL}/treatments`, lastModified: new Date(latestTreatment) },
+    ...TREATMENT_PAGES.map((t) => ({
+      url: `${SITE_URL}/treatments/${t.slug}`,
+      lastModified: new Date(t.updated),
+    })),
     { url: `${SITE_URL}/faq`, lastModified: new Date(UPDATED.faq) },
     { url: `${SITE_URL}/resources`, lastModified: new Date(latestGuide) },
     ...ARTICLES.map((a) => ({

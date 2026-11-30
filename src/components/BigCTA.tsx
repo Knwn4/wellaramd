@@ -1,6 +1,15 @@
 import { Product } from "./Visuals";
 
-const REPEAT = Array.from({ length: 8 });
+// Varied marquee lines so the band reads as a message, not one repeated phrase.
+// Rendered twice below for a seamless -50% loop; all are factual, non-promissory.
+const PHRASES = [
+  "Find your treatment",
+  "Care built for women",
+  "Reviewed by licensed providers",
+  "Delivered to your door",
+  "Start from home",
+  "No membership required",
+];
 
 /* Floating product renders that frame the final CTA (hidden on mobile). */
 const FLOATERS: { name: "vial" | "pen" | "dropper" | "capsules" | "labkit"; pos: string; w: string; rot: number; op: number }[] = [
@@ -49,10 +58,10 @@ export default function BigCTA() {
       {/* Repeating marquee band */}
       <div className="mt-10 lg:mt-16 border-y border-[var(--line-soft)] bg-ink py-6 overflow-hidden">
         <div className="marquee-track">
-          {REPEAT.map((_, i) => (
+          {[...PHRASES, ...PHRASES].map((phrase, i) => (
             <div key={i} className="flex items-center shrink-0">
               <span className="display text-ivory text-[2rem] lg:text-[2.6rem] whitespace-nowrap px-8">
-                Find your treatment
+                {phrase}
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-ivory/40" />
             </div>

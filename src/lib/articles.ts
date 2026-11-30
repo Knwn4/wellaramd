@@ -1471,6 +1471,447 @@ export const ARTICLES: Article[] = [
       { label: "FDA: Compounding and the FDA, Questions and Answers", url: "https://www.fda.gov/drugs/human-drug-compounding/compounding-and-fda-questions-and-answers" },
     ],
   },
+  {
+    slug: "weight-loss-medication-telehealth",
+    title: "Can you get weight loss medication through telehealth?",
+    seoTitle: "Can telehealth prescribe weight loss medication?",
+    dek: "What has to happen before an online provider can prescribe, which medications have stricter rules, how the pharmacy part works, and the red flags to walk away from.",
+    description:
+      "Can telehealth prescribe weight loss medication? What a provider must review first, state rules, which drugs have stricter limits, and red flags to avoid.",
+    pillar: "Weight",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 6,
+    topic: "Getting started",
+    imageAlt: "A woman with a silver bob smiling during a video call at her home desk",
+    answer:
+      "Often, yes. A provider licensed in your state can prescribe weight loss medication after a telehealth review of your health, if it's appropriate for you. Some states require a video or phone visit first, and some medications carry stricter federal rules. A questionnaire with no real review isn't enough, and not everyone is approved.",
+    blocks: [
+      {
+        type: "p",
+        text: "Telehealth has made it possible to start weight care from home, and that includes prescription medication. But a prescription online follows the same basic rules as one written in an office. Here's what has to happen, which medications are treated differently, and how to tell a real service from a risky one.",
+      },
+      { type: "h2", text: "What has to happen before a prescription?" },
+      {
+        type: "p",
+        text: "Three things. The provider must be licensed in the state where you are. They must actually review your health: your history, your current medications, and any conditions that could make a medication unsafe. And they have to decide that a medication is appropriate for you, which isn't guaranteed.",
+      },
+      {
+        type: "p",
+        text: "The Center for Connected Health Policy, which tracks state telehealth law, notes that most states consider an online questionnaire on its own inadequate for prescribing. Some states also require a live video or phone visit before certain prescriptions. A legitimate service follows the rules of your state, so the process can look a little different depending on where you live. Our guide to [how a telehealth weight loss consultation works](/resources/how-online-weight-care-works) walks through it step by step.",
+      },
+      { type: "h2", text: "Which medications can be prescribed through telehealth?" },
+      {
+        type: "p",
+        text: "GLP-1 medications such as semaglutide and tirzepatide are prescription drugs, but they are not federally controlled substances. They don't appear on the DEA's list of controlled substances, so the extra federal limits on prescribing controlled drugs by telehealth don't apply to them. State rules still do.",
+      },
+      {
+        type: "p",
+        text: "Some older weight medications are different. A few are federally controlled substances, and federal rules for prescribing controlled substances by telehealth are stricter and have been changing. A service may handle those medications differently or not offer them at all.",
+      },
+      {
+        type: "p",
+        text: "Either way, a provider decides which medication, if any, fits you. Some are FDA-approved brand medications. Others are compounded by a licensed pharmacy, and compounded medications are not FDA-approved. Ask which one you're being prescribed. Our [GLP-1 explainer](/resources/glp1-for-weight-what-to-know) covers how these medications work.",
+      },
+      { type: "h2", text: "Who decides whether you're a candidate?" },
+      {
+        type: "p",
+        text: "The provider does. NIH describes prescription weight management medication as an option for adults with a BMI of 30 or more, or 27 or more with a weight-related condition such as high blood pressure or type 2 diabetes. But a number doesn't settle it. The provider weighs your whole health picture, and some people are better served by an in-person visit. See [online vs in-person weight care](/resources/online-vs-in-person-weight-care) for when an office visit makes more sense.",
+      },
+      { type: "h2", text: "How does the medication reach you?" },
+      {
+        type: "p",
+        text: "A licensed pharmacy fills the prescription and usually ships it to you. FDA's BeSafeRx program lists what a safe online pharmacy does:",
+      },
+      {
+        type: "ul",
+        items: [
+          "It always requires a prescription from a licensed prescriber.",
+          "It's licensed by the state board of pharmacy where it operates.",
+          "It has a licensed pharmacist available to answer questions.",
+          "It lists a physical US address and a phone number.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Ask which pharmacy fills your prescription, and check its license. Our guide to [503A and 503B pharmacies](/resources/503a-vs-503b-pharmacy) explains the two kinds of compounding pharmacy.",
+      },
+      { type: "h2", text: "What are the red flags?" },
+      {
+        type: "p",
+        text: "FDA lists warning signs for telehealth companies selling GLP-1 medications. Walk away if a service:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Doesn't require a health screening and a prescription from a licensed prescriber.",
+          "Says a compounded drug is the same as an FDA-approved drug.",
+          "Offers prices that seem too good to be true.",
+          "Has no licensed prescriber available to answer questions after you get your medication.",
+          "Sends medicine that looks different from what was pictured, or arrives damaged or without instructions.",
+          "Sells products labeled \"for research use\" or \"not for human consumption\".",
+        ],
+      },
+      {
+        type: "p",
+        text: "Our [checklist for choosing an online weight loss clinic](/resources/how-to-choose-an-online-weight-clinic) covers the rest, and you can [check a provider's license](/resources/check-provider-license) in a few minutes.",
+      },
+      { type: "h2", text: "When is an in-person visit the better route?" },
+      {
+        type: "ul",
+        items: [
+          "You're pregnant or planning a pregnancy. NIH advises against weight management medications during pregnancy or while planning one.",
+          "You have new, severe, or worsening symptoms. For an emergency, call 911.",
+          "Your provider needs to examine you, or you need tests that can't be done remotely.",
+          "You have several health conditions that need closely coordinated care.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A responsible online provider will tell you when an office visit is the right step.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose, and you're treated only in a state where your provider is licensed. Prescriptions are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy. The treatments we currently offer are compounded and not FDA-approved. You can see our [treatments](/treatments) and [plans and prices](/pricing) before you start.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is it legal to get weight loss medication online?",
+        a: "Yes, when a provider licensed in your state prescribes it after a real review of your health and a state-licensed pharmacy fills it. FDA warns against websites that sell prescription medication without a prescription.",
+      },
+      {
+        q: "Do I need a video visit to get a GLP-1 online?",
+        a: "It depends on your state and the medication. Some states require a live video or phone visit before certain prescriptions, and others allow a provider to review your intake without one. A legitimate service follows your state's rules.",
+      },
+      {
+        q: "Can I get compounded semaglutide or tirzepatide through telehealth?",
+        a: "Yes, if a licensed provider decides it's appropriate after reviewing your health. Compounded medications are not FDA-approved. See [compounded semaglutide](/treatments/semaglutide) and [compounded tirzepatide](/treatments/tirzepatide) for the options WellaraMD offers.",
+      },
+      {
+        q: "What if I'm not approved?",
+        a: "That's the review doing its job. A provider may suggest an in-person visit or a different approach. With WellaraMD, you aren't charged for medication unless a provider approves it. See [plans and prices](/pricing) for how billing works.",
+      },
+    ],
+    sources: [
+      { label: "Center for Connected Health Policy: Online Prescribing", url: "https://www.cchpca.org/topic/online-prescribing/" },
+      { label: "DEA Diversion Control: Controlled Substances, Alphabetical Order", url: "https://www.deadiversion.usdoj.gov/schedules/orangebook/c_cs_alpha.pdf" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+      { label: "FDA BeSafeRx: Considering an Online Pharmacy?", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/considering-online-pharmacy" },
+      { label: "FDA: Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
+    ],
+  },
+  {
+    slug: "glp1-birth-control-pregnancy",
+    title: "GLP-1 medications, birth control, and pregnancy",
+    dek: "What NIH says about GLP-1 medications if you're planning a pregnancy, become pregnant, are breastfeeding, or use hormonal birth control, and what to tell your provider.",
+    description:
+      "GLP-1 medications and pregnancy, breastfeeding, and birth control: what NIH says, when semaglutide is stopped, and how tirzepatide affects the pill.",
+    pillar: "Weight",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 5,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman with long braids sitting on a porch swing with a mug of tea",
+    answer:
+      "Tell your provider if you're pregnant, planning a pregnancy, or breastfeeding before you start a GLP-1. NIH says not to take weight management medications during pregnancy or while planning one. MedlinePlus says tirzepatide may make hormonal birth control less effective for a time, and that semaglutide is stopped 2 months before a planned pregnancy.",
+    blocks: [
+      {
+        type: "p",
+        text: "GLP-1 medications are prescribed to many women of childbearing age, so questions about pregnancy and birth control come up often. Here's what NIH's consumer health pages say, and what to raise with your provider.",
+      },
+      { type: "h2", text: "Why does your provider ask about pregnancy?" },
+      {
+        type: "p",
+        text: "Because these medications aren't meant for pregnancy. NIH's weight management guidance is direct: don't take weight management medications during pregnancy or if you're planning a pregnancy, because they may harm a developing baby. That's why a careful intake asks about pregnancy, and why it matters to answer honestly.",
+      },
+      { type: "h2", text: "What if you're planning a pregnancy?" },
+      {
+        type: "p",
+        text: "Tell your provider as early as you can, so you can plan together. For semaglutide injection, MedlinePlus says your provider will tell you to stop the medication 2 months before a planned pregnancy. The MedlinePlus page for tirzepatide asks you to tell your provider if you plan to become pregnant, and your provider will advise you on timing.",
+      },
+      { type: "h2", text: "What if you become pregnant while taking one?" },
+      {
+        type: "p",
+        text: "Contact your provider right away. Both MedlinePlus pages, for semaglutide and for tirzepatide, say to call right away if you become pregnant while using the medication. Don't wait for your next check-in.",
+      },
+      { type: "h2", text: "Does tirzepatide affect birth control?" },
+      {
+        type: "p",
+        text: "It can. MedlinePlus notes that tirzepatide may make hormonal birth control less effective, including pills, patches, rings, and injections. Your provider may suggest using another type of birth control for a time after you start tirzepatide or change your dose.",
+      },
+      {
+        type: "p",
+        text: "The MedlinePlus page for semaglutide doesn't list a birth control interaction. Either way, tell your provider about every medication you take, including birth control. Our guide to [tirzepatide vs semaglutide](/resources/tirzepatide-vs-semaglutide) covers other differences between the two.",
+      },
+      { type: "h2", text: "What about breastfeeding?" },
+      {
+        type: "p",
+        text: "NIH says weight loss medications are not recommended while breastfeeding, and both MedlinePlus pages ask you to tell your provider if you are breastfeeding. Your provider can talk through your options and when it may make sense to revisit treatment.",
+      },
+      { type: "h2", text: "Does this apply to compounded versions?" },
+      {
+        type: "p",
+        text: "This guidance comes from NIH pages about the medications themselves. Compounded GLP-1 medications are not FDA-approved, and the FDA doesn't review them for safety, effectiveness, or quality. Ask your provider how this guidance applies to the specific medication you're prescribed.",
+      },
+      { type: "h2", text: "What should you tell your provider?" },
+      {
+        type: "ul",
+        items: [
+          "Whether you're pregnant, could be pregnant, or are trying to become pregnant.",
+          "Whether you're breastfeeding.",
+          "Which birth control you use, including pills, patches, rings, injections, or an IUD.",
+          "Any change in those plans after you start.",
+        ],
+      },
+      {
+        type: "p",
+        text: "For more to bring to an appointment, see our [questions to ask your provider about GLP-1 treatment](/resources/questions-to-ask-your-provider-glp1).",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose. If you become pregnant or start planning a pregnancy after you begin treatment, message your care team through your patient portal right away. The treatments we currently offer are compounded and not FDA-approved.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I take a GLP-1 while trying to get pregnant?",
+        a: "NIH advises against taking weight management medications while you're planning a pregnancy. Talk with your provider about when to stop. For semaglutide, MedlinePlus says it's stopped 2 months before a planned pregnancy.",
+      },
+      {
+        q: "Does semaglutide affect birth control pills?",
+        a: "The MedlinePlus page for semaglutide doesn't list a birth control interaction. Tirzepatide's page does. Tell your provider about every medication you take, including birth control.",
+      },
+      {
+        q: "Can I take a GLP-1 while breastfeeding?",
+        a: "NIH says weight loss medications are not recommended while breastfeeding. Tell your provider if you're breastfeeding before you start.",
+      },
+      {
+        q: "What should I do if I get pregnant on a GLP-1?",
+        a: "Contact your provider right away. Both MedlinePlus pages give the same instruction.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+    ],
+  },
+  {
+    slug: "what-to-eat-on-a-glp1",
+    title: "What to eat on a GLP-1: protein, fluids, and smaller meals",
+    seoTitle: "What to eat on a GLP-1 medication",
+    dek: "When your appetite is smaller, each meal matters more. What a 2025 joint nutrition advisory recommends on protein, fluids, fiber, meal size, and activity.",
+    description:
+      "What to eat on a GLP-1: protein first, enough fluids, fiber from food, smaller meals, and strength training, from a 2025 joint nutrition advisory.",
+    pillar: "Weight",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 6,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman choosing leafy greens at an outdoor farmers market",
+    answer:
+      "Many people eat less on a GLP-1, so each meal matters more. A 2025 joint nutrition advisory for people on these medications emphasizes enough protein, eaten first in a meal, plus fluids, fiber from food, smaller and more frequent meals, and regular strength training. Your provider or a dietitian can tailor this to you.",
+    blocks: [
+      {
+        type: "p",
+        text: "GLP-1 medications reduce appetite for many people. That can make it easier to eat less, but it also makes it easier to fall short on protein, fluids, and nutrients. In 2025, four nutrition and obesity medicine groups published a joint advisory on eating well during GLP-1 treatment. Here are its main points, in plain terms.",
+      },
+      { type: "h2", text: "Why do food choices matter more on a GLP-1?" },
+      {
+        type: "p",
+        text: "When you're eating smaller amounts, there's less room for foods that don't pull their weight. The advisory focuses on getting enough protein and nutrients from less food, staying hydrated, and managing digestive side effects. NIH is clear that weight management medications don't replace healthy eating and physical activity. They're meant to work alongside them.",
+      },
+      { type: "h2", text: "How much protein do you need?" },
+      {
+        type: "p",
+        text: "It depends on you, so ask your provider or a dietitian for a number. For reference, the advisory notes that the general recommended intake is 0.8 grams of protein per kilogram of body weight per day, and that higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight reduction. It also mentions about 80 to 120 grams a day as an alternative way to think about it.",
+      },
+      {
+        type: "p",
+        text: "One practical tip from the advisory: eat protein-rich foods first in a meal, so you're more likely to get enough before you feel full. Good sources include eggs, Greek yogurt, fish, chicken, tofu, beans, and lentils.",
+      },
+      { type: "h2", text: "How much should you drink?" },
+      {
+        type: "p",
+        text: "Enough to stay well hydrated. The advisory stresses adequate fluids and preventing dehydration, without setting one number for everyone. Fluids matter even more if you have vomiting or diarrhea. If you can't keep fluids down, contact your care team.",
+      },
+      { type: "h2", text: "What about fiber?" },
+      {
+        type: "p",
+        text: "Fiber from food, along with fluids, can help with constipation, a common side effect. The advisory suggests increasing fiber gradually rather than all at once. If you're nauseated in the first few days of treatment, it suggests going easy on fatty or very high fiber foods until you feel better.",
+      },
+      { type: "h2", text: "Should you eat smaller meals?" },
+      {
+        type: "p",
+        text: "Yes, for many people. The advisory recommends smaller, more frequent meals at consistent times instead of large ones. Large meals are more likely to leave you uncomfortably full or nauseated. For more on that, see our guide to [nausea on a GLP-1](/resources/glp1-nausea).",
+      },
+      { type: "h2", text: "Which foods and drinks are harder?" },
+      {
+        type: "p",
+        text: "Greasy, fried, and heavily processed foods are common culprits when you're nauseated, according to MedlinePlus. The advisory also suggests keeping alcohol to a minimum. Everyone is different, so notice what sits well with you and adjust.",
+      },
+      { type: "h2", text: "Do you need vitamins or supplements?" },
+      {
+        type: "p",
+        text: "Maybe. The advisory says a provider may consider certain supplements for some people, such as vitamin D, calcium, or a multivitamin, depending on their diet and health. Don't start supplements on your own. Ask your provider first, especially if you take other medications.",
+      },
+      { type: "h2", text: "Does exercise matter too?" },
+      {
+        type: "p",
+        text: "Yes. The advisory pairs nutrition with activity: strength training at least three times a week, plus at least 150 minutes of moderate aerobic activity a week, to help preserve muscle and bone. Start where you are, and check with your provider before a big change in activity.",
+      },
+      { type: "h2", text: "When should you contact your care team?" },
+      {
+        type: "p",
+        text: "If you can't keep fluids down, or you have severe or ongoing stomach pain, contact your care team right away or get emergency care. Our [GLP-1 guide](/resources/glp1-for-weight-what-to-know) lists the symptoms that need attention right away. It's also worth checking in if eating enough feels hard most days.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "Through WellaraMD, you can message your care team in your patient portal if you're having trouble eating, staying hydrated, or managing side effects. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose. The treatments we currently offer are compounded and not FDA-approved. More on [how GLP-1 medications work](/resources/glp1-for-weight-what-to-know).",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I have to change my diet on a GLP-1?",
+        a: "NIH says weight management medications work best alongside healthy eating and physical activity, not instead of them. Your provider or a dietitian can help you decide what changes fit you.",
+      },
+      {
+        q: "How much water should I drink on a GLP-1?",
+        a: "The advisory doesn't set one number for everyone. Aim to stay well hydrated, drink more if you have vomiting or diarrhea, and contact your care team if you can't keep fluids down.",
+      },
+      {
+        q: "Can I drink alcohol on a GLP-1?",
+        a: "The advisory suggests keeping alcohol to a minimum. Ask your provider what's right for you.",
+      },
+      {
+        q: "What should I eat first in a meal?",
+        a: "Protein-rich foods. The advisory suggests eating them first so you're more likely to get enough before you feel full.",
+      },
+    ],
+    sources: [
+      { label: "Nutritional priorities to support GLP-1 therapy for obesity: a joint advisory (ACLM, ASN, OMA, The Obesity Society), Obesity 2025", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/" },
+      { label: "MedlinePlus (NIH): When you have nausea and vomiting", url: "https://medlineplus.gov/ency/patientinstructions/000122.htm" },
+      { label: "NIH / NIDDK: Prescription Medications to Treat Overweight & Obesity", url: "https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity" },
+    ],
+  },
+  {
+    slug: "compounded-glp1-safety",
+    title: "Compounded GLP-1s: what to check before you start",
+    seoTitle: "Compounded GLP-1 safety: what to check first",
+    dek: "Compounded GLP-1 medications aren't FDA-approved, so a few checks are on you. The pharmacy, the label, measuring your dose, storage, and the red flags FDA warns about.",
+    description:
+      "Compounded GLP-1s are not FDA-approved. How to check the pharmacy and label, measure your dose correctly, store vials, and spot FDA's red flags.",
+    pillar: "Guides",
+    published: "2026-11-30",
+    updated: "2026-11-30",
+    readMins: 6,
+    topic: "Trust and safety",
+    imageAlt: "A woman with auburn hair taking notes during a phone call at a sunlit desk",
+    answer:
+      "Compounded GLP-1 medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. If your provider prescribes one, check that a state-licensed pharmacy fills it for you by name, that you know exactly how to measure your dose, and that you follow the storage instructions.",
+    blocks: [
+      {
+        type: "p",
+        text: "A compounded medication is prepared by a licensed pharmacy for an individual patient. That makes a few safety checks your job as well as your provider's. Here are the ones the FDA highlights.",
+      },
+      { type: "h2", text: "What does \"compounded\" mean?" },
+      {
+        type: "p",
+        text: "A compounded medication is prepared by a licensed pharmacy for an individual patient, based on a prescription. Compounded medications are not FDA-approved, and the FDA doesn't review them for safety, effectiveness, or quality before they're sold. FDA says a compounded drug may be appropriate when a patient's medical need can't be met by an FDA-approved drug. Our guide to [503A and 503B pharmacies](/resources/503a-vs-503b-pharmacy) explains the two kinds of compounding.",
+      },
+      { type: "h2", text: "How do you check the pharmacy?" },
+      {
+        type: "p",
+        text: "Ask which pharmacy fills your prescription, then check that it's licensed by the state board of pharmacy. FDA's BeSafeRx program says a safe pharmacy always requires a prescription, has a licensed pharmacist available, and lists a physical US address and phone number.",
+      },
+      {
+        type: "p",
+        text: "When your medication arrives, check the label. The pharmacy named on it should be the pharmacy that filled your prescription, and the label should have your name and directions for use. FDA warns about labels with spelling errors, wrong pharmacy addresses, or a pharmacy name you suspect is fake.",
+      },
+      { type: "h2", text: "How do you measure your dose correctly?" },
+      {
+        type: "p",
+        text: "This is where FDA has seen real harm. In a 2024 alert, FDA reported patients taking 5 to 20 times their intended dose of compounded semaglutide from multiple-dose vials. The causes were confusion between milligrams, milliliters, and \"units\", and syringes much larger than the dose. In one example FDA gives, patients meant to draw 5 units (0.05 mL) drew 50 units instead. Some needed hospital care.",
+      },
+      { type: "p", text: "Before your first dose:" },
+      {
+        type: "ul",
+        items: [
+          "Make sure you know your dose in the units your syringe uses.",
+          "Use a syringe that matches your dose, as your provider or pharmacist directs.",
+          "Ask your provider or pharmacist to walk you through measuring it.",
+          "If anything is unclear, don't guess. Ask before you inject.",
+        ],
+      },
+      { type: "h2", text: "How should you store it?" },
+      {
+        type: "p",
+        text: "Follow your pharmacy's instructions first. FDA generally recommends using multiple-dose vials of sterile medication within 28 days of first use, because the risk of contamination rises after that. FDA also recommends not using any injectable GLP-1 that arrives warm or without enough refrigeration, because heat can affect its quality. If a delivery arrives warm, contact the pharmacy before using it.",
+      },
+      { type: "h2", text: "What are the red flags?" },
+      { type: "p", text: "FDA lists warning signs, including a company that:" },
+      {
+        type: "ul",
+        items: [
+          "Doesn't require a screening and a prescription from a licensed prescriber.",
+          "Claims a compounded drug is the same as an FDA-approved drug.",
+          "Offers deep discounts or prices that seem too good to be true.",
+          "Sends medicine that looks different from what you expected, or that arrives damaged or without instructions.",
+          "Has no licensed prescriber available to answer questions after you receive it.",
+        ],
+      },
+      {
+        type: "p",
+        text: "FDA also warns about products sold \"for research purposes\" or \"not for human consumption\". Those aren't meant for people, whatever the website says.",
+      },
+      { type: "h2", text: "When should you contact your care team?" },
+      {
+        type: "ul",
+        items: [
+          "You're not sure how much to draw up, or your syringe doesn't match your instructions.",
+          "You think you took more than your prescribed dose. If you feel very unwell, get emergency care.",
+          "Your delivery arrived warm, damaged, or without instructions.",
+          "You have side effects that worry you.",
+        ],
+      },
+      {
+        type: "p",
+        text: "FDA also encourages patients to report side effects or quality problems with any medication through its MedWatch program, online.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is a telehealth company, not a medical practice or a pharmacy. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose. Prescriptions are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy. The treatments we currently offer are compounded and not FDA-approved. WellaraMD is LegitScript certified, and you can [verify it on LegitScript's site](" + LEGITSCRIPT_VERIFY + "). If anything about your dose or syringe is unclear, message your care team before you take it.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is a compounded GLP-1 the same as an FDA-approved one?",
+        a: "No. Compounded medications are not FDA-approved, and the FDA doesn't review them for safety, effectiveness, or quality. A provider can tell you whether a compounded or an FDA-approved medication is appropriate for you.",
+      },
+      {
+        q: "Why does the dose say \"units\"?",
+        a: "Many syringes are marked in units, while prescriptions may be written in milligrams or milliliters. FDA has warned that mixing these up has caused serious overdoses. Ask your provider or pharmacist to show you exactly where to draw to.",
+      },
+      {
+        q: "How long can I use a multiple-dose vial?",
+        a: "Follow your pharmacy's instructions. FDA generally recommends using multiple-dose vials of sterile medication within 28 days of first use, because the risk of contamination rises after that.",
+      },
+      {
+        q: "What should I do if my medication arrives warm?",
+        a: "Don't use it. Contact the pharmacy. FDA recommends against using an injectable GLP-1 that arrives warm or without enough refrigeration.",
+      },
+    ],
+    sources: [
+      { label: "FDA: Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
+      { label: "FDA: Dosing errors associated with compounded injectable semaglutide products", url: "https://www.fda.gov/drugs/human-drug-compounding/fda-alerts-health-care-providers-compounders-and-patients-dosing-errors-associated-compounded" },
+      { label: "FDA BeSafeRx: Considering an Online Pharmacy?", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/considering-online-pharmacy" },
+    ],
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

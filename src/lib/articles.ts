@@ -121,7 +121,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "FDA-approved vs. compounded" },
       {
         type: "p",
-        text: "Some GLP-1 products are FDA-approved brand medications. Others are compounded preparations made by a licensed US 503A compounding pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. A provider will tell you which is which, and FDA-approved options may be available. More on [how compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy).",
+        text: "Some GLP-1 products are FDA-approved brand medications. Others are compounded preparations made by a licensed US 503A compounding pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. A provider will tell you which is which, and FDA-approved options may be available. More on [how compounding pharmacies are regulated](/resources/503a-vs-503b-pharmacy). WellaraMD offers [compounded semaglutide](/treatments/semaglutide) and [compounded tirzepatide](/treatments/tirzepatide), each with its options and price listed.",
       },
       { type: "h2", text: "How are GLP-1 medications taken?" },
       {
@@ -241,7 +241,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "What does it cost, and when are you charged?" },
       {
         type: "p",
-        text: "With WellaraMD, a consultation fee is charged when you submit your intake for review. The cost of treatment is placed as a hold on your card and charged only if a provider approves it. The full breakdown is in our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost).",
+        text: "With WellaraMD, a consultation fee is charged when you submit your intake for review. The cost of treatment is placed as a hold on your card and charged only if a provider approves it. Current prices are on our [plans and pricing page](/pricing), and the full breakdown is in our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost).",
       },
       { type: "h2", text: "What should you have ready before you start?" },
       {
@@ -389,7 +389,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Where to see WellaraMD's prices" },
       {
         type: "p",
-        text: "Monthly prices for each treatment are listed in our [formulary](/#treatments), and your final price is confirmed before you pay. For the full process, see [how online weight care works](/resources/how-online-weight-care-works).",
+        text: "Monthly prices for each treatment are listed on our [plans and pricing page](/pricing), and your final price is confirmed before you pay. Each treatment also has its own page: [compounded semaglutide](/treatments/semaglutide) and [compounded tirzepatide](/treatments/tirzepatide). For the full process, see [how online weight care works](/resources/how-online-weight-care-works).",
       },
     ],
     faqs: [
@@ -848,7 +848,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "What about compounded versions?" },
       {
         type: "p",
-        text: "Some telehealth services, including WellaraMD, offer compounded semaglutide and tirzepatide prepared by a licensed 503A pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. The FDA says compounded drugs should be used only when a patient's medical needs can't be met by an FDA-approved drug, and FDA-approved options may be available. Your provider can talk through which is appropriate for you. More on [503A and 503B pharmacies](/resources/503a-vs-503b-pharmacy).",
+        text: "Some telehealth services, including WellaraMD, offer [compounded semaglutide](/treatments/semaglutide) and [compounded tirzepatide](/treatments/tirzepatide) prepared by a licensed 503A pharmacy. Compounded medications are not FDA-approved, and the FDA does not review them for safety, effectiveness, or quality. The FDA says compounded drugs should be used only when a patient's medical needs can't be met by an FDA-approved drug, and FDA-approved options may be available. Your provider can talk through which is appropriate for you. More on [503A and 503B pharmacies](/resources/503a-vs-503b-pharmacy).",
       },
       { type: "h2", text: "How does a provider choose?" },
       {
@@ -1383,7 +1383,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "Clear answers up front prevent surprises later. Our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost) explains how self-pay pricing usually works.",
+        text: "Clear answers up front prevent surprises later. Our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost) explains how self-pay pricing usually works, and WellaraMD's current prices are on our [plans and pricing page](/pricing).",
       },
       { type: "h2", text: "Questions about the pharmacy and delivery" },
       {

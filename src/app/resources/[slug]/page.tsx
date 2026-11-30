@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import { ARTICLES, getArticle, guideImage, headingId, stripLinks } from "@/lib/articles";
+import { STATIC_CATALOG } from "@/lib/catalog/static";
+import { COMPOUNDED_LABEL } from "@/lib/compliance";
+import { TREATMENT_PAGES } from "@/lib/treatments";
 import { SITE_URL } from "@/lib/site";
 
 const BASE = SITE_URL;
@@ -311,6 +314,39 @@ export default async function ArticlePage({
               </ul>
             </div>
           )}
+
+          {/* Treatments we offer: passes each guide's link weight to the treatment
+              and pricing pages (all untracked). Prices come from the catalog. */}
+          <section className="mt-12" aria-labelledby="guide-treatments">
+            <h2 id="guide-treatments" className="eyebrow text-ink-2 mb-4">Treatments we offer</h2>
+            <ul className="grid sm:grid-cols-2 gap-4">
+              {TREATMENT_PAGES.map((p) => {
+                const prices = p.productIds
+                  .map((id) => STATIC_CATALOG.find((t) => t.id === id)?.priceMonthly)
+                  .filter((n): n is number => typeof n === "number");
+                const from = prices.length ? Math.min(...prices) : null;
+                return (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/treatments/${p.slug}`}
+                      className="group block h-full rounded-2xl border border-[var(--line-soft)] p-5 hover:bg-sand transition-colors"
+                    >
+                      <span className="block text-ink text-[1.05rem] group-hover:underline underline-offset-4">
+                        Compounded {p.ingredient.toLowerCase()}
+                      </span>
+                      {from !== null && (
+                        <span className="mt-1 block text-[0.9rem] text-ink-2">Plans from ${from}/mo</span>
+                      )}
+                      <span className="mt-3 block text-[0.75rem] text-muted">{COMPOUNDED_LABEL}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <Link href="/pricing" className="mt-4 inline-block text-[0.92rem] text-ink underline underline-offset-4 hover:text-ink-2">
+              See all plans and prices
+            </Link>
+          </section>
 
           {/* Soft CTA to the neutral landing page */}
           <div className="mt-12 rounded-[var(--r)] bg-ink text-ivory p-8 text-center">

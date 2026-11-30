@@ -11,6 +11,7 @@ const COLUMNS: { title: string; links: { label: string; href: string; external?:
       { label: "Semaglutide", href: "/treatments/semaglutide" },
       { label: "Tirzepatide", href: "/treatments/tirzepatide" },
       { label: "Longevity & peptides", href: "/#treatments" },
+      { label: "Plans & pricing", href: "/pricing" },
     ],
   },
   {

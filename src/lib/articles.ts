@@ -200,24 +200,24 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-online-weight-care-works",
     title: "How online weight care works, and when to see someone in person",
-    seoTitle: "How online weight care works, step by step",
+    seoTitle: "How a telehealth weight loss consultation works",
     dek: "What a telehealth visit for weight and metabolic care actually involves, start to finish, and the situations where an in-person visit is the right call.",
     description:
-      "How online weight care works, step by step: the health intake, what a licensed provider reviews, costs, and when an in-person visit is the better choice.",
+      "How a telehealth weight loss consultation works, step by step: the online intake, the provider's review, costs, and when to see someone in person.",
     pillar: "Weight",
     published: "2026-10-27",
-    updated: "2026-11-29",
+    updated: "2026-11-30",
     readMins: 7,
     topic: "Getting started",
     imageAlt: "A woman at her kitchen table with a laptop and a cup of coffee",
     answer:
-      "Online weight care starts with a health intake you complete from home. A provider licensed in your state reviews it, by video or phone where state law requires, and decides whether a treatment is appropriate. If it is, a licensed pharmacy ships it to you, and you stay in touch with your care team through a patient portal.",
+      "A telehealth weight loss consultation starts with a health intake you complete from home. A provider licensed in your state reviews it, by video or phone where state law requires, and decides whether a treatment is appropriate. If it is, a licensed pharmacy ships it to you, and you stay in touch with your care team through a patient portal.",
     blocks: [
       {
         type: "p",
         text: "Telehealth has made it possible to start weight and metabolic care without sitting in a waiting room. It isn't right for every situation, but for many people it's a straightforward way to start a conversation with a licensed provider. Here's how the process actually works.",
       },
-      { type: "h2", text: "How does an online weight care visit work, step by step?" },
+      { type: "h2", text: "How does a telehealth weight loss consultation work, step by step?" },
       {
         type: "ul",
         items: [
@@ -295,6 +295,14 @@ export const ARTICLES: Article[] = [
       {
         q: "Do I need lab work?",
         a: "Not always. Depending on your health history, a provider may ask for lab work before deciding whether a treatment is appropriate.",
+      },
+      {
+        q: "Can a telehealth provider prescribe weight loss medication?",
+        a: "Yes, when it's appropriate. A provider licensed in your state can prescribe after reviewing your intake, and some states require a video or phone visit first for certain medications. Not everyone is approved, and the provider decides whether any medication fits your health history.",
+      },
+      {
+        q: "I want telehealth weight care. Where should I start?",
+        a: "Start with a service that asks for a full health intake, uses providers licensed in your state, names the pharmacy that fills prescriptions, and shows prices before you pay. Our [checklist for choosing an online weight loss clinic](/resources/how-to-choose-an-online-weight-clinic) walks through each point.",
       },
     ],
     sources: [
@@ -419,10 +427,10 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-to-choose-an-online-weight-clinic",
     title: "How to choose an online weight care provider: a checklist",
-    seoTitle: "How to choose an online weight care provider",
+    seoTitle: "How to choose an online weight loss clinic",
     dek: "Eight things to check before you give an online clinic your health history and your card, and how to verify each one in a few minutes.",
     description:
-      "A checklist for choosing an online weight care provider: licensed providers, a real prescription, a named pharmacy, LegitScript, clear prices, red flags.",
+      "What to look for in an online weight loss clinic: licensed providers, a real prescription, a named pharmacy, LegitScript, clear prices, and red flags.",
     pillar: "Guides",
     updated: "2026-11-29",
     readMins: 7,

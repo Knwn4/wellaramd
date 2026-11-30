@@ -116,6 +116,10 @@ export const TREATMENT_PAGES: TreatmentPage[] = [
         a: "Sometimes. Depending on your health history and your state's requirements, a provider may ask for lab work before deciding whether a treatment is appropriate.",
       },
       {
+        q: "What support do you get on a semaglutide plan?",
+        a: "A licensed provider sets your plan based on your intake, and it can change as you go. Through your patient portal you can message your care team, report side effects, and ask about refills, and your provider decides whether and when your dose changes.",
+      },
+      {
         q: "Should I choose semaglutide or tirzepatide?",
         a: "That's a decision you make with your provider, based on your health history and how you respond. Our guide explains how [tirzepatide and semaglutide differ](/resources/tirzepatide-vs-semaglutide), and you can also see our [tirzepatide options](/treatments/tirzepatide).",
       },
@@ -203,6 +207,10 @@ TREATMENT_PAGES.push({
     {
       q: "What does it cost?",
       a: "Each tirzepatide option's monthly price is shown on this page before you start. A $20 consultation fee applies when you submit your intake, and it is not refundable. You are charged for treatment only if a licensed provider approves it, and the price can change if your dose changes. See [all plans and prices](/pricing).",
+    },
+    {
+      q: "What support do you get on a tirzepatide plan?",
+      a: "A licensed provider sets your plan based on your intake, and it can change as you go. Through your patient portal you can message your care team, report side effects, and ask about refills, and your provider decides whether and when your dose changes.",
     },
     {
       q: "Should I choose tirzepatide or semaglutide?",

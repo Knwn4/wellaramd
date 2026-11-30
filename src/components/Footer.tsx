@@ -70,35 +70,28 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-white/10">
           <div className="text-white/40 text-[0.76rem] leading-relaxed max-w-4xl space-y-3">
             <p>
-              WellaraMD LLC connects patients with independent, licensed
-              healthcare providers and US-licensed pharmacies. The information on
-              this site is for general educational purposes and is not a
-              substitute for professional medical advice, diagnosis, or treatment.
-              All treatments are prescription-only, available only where a
-              licensed provider determines they are clinically appropriate
-              following an evaluation. Availability varies by state. Must be 18 or
-              older.
+              WellaraMD LLC connects patients with independent, licensed US
+              providers and pharmacies. This site is educational and not a
+              substitute for medical advice, diagnosis, or treatment. All
+              treatments are prescription-only and available only where a licensed
+              provider finds them clinically appropriate after an evaluation.
+              Availability varies by state. Must be 18 or older.
             </p>
             <p>
-              MyDose.ai is a software platform for licensed healthcare providers.
-              It does not diagnose, prescribe, or dispense medication. All
-              prescriptions are issued by independently licensed US physicians
-              based on individual patient evaluation. All medications are
-              dispensed by licensed US pharmacies.
+              MyDose.ai is a software platform for licensed providers and does not
+              diagnose, prescribe, or dispense. Prescriptions are issued by
+              independent licensed US physicians after individual evaluation, and
+              medications are dispensed by licensed US pharmacies.
             </p>
             <p>
-              Compounded medications are prepared by licensed US compounding
-              pharmacies operating under FDA-regulated 503A authority. The
-              specific compounded formulation has not undergone separate FDA
-              approval. FDA-approved alternatives may be available; patients should
-              discuss options with their prescribing physician.
+              Compounded medications are prepared by licensed US 503A compounding
+              pharmacies and have not undergone FDA approval. FDA-approved
+              alternatives may be available; discuss options with your provider.
             </p>
             <p>
-              Individual results vary. Outcomes depend on adherence to your
-              treatment plan, lifestyle factors, and individual biological
-              response. No specific outcome is guaranteed. All medications carry
-              potential risks and side effects; review your informed consent and
-              discuss any concerns with your physician. Questions? Contact
+              Individual results vary and no outcome is guaranteed. All medications
+              carry potential risks and side effects; review your informed consent
+              and discuss any concerns with your physician. Questions? Contact
               support@wellaramd.com.
             </p>
           </div>

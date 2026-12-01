@@ -5,7 +5,7 @@ import { TREATMENT_PAGES } from "@/lib/treatments";
 
 // Indexable pages only, on the canonical www host.
 // Excluded on purpose: /terms and /telehealth-consent (noindex), /peptides
-// (noindex), and /start (the paid landing page, kept out of the organic plan).
+// (noindex), /start and /ritual (the paid landing pages, kept out of the organic plan).
 //
 // lastModified is the date the page's CONTENT last changed in a meaningful way.
 // Update the date here when you change a page's copy; do not use new Date(),

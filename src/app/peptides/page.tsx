@@ -1,34 +1,34 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { STATIC_CATALOG } from "@/lib/catalog/static";
 import type { Treatment } from "@/lib/catalog/types";
-import { COMPOUNDER_NOTE } from "@/lib/compliance";
+import {
+  PEPTIDE_SAFETY,
+  PEPTIDE_INCLUDED,
+  PEPTIDE_FAQ,
+  PEPTIDE_PRODUCT_DISCLAIMER,
+  Feature,
+  PeptideLegalFooter,
+} from "@/components/PeptideContent";
 import { GoalTile, ProtocolCard } from "@/components/ProtocolGroup";
 import FaqAccordion from "@/components/FaqAccordion";
 
 /* ============================================================================
-   /peptides — paid landing page (the ad destination for peptide traffic)
+   /peptides — the site's peptide page (organic, noindex, untracked).
+   Peptide ADS do not land here. They go to /ritual, which keeps product names
+   and prices below the fold and leaves PT-141 out (Peptide Meta Kit, sec. 5 + 8).
 
-   Design is modeled on the Hers "Peptides+" LP (split hero + goal-grouped
-   protocols + safety + what's-included + FAQ), rebuilt in WellaraMD's cream/ink
-   palette with OUR compliant peptide lineup.
+   Layout is modeled on the Hers "Peptides+" page, in WellaraMD's cream/ink
+   palette. The hero is a 1-tap product chooser: each row is a real <a> to that
+   product's MyDose consultation link. MyDose owns the clinical intake; this page
+   asks NO health questions.
 
-   LEAN FUNNEL (TJ, Nov 2026): the hero right panel is a 1-TAP GOAL ROUTER, not a
-   quiz. Each goal is a real <a> to that product's MyDose consultation link, so
-   the single neutral Lead fires on click-through (Analytics.tsx listens for any
-   booking-link click on a tracked path). MyDose owns the clinical intake — this
-   page asks NO health questions. Keep it that way.
-
-   COMPLIANCE: products shown are the LegitScript-compliant active lineup only
-   (NAD+, Sermorelin, Glutathione, B12). Do NOT add BPC-157 / GHK-Cu / CJC-Ipa /
-   Tesamorelin / Retatrutide here — they were pulled for LegitScript. No results
-   claims, no before/after, compounded pill + compounder note everywhere.
-
-   >>> TJ: CONFIRM BEFORE THIS GOES LIVE <<<
-   1. Prices mirror the MyDose sheet (NAD+ 262.50, Sermorelin 300, Glutathione
-      349, B12 165). Confirm they still match the rate card.
-   2. Compounded peptides are heavily restricted on Meta. Confirm the ad
-      channel/angle before pointing paid traffic here.
+   COMPLIANCE (pre-flighted Dec 1 2026): LegitScript-compliant lineup only
+   (NAD+, Sermorelin, Glutathione, B12, PT-141). Do NOT add BPC-157 / GHK-Cu /
+   CJC-Ipa / Tesamorelin / Retatrutide. No outcome words (energy, recovery,
+   anti-aging, immunity, glow) as labels or group titles; groups are by product
+   type. Shared copy lives in components/PeptideContent.tsx.
    ========================================================================== */
 
 export const metadata: Metadata = {
@@ -49,16 +49,16 @@ const GLUTATHIONE = byId("glutathione-inj");
 const B12 = byId("methylcobalamin-b12");
 const PT141 = byId("pt-141");
 
-/* ── Hero 1-tap router: each goal routes straight to a product's MyDose link ── */
+/* ── Hero 1-tap chooser: each row routes straight to a product's MyDose link ── */
 const GOALS: { label: string; note: string; product: Treatment; tint: string; icon: string }[] = [
-  { label: "Longevity & anti-aging", note: "NAD+", product: NAD, tint: "linear-gradient(135deg,#EDF2EA,#D7E4CC)", icon: "M12 4l1.6 5.4L19 11l-5.4 1.6L12 18l-1.6-5.4L5 11l5.4-1.6z" },
-  { label: "Energy & recovery", note: "Sermorelin", product: SERMORELIN, tint: "linear-gradient(135deg,#F5ECDF,#E9DAC2)", icon: "M13 3L6 13h5l-1 8 8-11h-5l1-7z" },
-  { label: "Skin & glow", note: "Glutathione", product: GLUTATHIONE, tint: "linear-gradient(135deg,#F2E8EE,#E4D0DC)", icon: "M12 3c0 0 6 5.5 6 10a6 6 0 11-12 0c0-4.5 6-10 6-10z" },
-  { label: "Everyday wellness", note: "Vitamin B12", product: B12, tint: "linear-gradient(135deg,#E8F0EC,#D2E3D9)", icon: "M12 20S4 15 4 9.5A3.5 3.5 0 0112 7a3.5 3.5 0 018 2.5C20 15 12 20 12 20z" },
+  { label: "NAD+", note: "Injectable coenzyme", product: NAD, tint: "linear-gradient(135deg,#EDF2EA,#D7E4CC)", icon: "M12 4l1.6 5.4L19 11l-5.4 1.6L12 18l-1.6-5.4L5 11l5.4-1.6z" },
+  { label: "Sermorelin", note: "Injectable peptide", product: SERMORELIN, tint: "linear-gradient(135deg,#F5ECDF,#E9DAC2)", icon: "M13 3L6 13h5l-1 8 8-11h-5l1-7z" },
+  { label: "Glutathione", note: "Injectable peptide", product: GLUTATHIONE, tint: "linear-gradient(135deg,#F2E8EE,#E4D0DC)", icon: "M12 3c0 0 6 5.5 6 10a6 6 0 11-12 0c0-4.5 6-10 6-10z" },
+  { label: "Vitamin B12", note: "Injectable vitamin", product: B12, tint: "linear-gradient(135deg,#E8F0EC,#D2E3D9)", icon: "M12 20S4 15 4 9.5A3.5 3.5 0 0112 7a3.5 3.5 0 018 2.5C20 15 12 20 12 20z" },
 ];
 
-/* ── Goal-grouped protocols (the Hers lifestyle groupings, our products).
-   Each group leads with a lifestyle image tile; its vials sit on a soft tint. ── */
+/* ── Product groups, by type (never by outcome). Each group leads with a
+   lifestyle photo of a different woman; its vials sit on a soft tint. ── */
 const GROUPS: {
   title: string;
   image: string;
@@ -67,86 +67,28 @@ const GROUPS: {
   items: Treatment[];
 }[] = [
   {
-    title: "Longevity + Focus",
-    image: "/lifestyle/pep-longevity.png",
-    imagePos: "object-[50%_25%]",
+    title: "Peptides",
+    image: "/lifestyle/peptides-tile-peptides.jpg",
+    imagePos: "object-[50%_30%]",
+    tint: "linear-gradient(180deg,#F5ECDF,#EADCC7)",
+    items: [SERMORELIN, GLUTATHIONE],
+  },
+  {
+    title: "Coenzymes + vitamins",
+    image: "/lifestyle/peptides-tile-coenzymes.jpg",
+    imagePos: "object-[50%_30%]",
     tint: "linear-gradient(180deg,#EDF2EA,#DBE7D2)",
     items: [NAD, B12],
   },
   {
-    title: "Energy + Recovery",
-    image: "/lifestyle/pep-energy.png",
-    imagePos: "object-[50%_18%]",
-    tint: "linear-gradient(180deg,#F5ECDF,#EADCC7)",
-    items: [SERMORELIN, B12],
-  },
-  {
-    title: "Skin + Glow",
-    image: "/lifestyle/pep-skin.png",
-    imagePos: "object-[50%_32%]",
-    tint: "linear-gradient(180deg,#F2E8EE,#E6D4DF)",
-    items: [GLUTATHIONE, B12],
-  },
-  {
-    title: "Immunity + Repair",
-    image: "/lifestyle/pep-immunity.png",
-    imagePos: "object-[50%_18%]",
-    tint: "linear-gradient(180deg,#E8F0EC,#D4E5DB)",
-    items: [NAD, GLUTATHIONE],
-  },
-  {
-    title: "Intimacy + Desire",
-    image: "/lifestyle/pep-intimacy.png",
-    imagePos: "object-[50%_32%]",
+    title: "Sexual health",
+    image: "/lifestyle/peptides-tile-sexual-health.jpg",
+    imagePos: "object-[50%_35%]",
     tint: "linear-gradient(180deg,#F4E8E6,#EAD3CE)",
     items: [PT141],
   },
 ];
 
-const SAFETY = [
-  "Reviewed by a licensed provider before anything ships",
-  "Clinically guided protocols, never one size fits all",
-  "Prescribed by providers licensed in your state",
-  "Filled by US-licensed pharmacies",
-  "Each vial tested for purity and potency",
-  "Safely stored, handled, and shipped to your door",
-];
-
-const INCLUDED = [
-  "An online visit with a provider licensed in your state",
-  "A personalized plan, if it is medically appropriate for you",
-  "Medication from a US-licensed pharmacy, shipped to your door",
-  "A dosing plan and a clear how-to-inject guide",
-  "Unlimited messaging with your care team",
-  "Refills and adjustments as your provider directs",
-];
-
-const FAQ = [
-  {
-    q: "Why do peptides require a prescription?",
-    a: "These are prescription-only therapies. A provider licensed in your state reviews your health history and decides whether a treatment is appropriate before anything is prescribed or shipped.",
-  },
-  {
-    q: "Are these FDA approved?",
-    a: "No. The compounded peptides, coenzymes, and vitamins shown here are not FDA approved and have not been evaluated by the FDA for safety, effectiveness, or quality. They are compounded by a US-licensed pharmacy for the individual patient.",
-  },
-  {
-    q: "How are WellaraMD peptides made and handled?",
-    a: "Prescriptions are filled by a US-licensed 503A pharmacy. Each vial is tested for purity and potency, then stored, handled, and packed for shipment.",
-  },
-  {
-    q: "How are these treatments taken?",
-    a: "Most are injectable. Your provider and your how-to guide walk you through dosing and administration, and your care team is a message away if you have questions.",
-  },
-  {
-    q: "What does it cost to start, and what if I am not approved?",
-    a: "A $20 consultation fee applies when you submit your intake, and it is not refundable. The rest is only a temporary hold at that point, and it is released if you are not approved. You are charged in full only once a licensed provider approves your treatment, and not everyone is approved.",
-  },
-  {
-    q: "Who is it for, and where is it available?",
-    a: "Adults 18 and older located in a state where our services are available at the time of their visit. Availability varies by state.",
-  },
-];
 
 /* ── Primary CTA — a real MyDose booking link so the neutral Lead fires ── */
 function Cta({
@@ -170,44 +112,19 @@ function Cta({
   );
 }
 
-/* GoalTile + ProtocolCard now live in @/components/ProtocolGroup (shared with the homepage). */
-
-/* ── Soft tinted feature card — brings the page's category colors into the
-   safety and "what you get" lists so they match the protocol tiles. ── */
-const FTINTS = [
-  "linear-gradient(135deg,#EDF2EA,#DDE8D5)",
-  "linear-gradient(135deg,#F5ECDF,#ECDFCB)",
-  "linear-gradient(135deg,#F2E8EE,#E7D6E0)",
-  "linear-gradient(135deg,#E8F0EC,#D8E7DE)",
-  "linear-gradient(135deg,#F4E8E6,#ECD9D3)",
-  "linear-gradient(135deg,#EDECF3,#E1DEEA)",
-];
-function Feature({ text, i }: { text: string; i: number }) {
-  return (
-    <div
-      className="flex items-start gap-3.5 rounded-2xl p-4 lg:p-5"
-      style={{ background: FTINTS[i % FTINTS.length] }}
-    >
-      <span className="mt-[1px] flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/75">
-        <svg viewBox="0 0 24 24" className="h-4 w-4 text-ink" fill="none" stroke="currentColor" strokeWidth="2.4">
-          <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <span className="text-[0.96rem] text-ink leading-snug pt-1">{text}</span>
-    </div>
-  );
-}
+/* GoalTile + ProtocolCard live in @/components/ProtocolGroup (shared with the homepage).
+   Feature, the lists, FAQ and legal footer live in @/components/PeptideContent. */
 
 export default function PeptidesPage() {
   return (
     <main className="bg-ivory text-ink">
       {/* slim top bar */}
       <header className="w-full px-5 lg:px-10 h-20 flex items-center justify-between">
-        <a href="/" aria-label="WellaraMD home" className="logo text-[1.5rem] tracking-tight hover:opacity-80 transition-opacity">
+        <Link href="/" aria-label="WellaraMD home" className="logo text-[1.5rem] tracking-tight hover:opacity-80 transition-opacity">
           wellara<span className="uppercase">MD</span>
-        </a>
+        </Link>
         <a href="#protocols" className="eyebrow-s hidden sm:block text-ink-2 hover:text-ink transition-colors">
-          Browse protocols
+          Browse treatments
         </a>
       </header>
 
@@ -217,17 +134,17 @@ export default function PeptidesPage() {
           {/* left — full-bleed lifestyle image, overlaid headline + compounded badge */}
           <div className="relative min-h-[58vh] lg:min-h-full">
             <Image
-              src="/lifestyle/pep-hero.png"
+              src="/lifestyle/peptides-hero-wide.jpg"
               alt="A woman at ease"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 56vw"
-              className="object-cover object-[50%_28%]"
+              className="object-cover object-[82%_30%] lg:object-[100%_30%]"
             />
             {/* readability scrim */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/45" />
             <div className="absolute inset-0 p-7 lg:p-14 flex flex-col">
-              <p className="eyebrow-s text-white/80">Peptides · Longevity · Vitality</p>
+              <p className="eyebrow-s text-white/80">Peptides · Coenzymes · Vitamins</p>
               <h1 className="display text-white text-[2.6rem] sm:text-[3.2rem] lg:text-[3.9rem] leading-[1.02] mt-4 max-w-[12ch]">
                 Elevate your routine with peptides.
               </h1>
@@ -251,9 +168,9 @@ export default function PeptidesPage() {
           {/* right — white panel scooping into the image, with the 1-tap router */}
           <div className="relative z-10 flex items-center bg-ivory2 -mt-10 lg:mt-0 lg:-ml-16 rounded-t-[40px] lg:rounded-t-none lg:rounded-tl-[52px] lg:rounded-bl-[140px] shadow-[0_-24px_48px_-32px_rgba(20,20,20,0.3)] lg:shadow-[-30px_0_60px_-40px_rgba(20,20,20,0.3)]">
             <div className="w-full max-w-[540px] mx-auto px-7 py-12 lg:px-16 lg:py-10">
-              <p className="eyebrow-s text-ink-2">What is your goal?</p>
+              <p className="eyebrow-s text-ink-2">Start here</p>
               <h2 className="display text-[1.8rem] lg:text-[2.2rem] mt-3 max-w-[16ch]">
-                Pick a goal. We route you to the right visit.
+                Choose a treatment. Start your online visit.
               </h2>
               <div className="mt-7 flex flex-col gap-3">
                 {GOALS.map((g) => (
@@ -282,7 +199,7 @@ export default function PeptidesPage() {
                 ))}
               </div>
               <a href="#protocols" className="mt-5 inline-block text-[0.9rem] text-ink-2 underline underline-offset-4 hover:text-ink transition-colors">
-                Not sure yet? See all protocols
+                Not sure yet? See all treatments
               </a>
               <p className="mt-6 text-[0.8rem] text-muted leading-relaxed">
                 100% online. A $20 consultation fee applies when you start. You are
@@ -294,19 +211,19 @@ export default function PeptidesPage() {
         </div>
       </section>
 
-      {/* ───────────────── Protocols by goal ───────────────── */}
+      {/* ───────────────── Treatments by type ───────────────── */}
       <section id="protocols" className="border-t border-[var(--line-soft)] bg-ivory2">
         <div className="mx-auto max-w-[1240px] px-5 lg:px-8 py-16 lg:py-24">
           {/* header row — heading left, eligibility CTA right (Hers) */}
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             <div>
-              <p className="eyebrow-s text-ink-2 mb-4">The protocols</p>
+              <p className="eyebrow-s text-ink-2 mb-4">The treatments</p>
               <h2 className="display text-[2rem] lg:text-[2.8rem] max-w-[14ch]">
-                Take it to the next level.
+                Explore the lineup.
               </h2>
               <p className="mt-4 muted text-[1.02rem] max-w-xl">
-                Grouped by what you want to work on. A licensed provider decides
-                what is right for you at your visit.
+                Grouped by type. A licensed provider decides what, if anything, is
+                right for you at your visit.
               </p>
             </div>
             <a href="#start" className="btn btn-ink press shrink-0 self-start sm:self-auto">
@@ -331,11 +248,7 @@ export default function PeptidesPage() {
           </div>
 
           <p className="mt-12 text-[0.8rem] text-muted leading-relaxed max-w-[52rem]">
-            Compounded peptides, coenzymes, and vitamins shown here are emerging
-            therapies that have not been subject to robust clinical trials, are
-            not FDA approved, and have not been evaluated by the FDA for safety,
-            effectiveness, or quality. Groupings reflect lifestyle and preference,
-            not a claim about what any product can or cannot do. {COMPOUNDER_NOTE}
+            {PEPTIDE_PRODUCT_DISCLAIMER}
           </p>
         </div>
       </section>
@@ -349,12 +262,12 @@ export default function PeptidesPage() {
               Access treatment the right way.
             </h2>
             <p className="mt-5 text-ink-2 leading-relaxed max-w-[26rem]">
-              No gray-market vials, no guesswork. Real providers, US-licensed
-              pharmacies, and testing at every step.
+              No gray-market vials, no guesswork. Real providers and US-licensed
+              pharmacies.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            {SAFETY.map((item, i) => (
+            {PEPTIDE_SAFETY.map((item, i) => (
               <Feature key={item} text={item} i={i} />
             ))}
           </div>
@@ -371,13 +284,13 @@ export default function PeptidesPage() {
                 Covered at every step.
               </h2>
               <p className="mt-5 text-ink-2 leading-relaxed max-w-[26rem]">
-                No membership fee. Your care team is included, and your plan
-                adjusts as your body changes.
+                No membership fee. Your care team is included, and your provider
+                adjusts your plan as needed.
               </p>
               <Cta href={NAD.formUrl || "#protocols"} className="mt-8" label="See your options" />
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
-              {INCLUDED.map((item, i) => (
+              {PEPTIDE_INCLUDED.map((item, i) => (
                 <Feature key={item} text={item} i={i + 3} />
               ))}
             </div>
@@ -389,7 +302,7 @@ export default function PeptidesPage() {
       <section className="border-t border-[var(--line-soft)]">
         <div className="mx-auto max-w-[800px] px-5 lg:px-8 py-16 lg:py-24">
           <p className="eyebrow-s text-ink-2 mb-8 text-center">Questions</p>
-          <FaqAccordion items={FAQ} />
+          <FaqAccordion items={PEPTIDE_FAQ} />
         </div>
       </section>
 
@@ -413,62 +326,15 @@ export default function PeptidesPage() {
             Peptide care, done the right way.
           </h2>
           <p className="mt-5 text-ivory/70 max-w-[32rem] mx-auto leading-relaxed">
-            Pick your goal and start your online visit. A licensed provider will
-            review your health and decide what is right for you.
+            Choose a treatment and start your online visit. A licensed provider
+            will review your health and decide what is right for you.
           </p>
-          <Cta href="#start" className="mt-9 !bg-ivory !text-ink hover:!bg-blush" label="Pick your goal" />
+          <Cta href="#start" className="mt-9 !bg-ivory !text-ink hover:!bg-blush" label="Choose a treatment" />
         </div>
       </section>
 
-      {/* ───────────────── Legal footer (slim) ───────────────── */}
-      <footer className="bg-ivory2 border-t border-[var(--line-soft)]">
-        <div className="mx-auto max-w-[1180px] px-5 lg:px-8 py-12 text-[0.8rem] leading-relaxed text-muted space-y-4">
-          <p>
-            WellaraMD LLC is a telehealth technology company, not a medical
-            practice or a pharmacy. Medical services are provided by independent,
-            licensed healthcare providers, and prescriptions are filled by
-            US-licensed pharmacies. A licensed provider determines whether any
-            treatment is medically appropriate for you, and not everyone is
-            approved.
-          </p>
-          <p>
-            Some treatments may be compounded. Compounded medications are not
-            reviewed by the FDA for safety, effectiveness, or manufacturing
-            quality. {COMPOUNDER_NOTE} This page is for general information and is
-            not medical advice.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-ink-2">
-            <a href="/" className="hover:text-ink">Home</a>
-            <a href="/faq" className="hover:text-ink">FAQs</a>
-            <a href="/privacy" className="hover:text-ink">Privacy Policy</a>
-            <a href="/terms" className="hover:text-ink">Terms</a>
-            <a href="/telehealth-consent" className="hover:text-ink">Telehealth Consent</a>
-          </div>
-          {/* LegitScript certification — required-trust seal for the paid ad LP */}
-          <div className="pt-3">
-            <a
-              href="https://www.legitscript.com/websites/?checker_keywords=wellaramd.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Verify LegitScript Approval for www.wellaramd.com"
-              className="inline-block"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://static.legitscript.com/seals/52535287.png"
-                alt="LegitScript Certified. Verify approval for www.wellaramd.com"
-                width={64}
-                height={69}
-                loading="lazy"
-              />
-            </a>
-          </div>
-          <p className="pt-2">
-            WellaraMD LLC · 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA
-            92807 · (866) 667-5276
-          </p>
-        </div>
-      </footer>
+      {/* Legal footer (slim) */}
+      <PeptideLegalFooter />
     </main>
   );
 }

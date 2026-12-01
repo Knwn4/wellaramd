@@ -16,8 +16,12 @@
  * treatment category, so a pixel there tells Meta which therapy a visitor is
  * looking at, and no peptide ads run on Meta or Google yet. If peptide ads ever
  * launch, send them to a neutrally named path and add that path here instead.
+ *
+ * "/ritual" is that neutral path (added Dec 1 2026): the peptide ad landing
+ * page. Its URL names no drug or condition. Product names and prices sit below
+ * the fold, and it carries the same opt-in banner as every tracked page.
  */
-const TRACKED = [/^\/$/, /^\/start\/?$/, /^\/faq\/?$/];
+const TRACKED = [/^\/$/, /^\/start\/?$/, /^\/faq\/?$/, /^\/ritual\/?$/];
 
 export function isTrackedPath(path: string): boolean {
   return TRACKED.some((r) => r.test(path));

@@ -228,7 +228,8 @@ export default function StartPage() {
               <div className="mt-auto">
                 <div className="inline-flex items-center gap-3 rounded-[26px] bg-white/15 backdrop-blur-md ring-1 ring-white/25 px-5 py-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/products/hero-vial.png" alt="" aria-hidden className="h-12 w-auto" />
+                  {/* form-vial.webp is the same picture as the old 648 KB hero-vial.png, at 26 KB */}
+                  <img src="/products/form-vial.webp" alt="" aria-hidden className="h-12 w-auto" />
                   <span className="text-white text-[0.72rem] leading-tight uppercase tracking-[0.18em] font-mono">
                     Compounded<br />in the U.S.A.
                   </span>
@@ -315,7 +316,7 @@ export default function StartPage() {
                   wide={grp.items.length < 2}
                 />
                 {grp.items.map((t, i) => (
-                  <ProtocolCard key={`${grp.title}-${t.id}-${i}`} t={t} tint={grp.tint} />
+                  <ProtocolCard key={`${grp.title}-${t.id}-${i}`} t={t} tint={grp.tint} webp />
                 ))}
               </div>
             ))}

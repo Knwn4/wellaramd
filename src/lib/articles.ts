@@ -149,7 +149,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "If you notice any of these, contact your care team right away or get emergency care. Before you start, tell your provider about any history of pancreatitis, gallbladder disease, kidney disease, or severe stomach problems.",
+        text: "If you notice any of these, contact your care team right away or get emergency care. Before you start, tell your provider about any history of pancreatitis, gallbladder disease, kidney disease, or severe stomach problems. If you're pregnant or planning a pregnancy, see [GLP-1 medications, birth control, and pregnancy](/resources/glp1-birth-control-pregnancy).",
       },
       { type: "h2", text: "What a provider weighs before prescribing" },
       {
@@ -159,7 +159,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Does the medication replace diet and exercise?" },
       {
         type: "p",
-        text: "No. NIH is clear that weight management medications don't replace healthy eating and physical activity, and that they work best combined with a lifestyle program. Your provider may suggest changes to eating, activity, or sleep alongside treatment.",
+        text: "No. NIH is clear that weight management medications don't replace healthy eating and physical activity, and that they work best combined with a lifestyle program. Your provider may suggest changes to eating, activity, or sleep alongside treatment. Our guide to [what to eat on a GLP-1](/resources/what-to-eat-on-a-glp1) covers protein, fluids, and meal size.",
       },
       { type: "h2", text: "What happens if you stop?" },
       {
@@ -236,7 +236,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Do you need a video visit?" },
       {
         type: "p",
-        text: "It depends on your state and the treatment. Some states require a live video or phone visit before certain medications can be prescribed. Others allow a provider to review your intake without one. Your provider follows the rules of the state you're in at the time of your visit.",
+        text: "It depends on your state and the treatment. Some states require a live video or phone visit before certain medications can be prescribed. Others allow a provider to review your intake without one. Your provider follows the rules of the state you're in at the time of your visit. More on [whether telehealth can prescribe weight loss medication](/resources/weight-loss-medication-telehealth).",
       },
       { type: "h2", text: "What does it cost, and when are you charged?" },
       {
@@ -517,6 +517,10 @@ export const ARTICLES: Article[] = [
           "No US address, phone number, or privacy policy",
         ],
       },
+      {
+        type: "p",
+        text: "If a provider prescribes a compounded medication, our guide to [compounded GLP-1 safety](/resources/compounded-glp1-safety) covers the pharmacy, label, and dose checks to do yourself.",
+      },
       { type: "h2", text: "How WellaraMD measures up" },
       {
         type: "p",
@@ -685,7 +689,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Which kind of pharmacy does WellaraMD use?" },
       {
         type: "p",
-        text: "Prescriptions through WellaraMD are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy that is LegitScript certified. WellaraMD does not compound or dispense medications. See [how online weight care works](/resources/how-online-weight-care-works) for the full process.",
+        text: "Prescriptions through WellaraMD are filled by The Pharmacy Hub LLC in Miami, Florida, a licensed 503A compounding pharmacy that is LegitScript certified. WellaraMD does not compound or dispense medications. See [how online weight care works](/resources/how-online-weight-care-works) for the full process. Our guide to [compounded GLP-1 safety](/resources/compounded-glp1-safety) covers the checks to do yourself.",
       },
     ],
     faqs: [
@@ -735,7 +739,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "What may help day to day?" },
       {
         type: "p",
-        text: "These are general steps the National Library of Medicine suggests for nausea. They don't replace advice from your provider.",
+        text: "These are general steps the National Library of Medicine suggests for nausea. They don't replace advice from your provider. For everyday eating, see [what to eat on a GLP-1](/resources/what-to-eat-on-a-glp1).",
       },
       {
         type: "ul",
@@ -861,7 +865,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "How does a provider choose?" },
       {
         type: "p",
-        text: "A licensed provider looks at your health history, current medications, any conditions that could make either medication unsafe, how you've responded to medications before, and practical factors like form and cost. Not everyone is approved for either. See [how online weight care works](/resources/how-online-weight-care-works).",
+        text: "A licensed provider looks at your health history, current medications, any conditions that could make either medication unsafe, how you've responded to medications before, and practical factors like form and cost. Not everyone is approved for either. See [how online weight care works](/resources/how-online-weight-care-works). If you use hormonal birth control or are planning a pregnancy, see [GLP-1 medications, birth control, and pregnancy](/resources/glp1-birth-control-pregnancy).",
       },
     ],
     faqs: [
@@ -936,7 +940,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "How do the medications differ?" },
       {
         type: "p",
-        text: "Either way, a provider decides whether a medication is appropriate, and which one. In person, you usually fill a prescription at a local pharmacy. Online, a licensed pharmacy usually ships it to your door, and some medications ship cold.",
+        text: "Either way, a provider decides whether a medication is appropriate, and which one. In person, you usually fill a prescription at a local pharmacy. Online, a licensed pharmacy usually ships it to your door, and some medications ship cold. More on [whether telehealth can prescribe weight loss medication](/resources/weight-loss-medication-telehealth).",
       },
       {
         type: "p",
@@ -1346,7 +1350,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "p",
-        text: "On birth control, MedlinePlus notes that tirzepatide may make hormonal birth control such as pills, patches, rings, and injections less effective, so tell your provider what you use.",
+        text: "On birth control, MedlinePlus notes that tirzepatide may make hormonal birth control such as pills, patches, rings, and injections less effective, so tell your provider what you use. Our guide to [GLP-1 medications, birth control, and pregnancy](/resources/glp1-birth-control-pregnancy) has more.",
       },
       { type: "h2", text: "Questions about side effects" },
       {

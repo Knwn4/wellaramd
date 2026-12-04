@@ -382,7 +382,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Can you use an HSA, FSA, or a tax deduction?" },
       {
         type: "p",
-        text: "Possibly. IRS Publication 502 counts prescribed medicines as medical expenses. It also counts amounts paid to lose weight when that is treatment for a specific disease diagnosed by a physician, such as obesity, hypertension, or heart disease. Whether your HSA or FSA covers a purchase depends on your plan, so check with your plan administrator, and ask a tax professional about your own situation.",
+        text: "Possibly. IRS Publication 502 counts prescribed medicines as medical expenses. It also counts amounts paid to lose weight when that is treatment for a specific disease diagnosed by a physician, such as obesity, hypertension, or heart disease. Whether your HSA or FSA covers a purchase depends on your plan, so check with your plan administrator, and ask a tax professional about your own situation. Our guide to [using an HSA or FSA for GLP-1 medication](/resources/hsa-fsa-glp1-medication) goes deeper.",
       },
       { type: "h2", text: "Is the cheapest option the safest?" },
       {
@@ -753,7 +753,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "Can a provider prescribe something for nausea?" },
       {
         type: "p",
-        text: "Sometimes. If nausea gets in the way, a provider may adjust your plan or prescribe an anti-nausea medication such as ondansetron, if they decide it's appropriate for you. Like any medication it has its own side effects, so it's a decision for your provider, not something to start on your own.",
+        text: "Sometimes. If nausea gets in the way, a provider may adjust your plan or prescribe an anti-nausea medication such as ondansetron, if they decide it's appropriate for you. Like any medication it has its own side effects, so it's a decision for your provider, not something to start on your own. Ondansetron can make constipation worse for some people, so see our guide to [constipation on a GLP-1](/resources/glp1-constipation).",
       },
       { type: "h2", text: "When should you contact your care team?" },
       {
@@ -1745,7 +1745,7 @@ export const ARTICLES: Article[] = [
       { type: "h2", text: "What about fiber?" },
       {
         type: "p",
-        text: "Fiber from food, along with fluids, can help with constipation, a common side effect. The advisory suggests increasing fiber gradually rather than all at once. If you're nauseated in the first few days of treatment, it suggests going easy on fatty or very high fiber foods until you feel better.",
+        text: "Fiber from food, along with fluids, can help with constipation, a common side effect. The advisory suggests increasing fiber gradually rather than all at once. If you're nauseated in the first few days of treatment, it suggests going easy on fatty or very high fiber foods until you feel better. More in our guide to [constipation on a GLP-1](/resources/glp1-constipation).",
       },
       { type: "h2", text: "Should you eat smaller meals?" },
       {
@@ -1914,6 +1914,210 @@ export const ARTICLES: Article[] = [
       { label: "FDA: Concerns with Unapproved GLP-1 Drugs Used for Weight Loss", url: "https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" },
       { label: "FDA: Dosing errors associated with compounded injectable semaglutide products", url: "https://www.fda.gov/drugs/human-drug-compounding/fda-alerts-health-care-providers-compounders-and-patients-dosing-errors-associated-compounded" },
       { label: "FDA BeSafeRx: Considering an Online Pharmacy?", url: "https://www.fda.gov/drugs/besaferx-your-source-online-pharmacy-information/considering-online-pharmacy" },
+    ],
+  },
+  {
+    slug: "hsa-fsa-glp1-medication",
+    title: "Can you use an HSA or FSA for GLP-1 medication?",
+    dek: "What the IRS says about paying for prescription weight medication with an HSA or FSA, what your plan will ask for, and the questions IRS guidance doesn't answer.",
+    description:
+      "Can you use an HSA or FSA for GLP-1 medication? What IRS rules say about prescribed drugs and weight-loss treatment, and what your plan will need.",
+    pillar: "Guides",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    readMins: 5,
+    topic: "Getting started",
+    imageAlt: "A woman on a window seat reviewing papers with a pen and a small calculator",
+    answer:
+      "Possibly. IRS rules let HSA and FSA funds pay for prescribed medicines, and for weight-loss treatment when it treats a specific disease a physician has diagnosed, such as obesity. But your plan decides what it reimburses and what proof it needs. Keep your receipts, and check with your plan administrator before you count on it.",
+    blocks: [
+      {
+        type: "p",
+        text: "Health savings accounts (HSAs) and flexible spending accounts (FSAs) let you pay for medical care with pre-tax money. Whether that includes GLP-1 medication depends on IRS rules and on your plan. Here's what the IRS says, and what it doesn't.",
+      },
+      { type: "h2", text: "What does the IRS count as a medical expense?" },
+      {
+        type: "p",
+        text: "IRS Publication 502 includes amounts you pay for prescribed medicines and drugs. It defines a prescribed drug as one that requires a prescription by a doctor for its use by an individual. It also includes payments for medical services from physicians and other licensed medical practitioners. HSAs and health FSAs generally follow the same definition of medical care, as IRS Publication 969 explains.",
+      },
+      { type: "h2", text: "What about weight loss specifically?" },
+      {
+        type: "p",
+        text: "The IRS draws a line between treatment and general health. Publication 502 counts amounts you pay to lose weight when it's treatment for a specific disease diagnosed by a physician, such as obesity, hypertension, or heart disease. It doesn't count weight loss for appearance, general health, or a sense of well-being.",
+      },
+      {
+        type: "p",
+        text: "The IRS's own FAQ on HSAs and FSAs says the same about weight-loss programs: they can be paid or reimbursed only if the program treats a specific disease diagnosed by a physician.",
+      },
+      {
+        type: "p",
+        text: "IRS guidance doesn't name GLP-1 medications. A prescription medication falls under its rules for prescribed drugs, but whether a specific purchase qualifies depends on your situation and on your plan.",
+      },
+      { type: "h2", text: "What about compounded medications?" },
+      {
+        type: "p",
+        text: "IRS guidance doesn't mention compounded medications either way. Compounded medications are not FDA-approved, and the FDA doesn't review them for safety, effectiveness, or quality. If you plan to use HSA or FSA funds, ask your plan administrator how it treats a compounded prescription before you pay.",
+      },
+      { type: "h2", text: "What will your plan need from you?" },
+      {
+        type: "p",
+        text: "Records. For a health FSA, Publication 969 says you need a written statement from an independent third party showing the expense and its amount, plus a statement that no other plan has paid it. For an HSA, you must keep records that show the money went to qualified medical expenses.",
+      },
+      {
+        type: "p",
+        text: "Some plans ask for more documentation than others, so check with your plan administrator. Keep the receipts and order confirmations you receive.",
+      },
+      { type: "h2", text: "Is there anything to watch out for?" },
+      {
+        type: "p",
+        text: "Yes. The IRS has warned about companies that say a doctor's note can turn general health and wellness costs into medical expenses. It says a note based only on self-reported information doesn't do that. Be wary of anyone promising that a purchase is \"HSA eligible\" without knowing your plan.",
+      },
+      { type: "h2", text: "Does the consultation fee count?" },
+      {
+        type: "p",
+        text: "Publication 502 includes payments for medical services from licensed practitioners, but IRS guidance doesn't address telehealth fees specifically. Ask your plan administrator.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "WellaraMD is self-pay and doesn't bill insurance. You may be able to use an HSA or FSA card, depending on your plan. You can see every plan's price on our [plans and pricing page](/pricing) before you start, and our guide to [what weight care costs without insurance](/resources/weight-and-longevity-care-cost) explains how self-pay pricing works. The treatments we currently offer are compounded and not FDA-approved.",
+      },
+      {
+        type: "p",
+        text: "This guide is general information, not tax advice. For your situation, ask your plan administrator or a tax professional.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Does a GLP-1 prescription automatically qualify for HSA or FSA?",
+        a: "Not automatically. IRS rules count prescribed medicines, and weight-loss treatment for a specific disease diagnosed by a physician, but your plan decides what it reimburses. Check with your plan administrator.",
+      },
+      {
+        q: "Do I need a letter of medical necessity?",
+        a: "The IRS publications don't require one by name. They require records showing the expense. Some plans ask for extra documentation, so check with your administrator.",
+      },
+      {
+        q: "Can I use an HSA or FSA card with WellaraMD?",
+        a: "You may be able to, depending on your plan. Keep your receipts and order confirmations.",
+      },
+      {
+        q: "Is this tax advice?",
+        a: "No. It's general information from IRS publications. Ask your plan administrator or a tax professional about your situation.",
+      },
+    ],
+    sources: [
+      { label: "IRS Publication 502, Medical and Dental Expenses", url: "https://www.irs.gov/publications/p502" },
+      { label: "IRS Publication 969, Health Savings Accounts and Other Tax-Favored Health Plans", url: "https://www.irs.gov/publications/p969" },
+      { label: "IRS: Frequently asked questions about medical expenses related to nutrition, wellness, and general health", url: "https://www.irs.gov/individuals/frequently-asked-questions-about-medical-expenses-related-to-nutrition-wellness-and-general-health" },
+      { label: "IRS alert: Beware of companies misrepresenting nutrition, wellness and general health expenses as medical care", url: "https://www.irs.gov/newsroom/irs-alert-beware-of-companies-misrepresenting-nutrition-wellness-and-general-health-expenses-as-medical-care-for-fsas-hsas-hras-and-msas" },
+    ],
+  },
+  {
+    slug: "glp1-constipation",
+    title: "Constipation on a GLP-1: what may help",
+    dek: "Constipation is one of the most common GLP-1 side effects. Everyday steps from NIH and a 2025 nutrition advisory, when to ask about a laxative, and when to get care right away.",
+    description:
+      "Constipation on a GLP-1: fluids, fiber added slowly, activity, and bathroom habits that may help, plus when to call your provider or get care right away.",
+    pillar: "Weight",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    readMins: 5,
+    topic: "GLP-1 medications",
+    imageAlt: "A woman doing a gentle stretch on a yoga mat in a bright living room",
+    answer:
+      "Constipation is a common GLP-1 side effect. NIH and a 2025 nutrition advisory suggest drinking enough fluids, adding fiber from food gradually, staying active, and going when you feel the urge. Talk to your provider before using a laxative, and get care right away for severe stomach pain, vomiting, or blood in your stool.",
+    blocks: [
+      {
+        type: "p",
+        text: "Most talk about GLP-1 side effects focuses on nausea, but constipation is common too. Here's what NIH's consumer health pages and a 2025 joint nutrition advisory suggest, and when it's time to call your care team.",
+      },
+      { type: "h2", text: "How common is it?" },
+      {
+        type: "p",
+        text: "Fairly common. The MedlinePlus pages for semaglutide and tirzepatide both list constipation as a possible side effect, and the 2025 advisory reports constipation in 17% to 24% of people in clinical trials of GLP-1 medications. The advisory says it should be managed early, not left to build up.",
+      },
+      { type: "h2", text: "What may help day to day?" },
+      {
+        type: "p",
+        text: "These are general steps from NIH. They don't replace advice from your provider.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Drink enough fluids. MedlinePlus suggests 8 to 10 cups a day for constipation, unless your provider has told you otherwise.",
+          "Add fiber from food, slowly. Fruits, vegetables, beans, and whole grains help, and the advisory mentions prunes and dried fruit. Adding fiber too fast can cause bloating and gas.",
+          "Stay active. NIDDK lists regular physical activity among the steps that help.",
+          "Build a routine. Go when you feel the urge, and try to go at the same time each day. NIDDK suggests trying 15 to 45 minutes after breakfast.",
+        ],
+      },
+      { type: "h2", text: "Can your food choices make it worse?" },
+      {
+        type: "p",
+        text: "They can. The advisory notes that very high protein or high fat meals may make constipation worse for some people. If you're focusing on protein, balance it with fiber and fluids. Our guide to [what to eat on a GLP-1](/resources/what-to-eat-on-a-glp1) covers protein, fluids, and meal size.",
+      },
+      { type: "h2", text: "What about laxatives and supplements?" },
+      {
+        type: "p",
+        text: "Ask your provider first. NIDDK says a health care professional may recommend a laxative for a short time and tell you which type to use, and MedlinePlus advises taking a laxative only as often as your provider recommends. The advisory notes that if diet changes aren't enough, a provider may suggest options such as a fiber supplement, a stool softener, or another over-the-counter laxative.",
+      },
+      { type: "h2", text: "Can anti-nausea medication make it worse?" },
+      {
+        type: "p",
+        text: "It can. The advisory notes that anti-nausea medications such as ondansetron can make constipation worse. Some GLP-1 plans include ondansetron to help with nausea. If constipation starts or gets worse, tell your provider. For nausea itself, see our guide to [nausea on a GLP-1](/resources/glp1-nausea).",
+      },
+      { type: "h2", text: "When should you call your care team?" },
+      { type: "p", text: "Contact your care team if you:" },
+      {
+        type: "ul",
+        items: [
+          "Haven't had a bowel movement in 3 days.",
+          "Are bloated or have stomach pain.",
+          "Have nausea or are vomiting.",
+          "See blood in your stool.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Get care right away for severe stomach pain that won't go away, especially if it spreads to your back, if you can't pass gas or stool, or if you're vomiting. The prescribing information for semaglutide and tirzepatide lists rare reports of bowel blockage (ileus) after the medications came to market, which is why these symptoms matter. For an emergency, call 911.",
+      },
+      { type: "h2", text: "Does this apply to compounded versions?" },
+      {
+        type: "p",
+        text: "This guidance comes from NIH pages and medication information about the medications themselves. Compounded GLP-1 medications are not FDA-approved, and the FDA doesn't review them for safety, effectiveness, or quality. Ask your provider how this applies to the medication you're prescribed.",
+      },
+      { type: "h2", text: "A note on how WellaraMD fits in" },
+      {
+        type: "p",
+        text: "Through WellaraMD, you can message your care team in your patient portal about constipation or any other side effect. Licensed providers with NVP Medical Group or MDSide, PLLC review every intake through our platform partner, MyDose. The treatments we currently offer are compounded and not FDA-approved.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is constipation a common GLP-1 side effect?",
+        a: "Yes. MedlinePlus lists it for both semaglutide and tirzepatide, and the 2025 advisory reports it in 17% to 24% of people in clinical trials.",
+      },
+      {
+        q: "What should I eat if I'm constipated on a GLP-1?",
+        a: "Add fiber from food slowly, drink enough fluids, and balance high protein meals with fiber. See [what to eat on a GLP-1](/resources/what-to-eat-on-a-glp1).",
+      },
+      {
+        q: "Can I take a laxative?",
+        a: "Ask your provider first. They can tell you whether one makes sense and which type.",
+      },
+      {
+        q: "When is constipation an emergency?",
+        a: "Get care right away for severe stomach pain that won't go away, if you can't pass gas or stool, or if you're vomiting. Call 911 for an emergency.",
+      },
+    ],
+    sources: [
+      { label: "MedlinePlus (NIH): Semaglutide Injection", url: "https://medlineplus.gov/druginfo/meds/a618008.html" },
+      { label: "MedlinePlus (NIH): Tirzepatide Injection", url: "https://medlineplus.gov/druginfo/meds/a622044.html" },
+      { label: "MedlinePlus (NIH): Constipation, self-care", url: "https://medlineplus.gov/ency/patientinstructions/000120.htm" },
+      { label: "NIH / NIDDK: Treatment for Constipation", url: "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment" },
+      { label: "NIH / NIDDK: Symptoms & Causes of Constipation", url: "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes" },
+      { label: "Nutritional priorities to support GLP-1 therapy for obesity: a joint advisory (ACLM, ASN, OMA, The Obesity Society), Obesity 2025", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12304835/" },
+      { label: "DailyMed (NLM): semaglutide injection prescribing information", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b" },
+      { label: "DailyMed (NLM): tirzepatide injection prescribing information", url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b" },
     ],
   },
 ];

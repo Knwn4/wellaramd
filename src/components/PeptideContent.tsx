@@ -9,7 +9,7 @@ import { COMPOUNDER_NOTE } from "@/lib/compliance";
    telehealth-scale compliance-preflight checklist). Every line is a fact we
    can stand behind today:
    - "Each vial tested for purity and potency" was REMOVED. Put it back only
-     after the pharmacy confirms testing in writing (Zade item 9).
+     after the pharmacy confirms testing in writing.
    - No outcome words (energy, recovery, anti-aging, immunity, glow) anywhere.
    - No branding that implies WellaraMD makes the medication (FDA don't #1).
    ========================================================================== */

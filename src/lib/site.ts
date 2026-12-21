@@ -19,6 +19,6 @@ export const HOME_DESCRIPTION =
  * left out on purpose until its category stops saying "Pharmacy / Drugstore".
  */
 export const SAME_AS: string[] = [
-  // BBB business profile (file opened Dec 1 2026; owner Zade Alkhatatbeh, Anaheim, (866) 667-5276).
+  // BBB business profile (opened Dec 1 2026).
   "https://www.bbb.org/us/ca/anaheim/profile/telemedicine/wellaramd-1126-1000188563",
 ];

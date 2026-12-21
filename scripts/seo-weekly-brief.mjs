@@ -169,7 +169,7 @@ ${firstMonday ? `
 - AI check: the same prompts as \`docs/WellaraMD-AI-Baseline-2026-11-29.md\` across Google AI Mode, Gemini, ChatGPT, Claude and Perplexity. Log mentions, citations and wrong facts.
 - Month-over-month scorecard against the baseline.
 - Re-check every guide source still returns 200.
-- Client portal report for Zade (once the CRM piece is built).
+- Client portal report (once the CRM piece is built).
 ` : ""}`;
 
   if (CI) {

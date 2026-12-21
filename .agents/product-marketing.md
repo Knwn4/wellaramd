@@ -13,7 +13,7 @@ Full background: `docs/WellaraMD-SEO-Audit-and-Plan.md` and `docs/WellaraMD-Ad-P
 - Address: 1081 N Tustin Ave, Ste 115, PMB #4026, Anaheim, CA 92807. Phone (866) 667-5276. support@wellaramd.com.
 - Canonical host: **https://www.wellaramd.com** (the apex redirects to www).
 - Self-pay, no insurance; HSA/FSA may apply. Every product is currently **compounded**. No FDA-approved products are offered.
-- Audience: women 18+ in the US states where providers and the pharmacy can serve. The confirmed state list is still pending from Zade. Until it exists, do not claim "all 50 states" in new copy.
+- Audience: women 18+ in the US states where providers and the pharmacy can serve. The confirmed state list is still pending. Until it exists, do not claim "all 50 states" in new copy.
 
 ## Current lineup (names and prices live in `src/lib/catalog/static.ts`, never hardcode them in copy)
 

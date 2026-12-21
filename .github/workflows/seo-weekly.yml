@@ -1,0 +1,45 @@
+# Monday SEO brief for www.wellaramd.com (scripts/seo-weekly-brief.mjs).
+# Runs in the cloud on Monday mornings, after the daily check. The brief shows on this run's
+# summary page and a Telegram note links to it. Then TJ runs /wellaramd-seo-weekly in Claude.
+name: SEO Monday brief
+
+on:
+  schedule:
+    - cron: "40 13 * * 1" # Mondays 13:40 UTC = 8:40am Eastern (winter)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-state
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    if: github.repository == 'Knwn4/wellaramd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEO_STATE_DIR: ${{ github.workspace }}/.seo-state
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the brief lists this week's commits
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore state (daily log)
+        uses: actions/cache/restore@v4
+        with:
+          path: .seo-state
+          key: seo-state-${{ github.run_id }}
+          restore-keys: seo-state-
+
+      - name: Write the brief
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/seo-weekly-brief.mjs

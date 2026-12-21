@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Daily SEO health check for www.wellaramd.com. Runs every morning from launchd
- * (com.knwn4.seo-wellaramd) and stays quiet unless something is wrong.
+ * Daily SEO health check for www.wellaramd.com. Runs every morning on GitHub Actions
+ * (.github/workflows/seo-daily.yml), so it does not depend on a laptop being on, and stays
+ * quiet unless something is wrong. It can also run locally.
  *
  * What it checks:
  *  - robots.txt allows crawling and points at the sitemap
@@ -38,7 +39,8 @@ const HOST = "www.wellaramd.com";
 const ORIGIN = `https://${HOST}`;
 const INDEXNOW_KEY = "87847f51fe2a28a73aa0433eccc4086a";
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
-const STATE_DIR = join(homedir(), ".config", "knwn4", "seo-wellaramd");
+// SEO_STATE_DIR lets the GitHub Actions run keep its state in a cached folder.
+const STATE_DIR = process.env.SEO_STATE_DIR || join(homedir(), ".config", "knwn4", "seo-wellaramd");
 const STATE_FILE = join(STATE_DIR, "state.json");
 const LOG_FILE = join(STATE_DIR, "daily.log");
 
@@ -73,7 +75,8 @@ const BANNED = [
 const BANNED_OK = {
   "/resources/how-to-choose-an-online-weight-clinic": [/guaranteed results/i], // "Red flags at a glance" list
 };
-const EXPECTED_TRACKED =["/^\\/$/", "/^\\/start\\/?$/", "/^\\/faq\\/?$/"];
+// /ritual is the neutral peptide ad landing page TJ shipped Dec 1 2026 (d38b739).
+const EXPECTED_TRACKED = ["/^\\/$/", "/^\\/start\\/?$/", "/^\\/faq\\/?$/", "/^\\/ritual\\/?$/"];
 
 const problems = [];
 const notes = [];
@@ -129,8 +132,10 @@ async function notify(text) {
       /* the log still has it */
     }
   }
-  const first = text.split("\n")[0].replace(/"/g, "'");
-  execFile("osascript", ["-e", `display notification "${first}" with title "WellaraMD SEO check"`], () => {});
+  if (process.platform === "darwin") {
+    const first = text.split("\n")[0].replace(/"/g, "'");
+    execFile("osascript", ["-e", `display notification "${first}" with title "WellaraMD SEO check"`], () => {});
+  }
 }
 
 async function main() {
@@ -139,6 +144,14 @@ async function main() {
 
   // robots.txt
   const robots = await get(`${ORIGIN}/robots.txt`);
+  if (robots.status === 0) {
+    // No answer at all: check whether this machine is offline before calling the site down.
+    const probe = await get("https://www.gstatic.com/generate_204");
+    if (probe.status === 0) {
+      console.log(`${new Date().toISOString().slice(0, 16).replace("T", " ")} skipped: no internet on this machine`);
+      return;
+    }
+  }
   if (robots.status !== 200) problem(`robots.txt returned ${robots.status}`);
   else {
     if (/^\s*disallow:\s*\/\s*$/im.test(robots.body)) problem("robots.txt blocks the whole site (Disallow: /)");
@@ -251,6 +264,7 @@ async function finish(prev, cur) {
     (notes.length ? ` notes: ${notes.join("; ")}` : "") +
     (problems.length ? `\n  - ${problems.join("\n  - ")}` : "");
   console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, "```\n" + summary + "\n```\n").catch(() => {});
 
   if (problems.length) {
     await notify(`WellaraMD SEO check found ${problems.length} problem(s):\n- ${problems.join("\n- ")}`);

@@ -1,0 +1,51 @@
+# Daily SEO health check for www.wellaramd.com (scripts/seo-daily.mjs).
+# Runs in the cloud every morning so it never depends on a laptop being on.
+# Quiet unless something is wrong: problems go to Telegram, and a failed run also shows a red X here.
+# State (sitemap dates for Bing/IndexNow and the daily log the Monday brief reads) is kept in the Actions cache.
+name: SEO daily check
+
+on:
+  schedule:
+    - cron: "10 13 * * *" # 13:10 UTC = 8:10am Eastern (winter)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-state
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Knwn4/wellaramd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEO_STATE_DIR: ${{ github.workspace }}/.seo-state
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .seo-state
+          key: seo-state-${{ github.run_id }}
+          restore-keys: seo-state-
+
+      - name: Run the check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/seo-daily.mjs
+
+      - name: Save state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .seo-state
+          key: seo-state-${{ github.run_id }}-${{ github.run_attempt }}

@@ -61,9 +61,9 @@ export const TREATMENT_PAGES: TreatmentPage[] = [
     h1: "Compounded semaglutide, prescribed online",
     dek: "A once-weekly GLP-1 medication a provider may prescribe for weight management, after an online review by a provider licensed in your state. Filled by a licensed US pharmacy and shipped to your door.",
     chips: ["Weekly injection", "Dissolvable tablet option", "Reviewed by a licensed provider"],
-    seoTitle: "Compounded Semaglutide Online for Women",
+    seoTitle: "Compounded Semaglutide via Telehealth for Women",
     description:
-      "Compounded semaglutide prescribed online after a licensed provider's review. Weekly injection or dissolvable tablet, priced up front. Not FDA-approved.",
+      "Compounded semaglutide through telehealth after a licensed provider's review. Weekly injection or dissolvable tablet, priced up front. Not FDA-approved.",
     updated: "2026-11-30",
     answer:
       "Compounded semaglutide is a prescription GLP-1 medication prepared by a licensed 503A pharmacy for an individual patient. It acts on the GLP-1 pathway, which slows how quickly the stomach empties and can reduce appetite. Compounded medications are not FDA-approved. A licensed provider decides whether it is appropriate for you.",
@@ -155,9 +155,9 @@ TREATMENT_PAGES.push({
   h1: "Compounded tirzepatide, prescribed online",
   dek: "A once-weekly medication that acts on two pathways, GLP-1 and GIP, that a provider may prescribe for weight management after an online review by a provider licensed in your state. Filled by a licensed US pharmacy and shipped to your door.",
   chips: ["Weekly injection", "Dissolvable tablet option", "Reviewed by a licensed provider"],
-  seoTitle: "Compounded Tirzepatide Online for Women",
+  seoTitle: "Compounded Tirzepatide via Telehealth for Women",
   description:
-    "Compounded tirzepatide prescribed online after a licensed provider's review. Weekly injection or dissolvable tablet, priced up front. Not FDA-approved.",
+    "Compounded tirzepatide through telehealth after a licensed provider's review. Weekly injection or dissolvable tablet, priced up front. Not FDA-approved.",
   updated: "2026-11-30",
   answer:
     "Compounded tirzepatide is a prescription medication prepared by a licensed 503A pharmacy for an individual patient. It acts on two pathways, GLP-1 and GIP, which slow how quickly the stomach empties and can reduce appetite. Compounded medications are not FDA-approved. A licensed provider decides whether it is appropriate for you.",

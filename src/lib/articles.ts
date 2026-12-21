@@ -203,10 +203,10 @@ export const ARTICLES: Article[] = [
     seoTitle: "How a telehealth weight loss consultation works",
     dek: "What a telehealth visit for weight and metabolic care actually involves, start to finish, and the situations where an in-person visit is the right call.",
     description:
-      "How a telehealth weight loss consultation works, step by step: the online intake, the provider's review, costs, and when to see someone in person.",
+      "How a virtual (telehealth) weight loss consultation works: the online medical screening, the provider's review, costs, and when to see someone in person.",
     pillar: "Weight",
     published: "2026-10-27",
-    updated: "2026-11-30",
+    updated: "2026-12-21",
     readMins: 7,
     topic: "Getting started",
     imageAlt: "A woman at her kitchen table with a laptop and a cup of coffee",
@@ -303,6 +303,14 @@ export const ARTICLES: Article[] = [
       {
         q: "I want telehealth weight care. Where should I start?",
         a: "Start with a service that asks for a full health intake, uses providers licensed in your state, names the pharmacy that fills prescriptions, and shows prices before you pay. Our [checklist for choosing an online weight loss clinic](/resources/how-to-choose-an-online-weight-clinic) walks through each point.",
+      },
+      {
+        q: "Who reviews a virtual weight loss consultation?",
+        a: "A provider licensed in your state, such as a physician, nurse practitioner, or physician assistant with NVP Medical Group or MDSide, PLLC, through our platform partner, MyDose. They read your online medical screening and decide whether a treatment is appropriate. Not everyone is approved.",
+      },
+      {
+        q: "What does online obesity management include?",
+        a: "Usually a health intake, a review by a licensed provider, a prescription if it's appropriate, delivery from a licensed pharmacy, and follow-up through a patient portal. NIH notes that weight management medications work best alongside healthy eating and physical activity.",
       },
     ],
     sources: [
